@@ -66,7 +66,6 @@ class LuxorSandbox:
             # LLM-written code runs here: the only network it may reach is PyPI (for pandas/matplotlib).
             allow_domains=["pypi.org", "files.pythonhosted.org"],
             tags=["datadesk"],
-            wait_for_runtime=True,  # the VM's guest agent must be up before we touch files or run commands
         )
         self.id = getattr(self._sb, "id", "")
         try:
@@ -76,7 +75,7 @@ class LuxorSandbox:
             self.close()  # never leak a half-set-up VM
             raise
 
-    def _retry_until_ready(self, op, attempts: int = 6, delay_s: float = 2.0):
+    def _retry_until_ready(self, op, attempts: int = 15, delay_s: float = 2.0):
         """Luxor answers FAILED_PRECONDITION (InvalidStateError) while a fresh VM is still booting: wait and retry."""
         for attempt in range(attempts):
             try:
