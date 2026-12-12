@@ -32,6 +32,7 @@ log = logging.getLogger("datadesk.agent")
 
 AGENT_NAME = "DataDesk"
 SLA_SECONDS = float(os.getenv("AGENT_SLA_SECONDS", "15"))
+SLA_MIN_BUDGET_S = 3.0  # always give the job a few seconds before sending "still crunching"
 MAX_URL_BYTES = 20 * 1024 * 1024
 SENDER_LIMIT = 6  # jobs per sender per window
 SENDER_WINDOW_S = 600
@@ -254,6 +255,9 @@ def build_agent(settings: Any, runner: Any, hub: Any, planner: Any, tasks: set |
         port=settings.agent_port,
         mailbox=os.getenv("AGENT_MAILBOX", "true").lower() == "true",
         publish_agent_details=True,
+        # Handlers await whole jobs (up to minutes); handled one at a time, a single job would block every
+        # other user's ack, quote and payment until it finished.
+        handle_messages_concurrently=True,
         loop=asyncio.get_running_loop(),  # share uvicorn's loop; the policy loop differs under uvloop
     )
     wallet = str(agent.wallet.address())
@@ -327,7 +331,7 @@ def build_agent(settings: Any, runner: Any, hub: Any, planner: Any, tasks: set |
         ctx: Context, sender: str, job: Job, name: str, data: bytes, started: float, tx_hash: str = ""
     ) -> None:
         task = track(asyncio.create_task(runner.run(job, name, data)))
-        budget = max(SLA_SECONDS - (time.perf_counter() - started), 3)
+        budget = max(SLA_SECONDS - (time.perf_counter() - started), SLA_MIN_BUDGET_S)
         try:
             await asyncio.wait_for(asyncio.shield(task), timeout=budget)
         except asyncio.TimeoutError:
@@ -422,12 +426,16 @@ def build_agent(settings: Any, runner: Any, hub: Any, planner: Any, tasks: set |
         if msg.funds.payment_method != "fet_direct" or msg.funds.currency != "FET":
             await ctx.send(sender, CancelPayment(transaction_id=msg.transaction_id, reason="Only FET (fet_direct) is accepted."))
             return
+        # Claim the job before the (slow) ledger check so a redelivered or concurrent CommitPayment can't
+        # start it twice; put it back if verification fails so the user can retry.
+        pending.pop(job.id, None)
         ok, reason = await verifier.verify(msg.transaction_id, wallet, price)
         if not ok:
+            if job.can_advance(JobState.PAID):
+                pending[job.id] = entry
             await ctx.send(sender, CancelPayment(transaction_id=msg.transaction_id, reason=reason))
             await ctx.send(sender, text_msg(f"### {AGENT_NAME}\n\nI couldn't verify that payment: {reason}."))
             return
-        pending.pop(job.id, None)
         job.advance(JobState.PAID, f"tx {msg.transaction_id[:10]}…")
         hub.update(job)
         await ctx.send(sender, CompletePayment(transaction_id=msg.transaction_id))
