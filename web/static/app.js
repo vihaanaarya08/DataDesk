@@ -136,7 +136,7 @@ function uploadNote() {
   p.setAttribute('stroke-linejoin', 'round');
   icon.append(p);
   return h('p', { class: 'upload-note', id: 'upload-note', hidden: true }, icon,
-    h('span', {}, 'Your file runs in a single-use Luxor VM that is destroyed after the job. Uploaded jobs are private: only you see the code and results, via your job link.'));
+    h('span', {}, 'Your file runs in a single-use Luxor VM that is destroyed after the job. A short preview (column names and a few rows) goes to the AI model to write the code. Uploaded jobs are private: only you see the code and results, via your job link, and the file is never stored.'));
 }
 
 function selectUpload(info) {

@@ -96,7 +96,7 @@ async def test_sandbox_crash_fails_job_and_still_closes():
     job = demo_job()
     await JobRunner(FakePlanner(["a"]), lambda: sbx, Limits()).run(job, "d.csv", b"x")
     assert job.state is JobState.FAILED
-    assert "vm lost" in job.history[-1].note
+    assert "went wrong" in job.history[-1].note  # internal error text never leaks
     assert sbx.closed
 
 
@@ -112,7 +112,36 @@ async def test_rejects_oversized_file_without_starting_sandbox():
 @pytest.mark.asyncio
 async def test_updates_are_published_for_each_state():
     seen = []
-    sbx = FakeSandbox([RunResult(ok=True, stdout="", stderr="", charts={})])
+    sbx = FakeSandbox([RunResult(ok=True, stdout="avg=2", stderr="", charts={})])
     runner = JobRunner(FakePlanner(["x"]), lambda: sbx, Limits(), on_update=lambda j: seen.append(j.state))
     await runner.run(demo_job(), "d.csv", b"x")
     assert seen == [JobState.SANDBOX_STARTING, JobState.RUNNING, JobState.REPORTING, JobState.DONE]
+
+
+@pytest.mark.asyncio
+async def test_empty_output_is_treated_as_failure_and_retried():
+    sbx = FakeSandbox([
+        RunResult(ok=True, stdout="   ", stderr="", charts={}),
+        RunResult(ok=True, stdout="avg=2", stderr="", charts={}),
+    ])
+    planner = FakePlanner(["print()", "print('avg=2')"])
+    job = demo_job()
+    await JobRunner(planner, lambda: sbx, Limits()).run(job, "d.csv", b"x")
+    assert job.state is JobState.DONE and job.attempts == 2
+    assert "printed nothing" in planner.fix_calls[0]
+
+
+@pytest.mark.asyncio
+async def test_deadline_fails_job_and_closes_sandbox():
+    import asyncio as _asyncio
+
+    class SlowPlanner(FakePlanner):
+        async def write_code(self, question, data_preview):
+            await _asyncio.sleep(1)
+            return "x"
+
+    sbx = FakeSandbox([])
+    job = demo_job()
+    await JobRunner(SlowPlanner([]), lambda: sbx, Limits(job_deadline_s=0.1)).run(job, "d.csv", b"x")
+    assert job.state is JobState.FAILED and "longer than" in job.history[-1].note
+    assert sbx.closed

@@ -24,14 +24,30 @@ class WarmPool:
         self._lock = threading.Lock()
         self._filling = 0
         self._stopped = False
+        self._stop_event = threading.Event()
 
     @property
     def ready_count(self) -> int:
         with self._lock:
             return len(self._ready)
 
-    def start(self) -> None:
+    def start(self, refresh_every_s: float = 60) -> None:
         self._refill()
+        if self._size > 0:
+            threading.Thread(target=self._refresher, args=(refresh_every_s,), daemon=True).start()
+
+    def _refresher(self, every: float) -> None:
+        """Proactively swap out stale VMs so a quiet period never leaves the next job with a cold start."""
+        while not self._stop_event.wait(every):
+            stale = []
+            with self._lock:
+                now = time.monotonic()
+                fresh = deque((b, x) for b, x in self._ready if now - b <= self._max_idle)
+                stale = [x for b, x in self._ready if now - b > self._max_idle]
+                self._ready = fresh
+            for box in stale:
+                _safe_close(box)
+            self._refill()
 
     def _refill(self) -> None:
         with self._lock:
@@ -76,6 +92,7 @@ class WarmPool:
     def shutdown(self) -> None:
         with self._lock:
             self._stopped = True
+            self._stop_event.set()
             boxes = [b for _, b in self._ready]
             self._ready.clear()
         for box in boxes:

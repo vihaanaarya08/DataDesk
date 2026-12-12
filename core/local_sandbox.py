@@ -7,13 +7,14 @@ LLM-written code never runs on the server itself.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from core.sandbox import RunResult, _PRELUDE
+from core.sandbox import MAX_CHART_BYTES, MAX_CHARTS, RunResult, _PRELUDE, is_safe_chart
 
 MAX_OUTPUT = 200_000
 
@@ -42,13 +43,17 @@ class LocalSandbox:
                 capture_output=True,
                 text=True,
                 timeout=timeout,
+                # scrubbed environment: never expose server secrets to analysis code
+                env={"PATH": os.environ.get("PATH", os.defpath), "HOME": str(self._dir), "MPLBACKEND": "Agg",
+                     "MPLCONFIGDIR": str(self._dir), "PYTHONDONTWRITEBYTECODE": "1"},
             )
         except subprocess.TimeoutExpired as exc:
             return RunResult(ok=False, stdout=str(exc.stdout or ""), stderr=f"Timed out after {timeout}s.")
         charts = {}
         if proc.returncode == 0:
             for p in sorted((self._dir / "charts").glob("*.png")):
-                charts[p.name] = p.read_bytes()
+                if is_safe_chart(p.name) and p.stat().st_size <= MAX_CHART_BYTES and len(charts) < MAX_CHARTS:
+                    charts[p.name] = p.read_bytes()
         return RunResult(
             ok=proc.returncode == 0,
             stdout=proc.stdout[-MAX_OUTPUT:],

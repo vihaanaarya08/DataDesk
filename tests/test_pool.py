@@ -79,3 +79,12 @@ def test_shutdown_closes_ready_sandboxes():
     boxes = [b for _, b in pool._ready]
     pool.shutdown()
     assert all(b.closed for b in boxes)
+
+
+def test_refresher_replaces_stale_without_a_take():
+    pool = WarmPool(lambda: Box(), size=1, max_idle_s=0.05)
+    pool.start(refresh_every_s=0.03)
+    assert _wait(lambda: pool.ready_count == 1)
+    first = pool._ready[0][1]
+    assert _wait(lambda: first.closed and pool.ready_count == 1)
+    pool.shutdown()

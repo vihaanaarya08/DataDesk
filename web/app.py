@@ -8,9 +8,10 @@ from __future__ import annotations
 import asyncio
 import csv
 import json
+import secrets
 import logging
 import time
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -26,7 +27,7 @@ from core.job_runner import JobRunner, Limits
 from core.local_sandbox import LocalSandbox
 from core.planner import AsiPlanner, OfflinePlanner
 from core.realtime import Broadcaster, NullBroadcaster, SupabaseBroadcaster
-from core.states import Job
+from core.states import Job, JobState
 from core.store import D1Store, JobStore, MemoryStore
 
 log = logging.getLogger("datadesk")
@@ -40,6 +41,12 @@ BOOK = ROOT.parent / "docs" / "book"
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 RATE_LIMIT = 3  # demo jobs per IP per window
 RATE_WINDOW_S = 600
+CSP = (
+    "default-src 'self'; script-src 'self' https://esm.sh; "
+    "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh; img-src 'self' data: blob:; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
+    "frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+)
 
 
 class DemoJobIn(BaseModel):
@@ -48,42 +55,86 @@ class DemoJobIn(BaseModel):
 
 
 class Hub:
-    """Live jobs in memory + persistence + fan-out to SSE listeners and Supabase."""
+    """Live jobs in memory + persistence + fan-out to SSE listeners and Supabase.
+
+    update() runs on the event loop and never does network I/O itself: remote writes (D1, R2,
+    Supabase) go through one background worker, which also keeps each job's writes in order.
+    """
+
+    MAX_LIVE = 200
 
     def __init__(self, store: JobStore, charts: ChartStore, broadcaster: Broadcaster) -> None:
         self.store = store
         self.charts = charts
+        self.private_charts = MemoryCharts(max_items=100)  # uploads: memory only, never R2
         self.broadcaster = broadcaster
-        self.live: dict[str, Job] = {}
+        self.live: OrderedDict[str, Job] = OrderedDict()
         self.private: set[str] = set()
         self._saved_charts: set[str] = set()
         self._listeners: dict[str, set[asyncio.Queue]] = defaultdict(set)
         self._loop: asyncio.AbstractEventLoop | None = None
+        self._queue: asyncio.Queue | None = None
+        self._remote = not isinstance(store, MemoryStore) or not isinstance(charts, MemoryCharts) or not isinstance(
+            broadcaster, NullBroadcaster
+        )
 
     def bind_loop(self, loop: asyncio.AbstractEventLoop) -> None:
         self._loop = loop
+        self._queue = asyncio.Queue()
 
-    def update(self, job: Job) -> None:
-        self.live[job.id] = job
-        for name, data in list(job.charts.items()):
+    async def worker(self) -> None:
+        assert self._queue is not None
+        while True:
+            item = await self._queue.get()
+            try:
+                await asyncio.to_thread(self._persist, *item)
+            except Exception:
+                log.exception("persist failed")
+
+    def _persist(self, job: Job, view: dict[str, Any], charts: dict[str, bytes]) -> None:
+        private = job.id in self.private
+        target = self.private_charts if private else self.charts
+        for name, data in charts.items():
             key = f"{job.id}/{name}"
-            if key in self._saved_charts:
+            if key in self._saved_charts or not data:
                 continue
             try:
-                self.charts.put(job.id, name, data)
+                target.put(job.id, name, data)
                 self._saved_charts.add(key)
             except Exception:
                 log.exception("chart upload failed for %s", key)
+        if private:
+            return
+        try:
+            self.store.save(job)
+        except Exception:
+            log.exception("store save failed for %s", job.id)
+        self.broadcaster.publish(view)
+
+    def update(self, job: Job) -> None:
+        self.live[job.id] = job
+        self.live.move_to_end(job.id)
         view = job.public_view()
-        if job.id not in self.private:  # uploads stay in memory only: never persisted or broadcast
-            try:
-                self.store.save(job)
-            except Exception:
-                log.exception("store save failed for %s", job.id)
-            self.broadcaster.publish(view)
+        charts = {n: d for n, d in job.charts.items() if f"{job.id}/{n}" not in self._saved_charts}
+        if self._remote and self._queue is not None:
+            self._queue.put_nowait((job, view, charts))
+        else:
+            self._persist(job, view, charts)
         if self._loop:
             for q in list(self._listeners.get(job.id, ())):
                 self._loop.call_soon_threadsafe(q.put_nowait, view)
+        self._evict()
+
+    def _evict(self) -> None:
+        while len(self.live) > self.MAX_LIVE:
+            oldest = next((jid for jid, j in self.live.items() if j.is_terminal or j.state is JobState.FAILED), None)
+            if oldest is None:
+                return
+            self.live.pop(oldest)
+            self.private.discard(oldest)
+
+    def job(self, job_id: str) -> Job | None:
+        return self.live.get(job_id)
 
     def view(self, job_id: str) -> dict[str, Any] | None:
         job = self.live.get(job_id)
@@ -95,7 +146,11 @@ class Hub:
         return q
 
     def unsubscribe(self, job_id: str, q: asyncio.Queue) -> None:
-        self._listeners[job_id].discard(q)
+        listeners = self._listeners.get(job_id)
+        if listeners is not None:
+            listeners.discard(q)
+            if not listeners:
+                self._listeners.pop(job_id, None)
 
 
 def load_catalog(directory: Path | None = None) -> list[dict[str, Any]]:
@@ -118,8 +173,8 @@ def load_catalog(directory: Path | None = None) -> list[dict[str, Any]]:
 
 def build_app(settings: config.Settings | None = None, runner_override: JobRunner | None = None) -> FastAPI:
     settings = settings or config.load()
-    if settings.is_production and not settings.luxor_api_key:
-        raise RuntimeError("Production requires LUXOR_API_KEY: LLM code must only run in Luxor sandboxes.")
+    if settings.env != "development" and not settings.luxor_api_key:
+        raise RuntimeError("Outside development, LUXOR_API_KEY is required: analysis code must only run in Luxor sandboxes.")
 
     store: JobStore = (
         D1Store(settings.cf_account_id, settings.d1_database_id, settings.cf_api_token) if settings.use_d1 else MemoryStore()
@@ -158,39 +213,72 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         hub.bind_loop(asyncio.get_running_loop())
-        if pool:
-            pool.start()
-        if isinstance(store, D1Store):
-            await asyncio.to_thread(store.migrate)
+        worker = asyncio.create_task(hub.worker())
         agent_task = None
-        if settings.agent_enabled and settings.agent_seed:
-            from protocols.agent_factory import build_agent
+        try:
+            if pool:
+                pool.start()
+            if isinstance(store, D1Store):
+                try:
+                    await asyncio.to_thread(store.migrate)
+                except Exception:
+                    log.exception("D1 migrate failed; continuing (tables may already exist)")
+            if settings.agent_enabled and settings.agent_seed:
+                agent_task = _start_agent(app)
+            yield
+        finally:
+            for t in (agent_task, worker):
+                if t:
+                    t.cancel()
+            await asyncio.gather(*(t for t in (agent_task, worker) if t), return_exceptions=True)
+            if pool:
+                await asyncio.to_thread(pool.shutdown)
 
-            agent = build_agent(settings, runner, hub, planner)
-            app.state.agent_address = agent.address
-            agent_task = asyncio.create_task(agent.run_async())
-            log.info("Fetch.ai agent started: %s", agent.address)
-        yield
-        if agent_task:
-            agent_task.cancel()
-        if pool:
-            await asyncio.to_thread(pool.shutdown)
+    def _start_agent(app: FastAPI) -> asyncio.Task | None:
+        import socket
+
+        with socket.socket() as sock:
+            if sock.connect_ex(("127.0.0.1", settings.agent_port)) == 0:
+                log.error("agent port %s is busy; agent disabled (web app keeps running)", settings.agent_port)
+                return None
+        from protocols.agent_factory import build_agent
+
+        agent = build_agent(settings, runner, hub, planner, tasks)
+        app.state.agent_address = agent.address
+        app.state.agent_wallet = str(agent.wallet.address())
+
+        async def supervised() -> None:
+            try:
+                await agent.run_async()
+            except (Exception, SystemExit):  # uagents' server can sys.exit on bind errors: never kill the web app
+                log.exception("Fetch.ai agent stopped")
+            finally:
+                app.state.agent_address = None
+
+        log.info("Fetch.ai agent starting: %s", agent.address)
+        return asyncio.create_task(supervised())
 
     app = FastAPI(title="DataDesk", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.agent_address = None
+    app.state.agent_wallet = None
     app.state.hub = hub
     app.state.runner = runner
     app.state.tasks = tasks
 
     def _client_ip(request: Request) -> str:
         fwd = request.headers.get("x-forwarded-for")
-        if fwd:
-            return fwd.split(",")[0].strip()
+        if fwd:  # Render appends the real client IP last; earlier entries are client-controlled
+            return fwd.split(",")[-1].strip()
         return request.client.host if request.client else "?"
 
     def _rate_limit(request: Request) -> None:
-        q = hits[_client_ip(request)]
+        if runner.busy:
+            raise HTTPException(503, "DataDesk is busy with other jobs right now. Try again in a minute.")
         now = time.monotonic()
+        if len(hits) > 5000:  # prune idle IPs so the table can't grow forever
+            for key in [k for k, v in hits.items() if not v or now - v[-1] > RATE_WINDOW_S]:
+                hits.pop(key, None)
+        q = hits[_client_ip(request)]
         while q and now - q[0] > RATE_WINDOW_S:
             q.popleft()
         if len(q) >= RATE_LIMIT:
@@ -307,18 +395,22 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         )
 
     @app.get("/api/jobs/{job_id}/charts/{name}")
-    async def chart(job_id: str, name: str) -> Response:
-        # Job ids are random (48 bits), so a chart URL works like an unlisted link.
-        view = await _view(job_id)
+    async def chart(job_id: str, name: str, t: str | None = None) -> Response:
+        live = hub.job(job_id)
+        view = live.public_view() if live else await asyncio.to_thread(store.get, job_id)
         if not view:
             raise HTTPException(404, "Chart not found.")
+        if not view.get("demo"):  # ASI:One jobs: only the user's own link (with its secret token) works
+            if not live or not t or not secrets.compare_digest(t, live.share_token):
+                raise HTTPException(404, "Chart not found.")
+        source = hub.private_charts if job_id in hub.private else charts
         try:
-            data = await asyncio.to_thread(charts.get, job_id, name)
+            data = await asyncio.to_thread(source.get, job_id, name)
         except ValueError:
             raise HTTPException(400, "Bad chart name.") from None
         if not data:
             raise HTTPException(404, "Chart not found.")
-        return Response(data, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+        return Response(data, media_type="image/png", headers={"Cache-Control": "private, max-age=86400"})
 
     @app.get("/api/stats")
     async def stats() -> dict[str, Any]:
@@ -337,6 +429,9 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
         resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Content-Security-Policy", CSP)
+        if settings.env != "development":
+            resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
         return resp
 
     if BOOK.exists():

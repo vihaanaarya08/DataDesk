@@ -7,6 +7,7 @@ LUXOR_API_KEY is read from the server environment by the SDK.
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -16,6 +17,13 @@ WORKDIR = "job"
 SCRIPT = f"{WORKDIR}/analysis.py"
 CHART_DIR = f"{WORKDIR}/charts"
 MAX_OUTPUT_BYTES = 200_000
+MAX_CHARTS = 5
+MAX_CHART_BYTES = 2 * 1024 * 1024
+_SAFE_CHART = re.compile(r"^[A-Za-z0-9_-]{1,80}\.png$")
+
+
+def is_safe_chart(name: str) -> bool:
+    return bool(_SAFE_CHART.match(name or ""))
 
 # Runs before the analysis so headless matplotlib works and charts land in one folder.
 _PRELUDE = (
@@ -50,11 +58,19 @@ class LuxorSandbox:
             cpu_cores=cpu_cores,
             memory_mb=memory_mb,
             idle_timeout_minutes=max_minutes,
+            max_duration=max_minutes * 60,
+            allow_inbound=False,
+            # LLM-written code runs here: the only network it may reach is PyPI (for pandas/matplotlib).
+            allow_domains=["pypi.org", "files.pythonhosted.org"],
             tags=["datadesk"],
         )
         self.id = getattr(self._sb, "id", "")
-        self._sb.fs.mkdir(CHART_DIR)
-        self._ensure_libs()
+        try:
+            self._sb.fs.mkdir(CHART_DIR)
+            self._ensure_libs()
+        except BaseException:
+            self.close()  # never leak a half-set-up VM
+            raise
 
     def _ensure_libs(self) -> None:
         check = self._sb.exec("python3", "-c", "import pandas, matplotlib", timeout=30)
@@ -79,8 +95,11 @@ class LuxorSandbox:
         if res.ok:
             for info in self._sb.fs.list(CHART_DIR):
                 name = getattr(info, "name", "")
-                if name.lower().endswith(".png"):
-                    charts[name] = self._sb.fs.read_bytes(f"{CHART_DIR}/{name}")
+                size = getattr(info, "size", 0) or 0
+                if is_safe_chart(name) and size <= MAX_CHART_BYTES and len(charts) < MAX_CHARTS:
+                    data = self._sb.fs.read_bytes(f"{CHART_DIR}/{name}")
+                    if len(data) <= MAX_CHART_BYTES:
+                        charts[name] = data
         stderr = res.stderr_text
         if res.timed_out:
             stderr = f"Timed out after {timeout}s.\n{stderr}"

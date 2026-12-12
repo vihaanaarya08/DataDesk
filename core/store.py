@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 from typing import Any, Protocol
 
 import httpx
@@ -18,6 +19,7 @@ import httpx
 from core.states import Job
 
 CF_API = "https://api.cloudflare.com"
+D1_RETRIES = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS jobs (
@@ -108,8 +110,23 @@ class D1Store:
         )
 
     def _query(self, sql: str, params: list[Any] | None = None) -> list[dict[str, Any]]:
-        resp = self._client.post(self._url, json={"sql": sql, "params": params or []})
-        data = resp.json()
+        payload = {"sql": sql, "params": params or []}
+        resp = None
+        for attempt in range(D1_RETRIES):
+            try:
+                resp = self._client.post(self._url, json=payload)
+            except httpx.TransportError:
+                if attempt == D1_RETRIES - 1:
+                    raise
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            if resp.status_code < 500 and resp.status_code != 429:
+                break
+            time.sleep(0.5 * (attempt + 1))
+        try:
+            data = resp.json()
+        except ValueError:
+            raise RuntimeError(f"D1 query failed: HTTP {resp.status_code}") from None
         if not data.get("success"):
             msgs = "; ".join(e.get("message", "?") for e in data.get("errors", []))
             raise RuntimeError(f"D1 query failed: {msgs or resp.status_code}")

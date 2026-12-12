@@ -5,7 +5,7 @@ The Console shows these states live, so every allowed transition is spelled out 
 
 from __future__ import annotations
 
-import uuid
+import secrets
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
@@ -79,11 +79,12 @@ class Job:
     runtime: str = ""
     dataset: str = ""
     paid: bool = False
+    share_token: str = field(default_factory=lambda: secrets.token_urlsafe(16))
     created_at: str = field(default_factory=_now)
 
     @classmethod
     def new(cls, question: str, session_id: str, sender: str, demo: bool = False) -> Job:
-        job = cls(id=uuid.uuid4().hex[:12], question=question, session_id=session_id, sender=sender, demo=demo)
+        job = cls(id=secrets.token_hex(12), question=question, session_id=session_id, sender=sender, demo=demo)
         job.history.append(StateChange(JobState.RECEIVED, job.created_at))
         return job
 
@@ -117,13 +118,15 @@ class Job:
             "attempts": self.attempts,
             "created_at": self.created_at,
             "history": [{"state": h.state.value, "at": h.at, "note": h.note} for h in self.history],
-            "chart_names": sorted(self.charts),
-            "sandbox_id": self.sandbox_id,
+            "chart_names": [],
+            "sandbox_id": "",
             "runtime": self.runtime,
             "source": "console" if self.demo else "asi1",
         }
         if self.demo:
             view.update(
+                chart_names=sorted(self.charts),
+                sandbox_id=self.sandbox_id,
                 question=self.question,
                 dataset=self.dataset,
                 code=self.code,

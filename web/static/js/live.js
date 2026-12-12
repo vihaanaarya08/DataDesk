@@ -6,7 +6,7 @@
 
 import { fetchJSON } from './util.js';
 
-const SUPABASE_ESM = 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_ESM = 'https://esm.sh/@supabase/supabase-js@2.49.4';
 const CONNECT_TIMEOUT_MS = 5000;
 
 let realtimePromise = null;
