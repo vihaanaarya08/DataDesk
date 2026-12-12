@@ -17,6 +17,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
+import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -42,6 +43,7 @@ BOOK = ROOT.parent / "docs" / "book"
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 RATE_LIMIT = 3  # demo jobs per IP per window
 RATE_WINDOW_S = 600
+KEEP_AWAKE_EVERY_S = 600  # 10 min, under the free plan's ~15 min idle limit
 CSP = (
     "default-src 'self'; script-src 'self' https://esm.sh; "
     "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh; img-src 'self' data: blob:; "
@@ -222,10 +224,23 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
     hits: dict[str, deque] = defaultdict(deque)
     tasks: set[asyncio.Task] = set()
 
+    async def _keep_awake() -> None:
+        """Free hosting sleeps after ~15 idle minutes, and a sleeping agent can't answer ASI:One.
+        Ping our own public URL so the platform sees traffic."""
+        url = settings.public_url.rstrip("/") + "/api/health"
+        async with httpx.AsyncClient(timeout=20) as client:
+            while True:
+                await asyncio.sleep(KEEP_AWAKE_EVERY_S)
+                try:
+                    await client.get(url)
+                except httpx.HTTPError as exc:
+                    log.warning("keep-awake ping failed: %s", type(exc).__name__)
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         hub.bind_loop(asyncio.get_running_loop())
         worker = asyncio.create_task(hub.worker())
+        keep_awake = asyncio.create_task(_keep_awake()) if settings.public_url and settings.is_production else None
         agent_task = None
         try:
             if pool:
@@ -247,10 +262,10 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
                     app.state.agent_status = f"failed to start ({type(exc).__name__}: {str(exc)[:200]})"
             yield
         finally:
-            for t in (agent_task, worker):
+            for t in (agent_task, worker, keep_awake):
                 if t:
                     t.cancel()
-            await asyncio.gather(*(t for t in (agent_task, worker) if t), return_exceptions=True)
+            await asyncio.gather(*(t for t in (agent_task, worker, keep_awake) if t), return_exceptions=True)
             if pool:
                 await asyncio.to_thread(pool.shutdown)
 
