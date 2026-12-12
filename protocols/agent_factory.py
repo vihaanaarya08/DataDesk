@@ -254,6 +254,7 @@ def build_agent(settings: Any, runner: Any, hub: Any, planner: Any, tasks: set |
         port=settings.agent_port,
         mailbox=os.getenv("AGENT_MAILBOX", "true").lower() == "true",
         publish_agent_details=True,
+        loop=asyncio.get_running_loop(),  # share uvicorn's loop; the policy loop differs under uvloop
     )
     wallet = str(agent.wallet.address())
     price = settings.price_fet

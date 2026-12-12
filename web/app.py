@@ -9,6 +9,7 @@ import asyncio
 import csv
 import json
 import secrets
+import sys
 import logging
 import time
 from collections import OrderedDict, defaultdict, deque
@@ -208,6 +209,8 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         except Exception:
             # Keep the product usable if Luxor is down: run locally, clearly labelled on the job.
             log.exception("Luxor sandbox unavailable; falling back to local runner")
+            exc = sys.exc_info()[1]
+            app.state.luxor_error = f"{type(exc).__name__}: {str(exc)[:240]}"
             fallback = LocalSandbox()
             fallback.runtime = "local (Luxor unavailable)"
             return fallback
@@ -283,6 +286,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
     app.state.agent_address = None
     app.state.agent_wallet = None
     app.state.agent_status = "starting"
+    app.state.luxor_error = None
     app.state.hub = hub
     app.state.runner = runner
     app.state.tasks = tasks
@@ -326,6 +330,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             "planner": planner.name,
             "agent_address": addr,
             "agent_status": app.state.agent_status,
+            "luxor_last_error": app.state.luxor_error,
             "asi1_chat_url": f"https://asi1.ai/ai/{addr}" if addr else None,
             "price": f"{settings.price_fet} FET",
             "limits": {"max_attempts": 3, "run_timeout_s": 60, "max_file_mb": 20, "upload_mb": 2},
