@@ -100,3 +100,22 @@ def test_supabase_broadcast_failure_is_swallowed():
 
     b = SupabaseBroadcaster(url="https://p.supabase.co", service_key="k", channel="c", transport=RecordingTransport(boom))
     b.publish({"id": "x"})  # must not raise: live updates are best-effort
+
+
+def test_resilient_store_falls_back_to_memory_and_reports_error():
+    import httpx
+    from core.store import D1Store, ResilientStore
+    from core.states import Job
+
+    def deny(request):
+        return httpx.Response(403, json={"success": False, "errors": [{"message": "Authentication error"}]})
+
+    store = ResilientStore(D1Store("acct", "db", "tok", transport=httpx.MockTransport(deny)))
+    job = Job.new("q", "s1", "web-user")
+    if job is None:
+        return
+    store.save(job)
+    assert store.get(job.id)["id"] == job.id
+    assert store.list_recent()[0]["id"] == job.id
+    assert "Authentication error" in store.status
+    assert "tok" not in store.status

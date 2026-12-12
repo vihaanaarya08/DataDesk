@@ -30,7 +30,7 @@ from core.local_sandbox import LocalSandbox
 from core.planner import AsiPlanner, OfflinePlanner
 from core.realtime import Broadcaster, NullBroadcaster, SupabaseBroadcaster
 from core.states import Job, JobState
-from core.store import D1Store, JobStore, MemoryStore
+from core.store import D1Store, JobStore, MemoryStore, ResilientStore
 
 log = logging.getLogger("datadesk")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -181,7 +181,9 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         raise RuntimeError("Outside development, LUXOR_API_KEY is required: analysis code must only run in Luxor sandboxes.")
 
     store: JobStore = (
-        D1Store(settings.cf_account_id, settings.d1_database_id, settings.cf_api_token) if settings.use_d1 else MemoryStore()
+        ResilientStore(D1Store(settings.cf_account_id, settings.d1_database_id, settings.cf_api_token))
+        if settings.use_d1
+        else MemoryStore()
     )
     charts: ChartStore = (
         R2Charts(settings.cf_account_id, settings.r2_bucket, settings.r2_access_key_id, settings.r2_secret_access_key)
@@ -246,7 +248,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         try:
             if pool:
                 pool.start()
-            if isinstance(store, D1Store):
+            if isinstance(store, ResilientStore):
                 try:
                     await asyncio.to_thread(store.migrate)
                 except Exception:
@@ -381,6 +383,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             "agent_address": addr,
             "agent_status": app.state.agent_status,
             "luxor_last_error": app.state.luxor_error,
+            "storage": store.status if isinstance(store, ResilientStore) else "memory",
             "agentverse_status": app.state.agentverse_status,
             "asi1_chat_url": f"https://asi1.ai/ai/{addr}" if addr else None,
             "price": f"{settings.price_fet} FET",

@@ -159,3 +159,50 @@ class D1Store:
 
     def stats(self) -> dict[str, Any]:
         return compute_stats(self.list_recent(500))
+
+
+class ResilientStore:
+    """D1 with a memory copy: a D1 outage or bad token never breaks the site.
+
+    Every save lands in memory first, then D1. Reads come from D1 and fall back to memory.
+    `last_error` holds the latest D1 error (Cloudflare's message, never the token) for /api/config.
+    """
+
+    def __init__(self, primary: D1Store, fallback: MemoryStore | None = None) -> None:
+        self.primary = primary
+        self.fallback = fallback or MemoryStore()
+        self.last_error: str | None = None
+        self.ok_once = False
+
+    def _try(self, op, fallback_op):
+        try:
+            result = op()
+        except Exception as exc:  # network, auth or SQL error: degrade to memory
+            self.last_error = f"{type(exc).__name__}: {str(exc)[:200]}"
+            return fallback_op()
+        self.last_error = None
+        self.ok_once = True
+        return result
+
+    @property
+    def status(self) -> str:
+        if self.last_error:
+            return f"d1 error, using memory ({self.last_error})"
+        return "d1" if self.ok_once else "d1 (not used yet)"
+
+    def migrate(self) -> None:
+        self._try(self.primary.migrate, lambda: None)
+
+    def save(self, job: Job) -> None:
+        self.fallback.save(job)
+        self._try(lambda: self.primary.save(job), lambda: None)
+
+    def get(self, job_id: str) -> dict[str, Any] | None:
+        found = self._try(lambda: self.primary.get(job_id), lambda: None)
+        return found or self.fallback.get(job_id)
+
+    def list_recent(self, limit: int = 30) -> list[dict[str, Any]]:
+        return self._try(lambda: self.primary.list_recent(limit), lambda: self.fallback.list_recent(limit))
+
+    def stats(self) -> dict[str, Any]:
+        return compute_stats(self.list_recent(500))
