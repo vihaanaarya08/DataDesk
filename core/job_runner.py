@@ -130,7 +130,10 @@ class JobRunner:
             raise
         except Exception as exc:  # any crash -> FAILED; only the error class is public, details stay in server logs
             log.exception("job %s crashed", job.id)
-            self._fail(job, f"Something went wrong on our side ({type(exc).__name__} during {job.state.value}). Please try again.")
+            detail = f"{type(exc).__name__} during {job.state.value}"
+            if type(exc).__module__.startswith(("tenki_sandbox", "luxor_ai")):
+                detail += f": {str(exc)[:160]}"  # sandbox-provider errors describe the VM, never user data
+            self._fail(job, f"Something went wrong on our side ({detail}). Please try again.")
         finally:
             if sandbox is not None:
                 try:

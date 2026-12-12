@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -65,14 +66,26 @@ class LuxorSandbox:
             # LLM-written code runs here: the only network it may reach is PyPI (for pandas/matplotlib).
             allow_domains=["pypi.org", "files.pythonhosted.org"],
             tags=["datadesk"],
+            wait_for_runtime=True,  # the VM's guest agent must be up before we touch files or run commands
         )
         self.id = getattr(self._sb, "id", "")
         try:
-            self._sb.fs.mkdir(CHART_DIR)
+            self._retry_until_ready(lambda: self._sb.fs.mkdir(CHART_DIR))
             self._ensure_libs()
         except BaseException:
             self.close()  # never leak a half-set-up VM
             raise
+
+    def _retry_until_ready(self, op, attempts: int = 6, delay_s: float = 2.0):
+        """Luxor answers FAILED_PRECONDITION (InvalidStateError) while a fresh VM is still booting: wait and retry."""
+        for attempt in range(attempts):
+            try:
+                return op()
+            except Exception as exc:
+                if type(exc).__name__ != "InvalidStateError" or attempt == attempts - 1:
+                    raise
+                log.info("sandbox %s not ready yet (%s); retrying", self.id, exc)
+                time.sleep(delay_s)
 
     def _ensure_libs(self) -> None:
         check = self._sb.exec("python3", "-c", "import pandas, matplotlib", timeout=30)
