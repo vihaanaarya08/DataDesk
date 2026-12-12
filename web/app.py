@@ -43,6 +43,7 @@ BOOK = ROOT.parent / "docs" / "book"
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 RATE_LIMIT = 3  # demo jobs per IP per window
 RATE_WINDOW_S = 600
+AGENT_DESCRIPTION = "AI data analyst with its own computer: send a question and a CSV, it runs Python in a fresh Luxor VM, fixes its own errors and returns a report with charts. First job free."
 KEEP_AWAKE_EVERY_S = 600  # 10 min, under the free plan's ~15 min idle limit
 CSP = (
     "default-src 'self'; script-src 'self' https://esm.sh; "
@@ -269,6 +270,36 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             if pool:
                 await asyncio.to_thread(pool.shutdown)
 
+    def _attach_profile(agent) -> None:
+        """Profile shown on Agentverse and used by ASI:One to find the agent."""
+        readme = ROOT.parent / "docs" / "AGENTVERSE_README.md"
+        if readme.exists() and not getattr(agent, "_readme", None):
+            agent._readme = readme.read_text(encoding="utf-8")
+        if not getattr(agent, "_description", None):
+            agent._description = AGENT_DESCRIPTION
+
+    async def _register_in_agentverse(agent) -> None:
+        """A hosted agent can't use the local inspector, so it connects its own Agentverse mailbox,
+        the same calls the inspector's Connect button makes, using AGENTVERSE_API_KEY."""
+        from uagents.mailbox import register_in_agentverse
+        from uagents_core.registration import AgentverseConnectRequest, RegistrationRequest
+
+        await asyncio.sleep(5)  # let the agent finish starting
+        try:
+            details = RegistrationRequest(
+                address=agent.address, name=agent.name, handle=getattr(agent, "_handle", None), url=None,
+                profile=agent._build_registration_profile(), endpoints=agent._endpoints,
+                protocols=list(agent.protocols.keys()), metadata=agent.metadata,
+            )
+            result = await register_in_agentverse(
+                request=AgentverseConnectRequest(user_token=settings.agentverse_api_key, agent_type="mailbox"),
+                identity=agent._identity, prefix=agent._prefix, agentverse=agent._agentverse, agent_details=details,
+            )
+            app.state.agentverse_status = "connected" if result.success else f"not connected: {str(result.detail)[:200]}"
+        except Exception as exc:
+            log.exception("Agentverse registration failed")
+            app.state.agentverse_status = f"not connected: {type(exc).__name__}: {str(exc)[:200]}"
+
     def _start_agent(app: FastAPI) -> asyncio.Task | None:
         import socket
 
@@ -293,6 +324,9 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             finally:
                 app.state.agent_address = None
 
+        _attach_profile(agent)
+        if settings.agentverse_api_key:
+            tasks.add(asyncio.create_task(_register_in_agentverse(agent)))
         log.info("Fetch.ai agent starting: %s", agent.address)
         app.state.agent_status = "running"
         return asyncio.create_task(supervised())
@@ -302,6 +336,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
     app.state.agent_wallet = None
     app.state.agent_status = "starting"
     app.state.luxor_error = None
+    app.state.agentverse_status = "not configured (set AGENTVERSE_API_KEY)" if not settings.agentverse_api_key else "connecting"
     app.state.hub = hub
     app.state.runner = runner
     app.state.tasks = tasks
@@ -346,6 +381,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             "agent_address": addr,
             "agent_status": app.state.agent_status,
             "luxor_last_error": app.state.luxor_error,
+            "agentverse_status": app.state.agentverse_status,
             "asi1_chat_url": f"https://asi1.ai/ai/{addr}" if addr else None,
             "price": f"{settings.price_fet} FET",
             "limits": {"max_attempts": 3, "run_timeout_s": 60, "max_file_mb": 20, "upload_mb": 2},
