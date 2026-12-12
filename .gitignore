@@ -6,3 +6,4 @@ __pycache__/
 shelled/NOTES.private.md
 agent_storage/
 *.db
+dist/
