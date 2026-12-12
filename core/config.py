@@ -84,7 +84,7 @@ def load() -> Settings:
         supabase_anon_key=_get("SUPABASE_ANON_KEY"),
         supabase_service_key=_get("SUPABASE_SERVICE_ROLE_KEY"),
         realtime_channel=_get("REALTIME_CHANNEL") or "datadesk-jobs",
-        public_url=_get("PUBLIC_URL"),
+        public_url=_get("PUBLIC_URL") or _get("RENDER_EXTERNAL_URL"),
         warm_sandboxes=int(_get("WARM_SANDBOXES") or "1"),
         llm_timeout_s=float(_get("LLM_TIMEOUT_SECONDS") or "12"),
     )
