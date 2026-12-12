@@ -154,3 +154,10 @@ def test_luxor_failure_falls_back_to_labelled_local_run(monkeypatch):
             time.sleep(0.1)
     assert job["state"] == "done"
     assert job["runtime"] == "local (Luxor unavailable)"
+
+
+def test_jobs_feed_allows_cross_origin_get_only(client):
+    r = client.get("/api/jobs", headers={"Origin": "https://app.shelled.ai"})
+    assert r.headers.get("access-control-allow-origin") == "*"
+    pre = client.options("/api/jobs", headers={"Origin": "https://x.test", "Access-Control-Request-Method": "POST"})
+    assert "POST" not in pre.headers.get("access-control-allow-methods", "")

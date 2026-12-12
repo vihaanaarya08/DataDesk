@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -334,6 +335,9 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         return asyncio.create_task(supervised())
 
     app = FastAPI(title="DataDesk", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    # Read-only CORS so the Job Inspector (built on Shelled) can poll the public jobs feed.
+    # GET only, no cookies: /api/jobs carries no private fields.
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_credentials=False)
     app.state.agent_address = None
     app.state.agent_wallet = None
     app.state.agent_status = "starting"
