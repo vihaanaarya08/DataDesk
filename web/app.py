@@ -241,7 +241,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
                     agent_task = _start_agent(app)
                 except Exception as exc:
                     log.exception("Fetch.ai agent failed to start")
-                    app.state.agent_status = f"failed to start ({type(exc).__name__})"
+                    app.state.agent_status = f"failed to start ({type(exc).__name__}: {str(exc)[:200]})"
             yield
         finally:
             for t in (agent_task, worker):
@@ -271,7 +271,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
                 await agent.run_async()
             except (Exception, SystemExit) as exc:  # uagents' server can sys.exit on bind errors: never kill the web app
                 log.exception("Fetch.ai agent stopped")
-                app.state.agent_status = f"stopped ({type(exc).__name__})"
+                app.state.agent_status = f"stopped ({type(exc).__name__}: {str(exc)[:200]})"
             finally:
                 app.state.agent_address = None
 
