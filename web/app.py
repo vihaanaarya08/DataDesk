@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
 DATASETS = ROOT / "datasets"
 BOOK = ROOT.parent / "docs" / "book"
+INSPECTOR = ROOT / "inspector"  # Shelled-built Job Inspector (static Vite build)
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 RATE_LIMIT = 3  # demo jobs per IP per window
@@ -520,6 +521,8 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
         return resp
 
+    if (INSPECTOR / "index.html").exists():
+        app.mount("/inspector", StaticFiles(directory=INSPECTOR, html=True), name="inspector")
     if BOOK.exists():
         app.mount("/book", StaticFiles(directory=BOOK, html=True), name="book")
     if STATIC.exists():
