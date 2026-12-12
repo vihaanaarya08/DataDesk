@@ -29,6 +29,7 @@ from core.payments import FetVerifier, Receipt
 from core.sandbox import RunResult
 from core.states import JobState
 from tests.test_job_runner import FakePlanner, FakeSandbox
+from web import app as webapp
 
 USER = "agent1quser000000000000000000000000000000000000000000000000000000"
 TX = "AB" * 32
@@ -109,6 +110,8 @@ def no_network(monkeypatch):
         return None
 
     monkeypatch.setattr("uagents.Agent.publish_manifest", no_manifest)
+    # Agent() checks the Almanac contract version over gRPC (C core, not Python sockets): skip it.
+    monkeypatch.setattr("uagents.agent.get_almanac_contract", lambda network="testnet": None)
 
     def blocked(*args, **kwargs):
         raise AssertionError("tests must not touch the network")
@@ -213,7 +216,8 @@ async def test_first_message_is_acknowledged_then_answered_with_free_report():
     assert job.state is JobState.DONE and job.sender == USER
     assert any(s.note == af.FREE_NOTE for s in job.history)
     assert h.ctx.storage.get(f"free:{USER}") is True
-    assert h.sandboxes[0].uploaded["sales.csv"].startswith(b"")  # the real sample file was sent to the VM
+    sample = (webapp.DATASETS / "sales.csv").read_bytes()
+    assert h.sandboxes[0].uploaded == {"sales.csv": sample}  # the real sample file was sent to the VM
 
 
 async def test_second_message_gets_quote_and_payment_request():
