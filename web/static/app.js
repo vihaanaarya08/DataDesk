@@ -35,7 +35,9 @@ async function loadConfig() {
     const cfg = await fetchJSON('/api/config');
     state.config = cfg;
     state.maxAttempts = (cfg.limits && cfg.limits.max_attempts) || 3;
-    if (cfg.runtime === 'luxor') {
+    if (cfg.runtime === 'luxor' && cfg.luxor_last_error) {
+      showLuxorFallback();
+    } else if (cfg.runtime === 'luxor') {
       badge.dataset.kind = 'luxor';
       text.textContent = 'Running on Luxor microVMs';
     } else {
@@ -55,6 +57,24 @@ async function loadConfig() {
     setupHire(null);
   }
 }
+
+/** Global badge when Luxor is configured but jobs fall back to the local runner. */
+function showLuxorFallback() {
+  const badge = $('#runtime-badge');
+  badge.dataset.kind = 'local';
+  badge.title = 'Luxor is unavailable right now, so jobs run on a local fallback runner. Each job shows its own runtime.';
+  $('.runtime-text', badge).textContent = 'Luxor down: local fallback';
+}
+
+/** Label for a job's own runtime (field `runtime` on the job). */
+function runtimeLabel(runtime) {
+  if (runtime === 'luxor') return 'Luxor microVM';
+  if (runtime === 'local-dev') return 'local subprocess';
+  if (runtime && runtime.startsWith('local')) return 'local fallback';
+  return runtime || 'runtime pending';
+}
+
+function isLocalRuntime(runtime) { return Boolean(runtime) && runtime.startsWith('local'); }
 
 function setupHire(url) {
   const a = $('#cta-hire');
@@ -239,7 +259,7 @@ function setupForm() {
       openJob(res.id, { scroll: true });
       setTimeout(refreshFeed, 400);
     } catch (err) {
-      if (err.status === 429) say(`You have used your sample runs for now. ${err.message.endsWith('.') ? err.message : err.message + '.'} Watch the live feed below in the meantime.`);
+      if (err.status === 429) say(`${err.message.endsWith('.') ? err.message : err.message + '.'} Watch the live feed below in the meantime.`);
       else if (err.status === 413) say('That file is too large for the server. Keep it under 2 MB.');
       else if (err.status === 400 || err.status === 422) say(`That job was not accepted: ${readableDetail(err)}`);
       else say(`Could not start the job: ${err.message}. Check your connection and try again.`);
@@ -317,8 +337,13 @@ function openJob(id, { scroll = false, push = true } = {}) {
     onMode: (mode) => { if (state.jobId === id) setLive(mode); },
     onError: () => {
       if (state.jobId !== id) return;
-      $('#job-title').textContent = 'This job could not be found. It may have expired.';
+      $('#job-title').textContent = 'This job could not be found. It may have expired, or the server restarted. Run it again.';
       section.dataset.state = 'missing';
+      clearInterval(tickTimer);
+      stopTyping();
+      const pill = $('#job-pill');
+      pill.dataset.state = 'failed';
+      pill.textContent = 'Not found';
       setLive('closed');
     },
   });
@@ -509,10 +534,12 @@ function renderTerminal(job) {
   if (!term.log) resetTerminal();
   const pre = $('#term-body');
   const atBottom = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 40;
-  const runtime = job.runtime || (state.config && state.config.runtime) || '';
-  const host = job.sandbox_id || (runtime === 'local-dev' ? 'local-dev' : 'pending');
+  // Show the job's own runtime, never the server default: a job can fall back to local.
+  const runtime = job.runtime || '';
+  const host = job.sandbox_id || (isLocalRuntime(runtime) ? 'local' : 'pending');
+  if (runtime.startsWith('local (') && state.config && state.config.runtime === 'luxor') showLuxorFallback();
   $('#term-tag').replaceChildren(
-    h('span', { class: `rt-chip ${runtime === 'luxor' ? 'is-luxor' : runtime ? 'is-local' : ''}` }, runtime === 'luxor' ? 'Luxor microVM' : runtime === 'local-dev' ? 'local subprocess' : 'runtime pending'),
+    h('span', { class: `rt-chip ${runtime === 'luxor' ? 'is-luxor' : runtime ? 'is-local' : ''}` }, runtimeLabel(runtime)),
   );
   const parts = [];
   const line = (...xs) => parts.push(h('span', { class: 'term-line' }, ...xs), '\n');
@@ -757,7 +784,7 @@ function feedItem(j, now) {
       j.dataset && !isPrivate ? h('span', {}, j.dataset) : null,
       h('span', {}, `${j.attempts || 0} ${j.attempts === 1 ? 'try' : 'tries'}`),
       dur !== null ? h('span', {}, fmtSeconds(dur)) : null,
-      j.sandbox_id ? h('span', { class: 'fi-sbx' }, j.sandbox_id) : h('span', { class: 'fi-sbx' }, j.runtime === 'local-dev' ? 'local-dev' : 'no sandbox yet')),
+      j.sandbox_id ? h('span', { class: 'fi-sbx' }, j.sandbox_id) : h('span', { class: 'fi-sbx' }, isLocalRuntime(j.runtime) ? runtimeLabel(j.runtime) : 'no sandbox yet')),
   ];
   if (isPrivate) return h('li', { class: 'feed-item is-private', dataset: { state: j.state } }, h('div', { class: 'fi-inner' }, ...body));
   const active = state.jobId === j.id;

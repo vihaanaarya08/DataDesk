@@ -12,11 +12,14 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 from core.sandbox import MAX_CHART_BYTES, MAX_CHARTS, RunResult, _PRELUDE, is_safe_chart
 
 MAX_OUTPUT = 200_000
+# One local run at a time: two pandas/matplotlib processes can exhaust a small free-tier instance.
+_LOCAL_RUN_SLOT = threading.Semaphore(1)
 
 
 class LocalSandbox:
@@ -36,6 +39,10 @@ class LocalSandbox:
     def run_python(self, code: str, timeout: float) -> RunResult:
         script = self._dir / "analysis.py"
         script.write_text(_PRELUDE + code)
+        with _LOCAL_RUN_SLOT:
+            return self._run(timeout)
+
+    def _run(self, timeout: float) -> RunResult:
         try:
             proc = subprocess.run(  # noqa: S603 - dev-only, fixed argv, no shell
                 [sys.executable, "analysis.py"],

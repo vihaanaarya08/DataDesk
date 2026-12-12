@@ -20,6 +20,13 @@ Return ONLY one fenced Python code block (```python ... ```). No text before or 
 3. Handle dates explicitly: `pd.to_datetime(df["col"], format=..., errors="coerce")` before any `.dt` call or date comparison. Never use `.dt` on a column you have not converted.
 4. Clean what you touch: coerce numeric columns with `pd.to_numeric(..., errors="coerce")` if they may contain text, and drop or report rows that become NaN.
 5. Answer the question directly. Compare periods, segments or groups as needed and find the main driver, not just totals.
+   For "why did X change / drop / rise" questions, always do a driver breakdown, never stop at the totals:
+   a. Compute the metric for the two periods (e.g. the month in question vs the month before).
+   b. For every categorical column (region, product, channel, plan, ...) and for the most useful pairs of them, compute each segment's change and its share of the total change. Sort by absolute change and print the top 5.
+   c. Name the segment that explains most of the change and its share as a percentage ("North / Home: -$12,400, 61% of the drop").
+   d. Check the mechanism inside that segment: units vs price, and days with zero or near-zero volume (a possible outage or stockout). Print the dates if you find a gap.
+   e. Check whether other segments moved the other way (offsetting growth) and whether the next period recovered.
+   Pass a missing segment combination as 0, not as an error: use `.reindex(..., fill_value=0)` or `pivot_table(..., fill_value=0)`. Never conclude "missing data" just because one segment has no rows in one period.
 6. Print findings to stdout with real numbers: totals, percentages, changes, counts. Label every number (e.g. `print(f"March vs February: {pct:+.1f}%")`). Round sensibly. Aim for 10-40 lines of output.
 7. End the output with these tagged lines (each on its own line):
    - `HEADLINE: <one sentence answering the question, with the key number>`
