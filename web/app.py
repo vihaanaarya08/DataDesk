@@ -232,8 +232,16 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
                     await asyncio.to_thread(store.migrate)
                 except Exception:
                     log.exception("D1 migrate failed; continuing (tables may already exist)")
-            if settings.agent_enabled and settings.agent_seed:
-                agent_task = _start_agent(app)
+            if not settings.agent_enabled:
+                app.state.agent_status = "disabled (DATADESK_AGENT=0)"
+            elif not settings.agent_seed:
+                app.state.agent_status = "disabled (AGENT_SEED is not set)"
+            else:
+                try:
+                    agent_task = _start_agent(app)
+                except Exception as exc:
+                    log.exception("Fetch.ai agent failed to start")
+                    app.state.agent_status = f"failed to start ({type(exc).__name__})"
             yield
         finally:
             for t in (agent_task, worker):
@@ -249,6 +257,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         with socket.socket() as sock:
             if sock.connect_ex(("127.0.0.1", settings.agent_port)) == 0:
                 log.error("agent port %s is busy; agent disabled (web app keeps running)", settings.agent_port)
+                app.state.agent_status = "disabled (agent port busy)"
                 return None
         from protocols.agent_factory import build_agent
 
@@ -260,17 +269,20 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         async def supervised() -> None:
             try:
                 await agent.run_async()
-            except (Exception, SystemExit):  # uagents' server can sys.exit on bind errors: never kill the web app
+            except (Exception, SystemExit) as exc:  # uagents' server can sys.exit on bind errors: never kill the web app
                 log.exception("Fetch.ai agent stopped")
+                app.state.agent_status = f"stopped ({type(exc).__name__})"
             finally:
                 app.state.agent_address = None
 
         log.info("Fetch.ai agent starting: %s", agent.address)
+        app.state.agent_status = "running"
         return asyncio.create_task(supervised())
 
     app = FastAPI(title="DataDesk", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.agent_address = None
     app.state.agent_wallet = None
+    app.state.agent_status = "starting"
     app.state.hub = hub
     app.state.runner = runner
     app.state.tasks = tasks
@@ -313,6 +325,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
             "runtime": settings.runtime,
             "planner": planner.name,
             "agent_address": addr,
+            "agent_status": app.state.agent_status,
             "asi1_chat_url": f"https://asi1.ai/ai/{addr}" if addr else None,
             "price": f"{settings.price_fet} FET",
             "limits": {"max_attempts": 3, "run_timeout_s": 60, "max_file_mb": 20, "upload_mb": 2},
