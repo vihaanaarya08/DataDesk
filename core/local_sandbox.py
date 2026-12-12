@@ -1,0 +1,60 @@
+"""Local subprocess sandbox for development ONLY.
+
+Used when LUXOR_API_KEY is not set. The UI labels these jobs "local-dev", never "Luxor".
+In production (DATADESK_ENV=production) the app refuses to start without Luxor, so
+LLM-written code never runs on the server itself.
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from core.sandbox import RunResult, _PRELUDE
+
+MAX_OUTPUT = 200_000
+
+
+class LocalSandbox:
+    runtime = "local-dev"
+
+    def __init__(self) -> None:
+        self._dir = Path(tempfile.mkdtemp(prefix="datadesk-"))
+        (self._dir / "charts").mkdir()
+        self.id = ""
+
+    def upload(self, name: str, data: bytes) -> None:
+        target = (self._dir / name).resolve()
+        if self._dir.resolve() not in target.parents:
+            raise ValueError("invalid file name")
+        target.write_bytes(data)
+
+    def run_python(self, code: str, timeout: float) -> RunResult:
+        script = self._dir / "analysis.py"
+        script.write_text(_PRELUDE + code)
+        try:
+            proc = subprocess.run(  # noqa: S603 - dev-only, fixed argv, no shell
+                [sys.executable, "analysis.py"],
+                cwd=self._dir,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return RunResult(ok=False, stdout=str(exc.stdout or ""), stderr=f"Timed out after {timeout}s.")
+        charts = {}
+        if proc.returncode == 0:
+            for p in sorted((self._dir / "charts").glob("*.png")):
+                charts[p.name] = p.read_bytes()
+        return RunResult(
+            ok=proc.returncode == 0,
+            stdout=proc.stdout[-MAX_OUTPUT:],
+            stderr=proc.stderr[-MAX_OUTPUT:],
+            charts=charts,
+        )
+
+    def close(self) -> None:
+        shutil.rmtree(self._dir, ignore_errors=True)

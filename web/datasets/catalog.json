@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sales",
+    "file": "sales.csv",
+    "name": "Retail sales 2026 (Jan-Jun)",
+    "description": "Daily retail sales for January to June 2026 by region, product line and channel: units, unit price, revenue and returns. Something went wrong in March.",
+    "suggested_questions": [
+      "Why did revenue drop in March?",
+      "Which region and product line grew fastest from January to June?",
+      "How is Online doing compared with Store, month by month?",
+      "Which product lines have the highest return rate?"
+    ]
+  },
+  {
+    "id": "saas",
+    "file": "saas.csv",
+    "name": "SaaS customers 2025",
+    "description": "Monthly metrics for each customer of a SaaS product in 2025: plan, MRR, seats, logins, support tickets and whether they churned that month.",
+    "suggested_questions": [
+      "Which customers are most likely to churn, and why?",
+      "How much MRR did we lose to churn in 2025, by plan?",
+      "Do customers who log in more stay longer?",
+      "Which active customers look at risk right now?"
+    ]
+  },
+  {
+    "id": "support",
+    "file": "support.csv",
+    "name": "Support tickets 2026",
+    "description": "About 1,500 customer support tickets from January to June 2026: channel, category, priority, first response time, resolution time, CSAT score and agent.",
+    "suggested_questions": [
+      "What drives low customer satisfaction scores?",
+      "Which ticket category takes longest to resolve?",
+      "How does first response time differ by channel?",
+      "Which agents have the best CSAT, adjusted for ticket mix?"
+    ]
+  }
+]

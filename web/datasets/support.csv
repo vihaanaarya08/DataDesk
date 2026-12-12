@@ -1,0 +1,1501 @@
+ticket_id,created_at,channel,category,priority,first_response_minutes,resolution_hours,csat,agent
+T00001,2026-01-05T05:11,Social,Billing,Low,33,45.4,4,Diego
+T00002,2026-01-05T05:58,Email,Technical,Low,190,13.6,2,Ben
+T00003,2026-01-05T06:35,Email,Account,Low,97,10.7,4,Hugo
+T00004,2026-01-05T09:53,Email,Billing,Medium,153,46.8,2,Ben
+T00005,2026-01-05T12:05,Email,Account,Low,80,3.7,5,Esha
+T00006,2026-01-05T12:14,Email,Account,High,14,19.4,5,Grace
+T00007,2026-01-05T12:32,Email,Billing,Medium,206,18.4,2,Ben
+T00008,2026-01-05T19:05,Email,Shipping,Low,299,5.9,3,Esha
+T00009,2026-01-05T19:18,Email,Technical,Low,115,5.2,4,Esha
+T00010,2026-01-05T20:16,Email,Product question,Urgent,27,3.2,5,Ben
+T00011,2026-01-05T20:48,Chat,Technical,Low,15,42.0,4,Diego
+T00012,2026-01-05T21:24,Email,Shipping,High,53,11.3,3,Ava
+T00013,2026-01-06T00:30,Phone,Technical,Medium,8,16.4,4,Diego
+T00014,2026-01-06T00:46,Phone,Product question,Low,6,7.4,5,Diego
+T00015,2026-01-06T02:37,Email,Technical,High,59,15.4,5,Diego
+T00016,2026-01-06T07:22,Chat,Billing,Medium,13,28.2,5,Ben
+T00017,2026-01-06T08:01,Social,Technical,Medium,67,3.8,4,Farid
+T00018,2026-01-06T10:24,Email,Technical,Low,39,20.4,4,Hugo
+T00019,2026-01-06T15:34,Email,Billing,High,115,59.8,4,Hugo
+T00020,2026-01-06T17:15,Email,Technical,High,379,16.1,3,Diego
+T00021,2026-01-06T19:31,Chat,Shipping,Medium,19,10.0,4,Grace
+T00022,2026-01-06T21:20,Chat,Account,Low,12,4.8,4,Farid
+T00023,2026-01-06T23:02,Email,Product question,High,30,9.9,5,Ava
+T00024,2026-01-07T02:01,Chat,Technical,High,7,15.5,4,Esha
+T00025,2026-01-07T03:22,Chat,Technical,High,14,10.6,4,Esha
+T00026,2026-01-07T07:29,Email,Product question,High,50,4.2,5,Farid
+T00027,2026-01-07T14:29,Email,Billing,High,55,20.2,5,Esha
+T00028,2026-01-07T15:30,Email,Billing,Medium,219,18.7,3,Hugo
+T00029,2026-01-07T17:28,Chat,Technical,Low,9,9.0,5,Esha
+T00030,2026-01-07T17:44,Chat,Technical,High,18,15.0,4,Chloe
+T00031,2026-01-07T19:27,Chat,Billing,Medium,20,14.7,5,Esha
+T00032,2026-01-07T21:37,Email,Technical,Medium,98,11.2,4,Ava
+T00033,2026-01-07T23:48,Social,Product question,Urgent,33,3.1,5,Esha
+T00034,2026-01-08T00:28,Email,Technical,Low,86,30.2,4,Ava
+T00035,2026-01-08T01:32,Chat,Shipping,Low,11,19.8,4,Diego
+T00036,2026-01-08T03:35,Email,Product question,Low,98,5.1,5,Esha
+T00037,2026-01-08T10:07,Email,Technical,Low,82,6.3,4,Ben
+T00038,2026-01-08T14:38,Email,Account,High,31,10.2,5,Hugo
+T00039,2026-01-08T15:40,Email,Technical,Low,329,4.8,3,Esha
+T00040,2026-01-08T19:00,Phone,Product question,Low,4,9.3,5,Farid
+T00041,2026-01-08T19:32,Email,Account,Low,84,8.0,5,Chloe
+T00042,2026-01-09T02:01,Email,Technical,Medium,22,8.6,4,Chloe
+T00043,2026-01-09T02:34,Social,Technical,Medium,39,6.3,5,Hugo
+T00044,2026-01-09T03:07,Email,Technical,Low,152,8.7,3,Farid
+T00045,2026-01-09T04:49,Social,Billing,High,77,17.6,5,Grace
+T00046,2026-01-09T06:20,Social,Product question,Medium,85,5.3,4,Diego
+T00047,2026-01-09T07:02,Email,Technical,Medium,47,11.6,5,Diego
+T00048,2026-01-09T08:47,Email,Account,High,31,5.2,5,Ava
+T00049,2026-01-09T10:02,Chat,Product question,Medium,10,6.3,4,Ava
+T00050,2026-01-09T10:54,Social,Shipping,Low,109,8.7,5,Chloe
+T00051,2026-01-09T15:12,Email,Shipping,Urgent,174,10.7,2,Hugo
+T00052,2026-01-09T19:22,Chat,Account,Low,10,7.7,4,Esha
+T00053,2026-01-10T07:08,Phone,Technical,Low,12,9.9,4,Hugo
+T00054,2026-01-10T10:20,Email,Technical,High,217,23.7,3,Chloe
+T00055,2026-01-10T12:04,Chat,Billing,Low,42,38.4,5,Chloe
+T00056,2026-01-10T12:41,Chat,Technical,High,26,18.4,5,Chloe
+T00057,2026-01-10T12:59,Email,Billing,Medium,1161,24.1,3,Hugo
+T00058,2026-01-10T15:47,Email,Technical,Medium,564,15.5,3,Grace
+T00059,2026-01-10T17:13,Chat,Shipping,High,11,20.3,4,Hugo
+T00060,2026-01-10T23:06,Email,Account,Medium,129,20.4,2,Chloe
+T00061,2026-01-10T23:35,Email,Technical,Low,270,17.4,2,Grace
+T00062,2026-01-11T00:20,Social,Shipping,Low,225,6.8,3,Farid
+T00063,2026-01-11T01:46,Social,Account,Low,91,9.5,5,Diego
+T00064,2026-01-11T02:48,Email,Account,Low,120,9.7,4,Hugo
+T00065,2026-01-11T03:56,Email,Shipping,High,296,8.0,3,Ben
+T00066,2026-01-11T06:30,Social,Technical,Medium,102,7.6,4,Ava
+T00067,2026-01-11T09:03,Email,Account,Medium,175,6.3,2,Diego
+T00068,2026-01-11T14:01,Chat,Account,High,19,10.0,4,Grace
+T00069,2026-01-11T14:27,Email,Account,Medium,275,8.0,3,Ben
+T00070,2026-01-11T15:01,Chat,Account,High,13,5.4,4,Ben
+T00071,2026-01-11T16:55,Email,Technical,Medium,1346,6.5,2,Esha
+T00072,2026-01-11T19:38,Email,Billing,Low,523,21.8,3,Esha
+T00073,2026-01-11T22:39,Email,Technical,Medium,175,16.3,3,Diego
+T00074,2026-01-12T01:23,Chat,Account,Medium,12,4.8,4,Esha
+T00075,2026-01-12T04:46,Email,Billing,Medium,195,18.8,2,Ava
+T00076,2026-01-12T10:31,Chat,Account,High,16,14.7,4,Farid
+T00077,2026-01-12T12:55,Social,Account,Medium,31,3.4,5,Ben
+T00078,2026-01-12T15:03,Social,Billing,Low,492,43.5,2,Esha
+T00079,2026-01-12T15:56,Email,Technical,Medium,49,13.5,4,Hugo
+T00080,2026-01-12T16:16,Chat,Technical,Low,12,29.6,5,Chloe
+T00081,2026-01-12T16:53,Phone,Billing,Low,28,9.1,4,Farid
+T00082,2026-01-12T17:24,Email,Shipping,High,94,7.2,5,Ben
+T00083,2026-01-12T17:39,Email,Product question,High,55,5.6,5,Chloe
+T00084,2026-01-12T23:11,Social,Technical,Urgent,32,10.9,4,Chloe
+T00085,2026-01-12T23:54,Chat,Account,Low,4,15.1,4,Ava
+T00086,2026-01-13T01:03,Email,Account,Low,69,3.9,4,Chloe
+T00087,2026-01-13T03:27,Phone,Shipping,High,4,4.8,5,Esha
+T00088,2026-01-13T07:33,Email,Technical,Low,85,5.0,4,Hugo
+T00089,2026-01-13T11:54,Social,Billing,Medium,137,32.4,2,Esha
+T00090,2026-01-13T18:13,Social,Account,Low,92,10.5,5,Chloe
+T00091,2026-01-14T00:39,Social,Billing,High,54,34.9,4,Esha
+T00092,2026-01-14T07:28,Email,Technical,Low,34,36.3,4,Esha
+T00093,2026-01-14T14:07,Chat,Account,Low,10,9.9,4,Diego
+T00094,2026-01-14T14:51,Chat,Product question,Low,40,7.3,4,Ben
+T00095,2026-01-14T17:43,Chat,Product question,High,4,4.7,4,Farid
+T00096,2026-01-14T21:04,Chat,Shipping,Low,14,5.8,5,Chloe
+T00097,2026-01-14T21:29,Email,Product question,Low,129,4.2,3,Ava
+T00098,2026-01-14T21:45,Chat,Product question,Medium,13,8.0,5,Ben
+T00099,2026-01-14T23:05,Phone,Product question,Low,2,2.7,4,Esha
+T00100,2026-01-15T02:37,Email,Billing,Medium,113,21.0,4,Chloe
+T00101,2026-01-15T03:07,Chat,Technical,Low,4,13.9,4,Hugo
+T00102,2026-01-15T06:44,Email,Billing,Low,292,24.0,3,Hugo
+T00103,2026-01-15T10:06,Chat,Billing,Low,27,17.8,4,Farid
+T00104,2026-01-15T11:27,Chat,Billing,Low,18,21.8,5,Diego
+T00105,2026-01-15T13:16,Email,Shipping,Low,127,7.8,3,Farid
+T00106,2026-01-15T22:09,Phone,Technical,Medium,54,16.3,5,Diego
+T00107,2026-01-15T22:53,Chat,Account,Medium,26,7.2,4,Ava
+T00108,2026-01-16T00:53,Email,Billing,High,394,14.1,3,Esha
+T00109,2026-01-16T03:25,Email,Billing,Medium,157,31.1,3,Hugo
+T00110,2026-01-16T07:41,Chat,Technical,Low,12,20.0,5,Diego
+T00111,2026-01-16T08:46,Social,Technical,Urgent,19,10.5,4,Chloe
+T00112,2026-01-16T09:41,Email,Account,High,46,10.5,5,Grace
+T00113,2026-01-16T16:25,Phone,Account,High,2,10.4,5,Ben
+T00114,2026-01-16T16:43,Email,Billing,Medium,160,25.7,2,Esha
+T00115,2026-01-16T19:30,Phone,Account,Medium,4,10.9,5,Chloe
+T00116,2026-01-16T21:10,Social,Technical,Low,140,7.4,4,Chloe
+T00117,2026-01-16T21:26,Email,Technical,Medium,231,9.3,1,Hugo
+T00118,2026-01-17T02:01,Phone,Account,Medium,12,6.3,5,Farid
+T00119,2026-01-17T04:04,Phone,Shipping,Medium,1,6.5,5,Diego
+T00120,2026-01-17T05:15,Email,Technical,Low,174,25.0,3,Hugo
+T00121,2026-01-17T06:05,Phone,Account,Medium,22,5.9,4,Diego
+T00122,2026-01-17T08:20,Chat,Billing,Medium,39,41.5,4,Farid
+T00123,2026-01-17T08:40,Email,Technical,Low,184,5.0,3,Farid
+T00124,2026-01-17T12:30,Chat,Billing,Medium,46,30.0,5,Ava
+T00125,2026-01-17T19:12,Phone,Account,Low,10,4.8,4,Esha
+T00126,2026-01-17T22:02,Social,Shipping,Low,128,13.1,3,Hugo
+T00127,2026-01-18T00:07,Chat,Billing,Low,54,23.1,4,Farid
+T00128,2026-01-18T01:19,Chat,Technical,Low,14,27.7,4,Grace
+T00129,2026-01-18T01:36,Email,Account,Low,109,27.2,4,Chloe
+T00130,2026-01-18T09:11,Email,Technical,Medium,280,7.0,2,Chloe
+T00131,2026-01-18T13:16,Phone,Technical,High,6,13.2,4,Diego
+T00132,2026-01-18T16:11,Email,Product question,Medium,458,6.8,3,Esha
+T00133,2026-01-18T16:53,Email,Product question,Low,74,4.5,5,Esha
+T00134,2026-01-19T00:05,Email,Account,Low,121,3.8,3,Hugo
+T00135,2026-01-19T03:07,Phone,Account,High,3,7.9,5,Farid
+T00136,2026-01-19T03:08,Chat,Account,Medium,11,9.6,4,Hugo
+T00137,2026-01-19T03:56,Phone,Technical,High,2,5.3,5,Chloe
+T00138,2026-01-19T07:46,Phone,Technical,High,8,9.5,5,Hugo
+T00139,2026-01-19T08:19,Chat,Technical,Medium,13,21.8,4,Ava
+T00140,2026-01-19T08:44,Chat,Shipping,Medium,3,12.3,5,Farid
+T00141,2026-01-19T10:44,Social,Technical,Low,55,11.6,5,Hugo
+T00142,2026-01-19T13:43,Email,Technical,Low,31,32.0,4,Farid
+T00143,2026-01-19T19:48,Phone,Billing,Medium,11,20.9,5,Esha
+T00144,2026-01-19T20:46,Social,Product question,Medium,108,3.6,5,Hugo
+T00145,2026-01-19T21:21,Chat,Billing,Low,19,39.6,4,Ava
+T00146,2026-01-20T01:12,Chat,Technical,Medium,41,6.7,4,Hugo
+T00147,2026-01-20T02:36,Email,Shipping,Low,65,11.3,4,Hugo
+T00148,2026-01-20T08:14,Social,Account,Low,44,5.7,4,Chloe
+T00149,2026-01-20T08:23,Phone,Account,Medium,8,3.8,5,Farid
+T00150,2026-01-20T14:46,Chat,Billing,Low,10,16.2,3,Esha
+T00151,2026-01-20T14:54,Email,Billing,Urgent,121,41.5,2,Farid
+T00152,2026-01-20T16:20,Chat,Shipping,Urgent,5,20.8,4,Diego
+T00153,2026-01-20T17:00,Email,Billing,Low,98,55.1,4,Hugo
+T00154,2026-01-20T17:13,Phone,Product question,Medium,3,2.6,5,Grace
+T00155,2026-01-20T17:16,Chat,Technical,Low,6,6.4,5,Diego
+T00156,2026-01-20T22:33,Phone,Account,Low,4,13.7,4,Esha
+T00157,2026-01-20T23:25,Email,Technical,Medium,53,9.0,5,Hugo
+T00158,2026-01-20T23:55,Social,Shipping,High,50,23.9,4,Grace
+T00159,2026-01-21T00:12,Email,Billing,Medium,50,27.4,3,Esha
+T00160,2026-01-21T01:05,Email,Billing,Medium,215,39.3,3,Esha
+T00161,2026-01-21T04:47,Email,Technical,High,83,8.8,4,Farid
+T00162,2026-01-21T07:25,Phone,Billing,High,5,51.0,4,Ava
+T00163,2026-01-21T10:22,Email,Technical,Urgent,62,17.6,5,Farid
+T00164,2026-01-21T12:19,Chat,Billing,Medium,28,11.1,5,Diego
+T00165,2026-01-21T12:56,Email,Billing,Medium,127,34.3,3,Ava
+T00166,2026-01-21T13:26,Chat,Account,High,9,7.1,4,Esha
+T00167,2026-01-21T15:58,Phone,Product question,Medium,5,4.8,4,Ava
+T00168,2026-01-21T16:26,Phone,Technical,High,4,11.6,4,Ben
+T00169,2026-01-21T17:59,Email,Account,High,29,7.1,5,Esha
+T00170,2026-01-21T19:25,Email,Technical,Medium,108,18.3,4,Farid
+T00171,2026-01-21T19:42,Email,Product question,High,47,3.7,5,Esha
+T00172,2026-01-21T20:10,Chat,Account,Medium,11,4.1,4,Ava
+T00173,2026-01-21T20:12,Social,Technical,High,34,39.1,4,Hugo
+T00174,2026-01-21T21:11,Email,Product question,Low,54,8.1,4,Grace
+T00175,2026-01-22T00:54,Email,Billing,Low,194,42.7,3,Farid
+T00176,2026-01-22T07:11,Chat,Technical,High,20,34.9,4,Farid
+T00177,2026-01-22T10:34,Chat,Account,Medium,13,5.9,4,Farid
+T00178,2026-01-22T17:41,Email,Technical,High,60,36.2,4,Ava
+T00179,2026-01-22T19:33,Phone,Account,Low,5,5.8,4,Farid
+T00180,2026-01-22T20:34,Email,Technical,High,47,15.6,4,Ava
+T00181,2026-01-22T21:37,Chat,Technical,Low,18,11.5,4,Ava
+T00182,2026-01-23T00:58,Phone,Technical,High,4,20.4,5,Ben
+T00183,2026-01-23T04:02,Chat,Billing,Urgent,18,27.9,4,Chloe
+T00184,2026-01-23T05:49,Chat,Technical,Medium,7,31.9,4,Diego
+T00185,2026-01-23T10:51,Chat,Product question,Medium,51,2.5,5,Ben
+T00186,2026-01-23T14:09,Email,Technical,Medium,173,12.0,3,Esha
+T00187,2026-01-23T14:25,Chat,Technical,Medium,4,40.7,4,Ava
+T00188,2026-01-23T15:34,Chat,Product question,High,5,3.7,5,Grace
+T00189,2026-01-23T15:37,Phone,Billing,Low,13,29.1,4,Ben
+T00190,2026-01-24T01:52,Chat,Shipping,Medium,34,7.0,3,Diego
+T00191,2026-01-24T03:43,Social,Technical,Low,56,22.7,5,Ben
+T00192,2026-01-24T04:25,Email,Product question,Medium,169,6.3,3,Farid
+T00193,2026-01-24T04:59,Email,Billing,Low,672,66.0,2,Ben
+T00194,2026-01-24T06:02,Social,Technical,High,101,18.5,4,Diego
+T00195,2026-01-24T06:35,Social,Billing,Medium,147,35.3,3,Farid
+T00196,2026-01-24T09:38,Phone,Shipping,Medium,29,22.0,5,Esha
+T00197,2026-01-24T12:58,Email,Shipping,High,60,4.8,5,Ava
+T00198,2026-01-24T15:24,Phone,Technical,High,7,8.1,5,Grace
+T00199,2026-01-24T17:18,Chat,Product question,Low,17,3.4,5,Hugo
+T00200,2026-01-24T20:08,Email,Product question,Medium,155,11.7,3,Hugo
+T00201,2026-01-24T21:17,Chat,Product question,Medium,16,3.3,5,Chloe
+T00202,2026-01-25T05:35,Phone,Account,High,5,7.6,5,Esha
+T00203,2026-01-25T08:45,Email,Billing,Medium,369,32.2,2,Esha
+T00204,2026-01-25T09:54,Email,Technical,High,86,15.4,4,Diego
+T00205,2026-01-25T11:48,Chat,Product question,Medium,22,4.7,4,Esha
+T00206,2026-01-25T12:24,Chat,Technical,Urgent,11,15.7,4,Ava
+T00207,2026-01-25T13:29,Phone,Account,Medium,8,4.9,5,Ava
+T00208,2026-01-25T17:42,Email,Billing,Low,106,24.8,4,Ben
+T00209,2026-01-25T18:03,Chat,Technical,Urgent,49,7.2,4,Diego
+T00210,2026-01-25T20:45,Chat,Product question,Medium,41,6.5,5,Hugo
+T00211,2026-01-26T01:40,Email,Billing,Low,72,49.1,3,Esha
+T00212,2026-01-26T02:07,Email,Account,Medium,39,5.4,4,Grace
+T00213,2026-01-26T06:44,Email,Product question,Low,163,13.9,3,Ava
+T00214,2026-01-26T08:23,Social,Technical,High,38,31.4,5,Hugo
+T00215,2026-01-26T11:11,Email,Billing,Medium,284,19.8,3,Ava
+T00216,2026-01-26T12:15,Phone,Technical,Low,13,9.3,5,Esha
+T00217,2026-01-26T13:01,Email,Shipping,Low,271,18.3,3,Chloe
+T00218,2026-01-26T15:15,Phone,Technical,Medium,6,10.8,5,Grace
+T00219,2026-01-26T20:28,Social,Billing,Low,82,13.5,5,Esha
+T00220,2026-01-27T05:11,Email,Product question,Medium,158,6.6,3,Diego
+T00221,2026-01-27T06:34,Email,Technical,Medium,74,8.7,5,Hugo
+T00222,2026-01-27T06:45,Chat,Account,Medium,8,3.6,4,Esha
+T00223,2026-01-27T10:46,Email,Account,Low,87,12.3,4,Esha
+T00224,2026-01-27T11:37,Phone,Product question,Medium,5,6.7,4,Grace
+T00225,2026-01-27T19:37,Chat,Technical,Medium,31,10.0,5,Ben
+T00226,2026-01-27T20:23,Phone,Billing,Medium,32,57.5,4,Esha
+T00227,2026-01-27T23:57,Email,Technical,High,40,8.4,4,Farid
+T00228,2026-01-28T01:12,Social,Shipping,Medium,76,9.5,5,Ava
+T00229,2026-01-28T03:49,Phone,Billing,Medium,14,23.8,5,Esha
+T00230,2026-01-28T06:21,Chat,Technical,Medium,18,10.4,4,Grace
+T00231,2026-01-28T07:21,Email,Technical,Medium,145,17.0,3,Ava
+T00232,2026-01-28T07:23,Email,Account,Low,68,10.1,5,Chloe
+T00233,2026-01-28T10:50,Email,Shipping,High,58,28.7,4,Ben
+T00234,2026-01-28T11:40,Chat,Billing,High,5,15.3,5,Farid
+T00235,2026-01-28T12:03,Email,Technical,Medium,118,6.3,4,Esha
+T00236,2026-01-28T16:17,Social,Technical,Medium,44,14.3,5,Chloe
+T00237,2026-01-28T16:37,Chat,Technical,Medium,13,27.5,3,Chloe
+T00238,2026-01-28T19:31,Chat,Billing,High,8,35.0,4,Chloe
+T00239,2026-01-28T20:00,Chat,Billing,Low,29,18.6,4,Farid
+T00240,2026-01-28T22:42,Chat,Account,Low,9,11.1,4,Farid
+T00241,2026-01-28T23:41,Phone,Shipping,Low,2,43.6,5,Hugo
+T00242,2026-01-29T01:01,Chat,Account,Urgent,7,7.7,4,Grace
+T00243,2026-01-29T01:28,Social,Billing,Urgent,69,9.6,4,Farid
+T00244,2026-01-29T03:21,Chat,Account,Low,16,16.6,4,Ben
+T00245,2026-01-29T03:41,Email,Technical,Low,124,9.4,3,Diego
+T00246,2026-01-29T06:45,Social,Billing,Medium,197,25.4,4,Ben
+T00247,2026-01-29T07:40,Email,Shipping,Medium,29,20.4,5,Ava
+T00248,2026-01-29T08:42,Email,Billing,Medium,232,66.6,1,Grace
+T00249,2026-01-29T09:08,Social,Technical,Medium,53,41.6,5,Farid
+T00250,2026-01-29T12:18,Email,Product question,High,30,8.0,5,Grace
+T00251,2026-01-29T17:08,Email,Account,Medium,101,13.3,4,Ben
+T00252,2026-01-29T17:26,Email,Account,Urgent,81,28.1,4,Grace
+T00253,2026-01-29T19:41,Chat,Technical,High,4,10.7,5,Diego
+T00254,2026-01-29T21:36,Social,Product question,Low,61,6.2,4,Ava
+T00255,2026-01-29T21:54,Email,Technical,High,98,29.1,5,Ava
+T00256,2026-01-30T02:01,Chat,Shipping,Low,7,15.2,4,Chloe
+T00257,2026-01-30T04:05,Phone,Account,Low,8,12.9,5,Esha
+T00258,2026-01-30T06:52,Chat,Shipping,Medium,7,10.8,3,Diego
+T00259,2026-01-30T07:49,Phone,Product question,Medium,9,2.7,5,Diego
+T00260,2026-01-30T10:43,Chat,Product question,Medium,6,5.2,4,Ava
+T00261,2026-01-30T12:14,Social,Billing,Urgent,94,33.6,3,Ava
+T00262,2026-01-30T14:50,Chat,Account,Low,11,9.5,5,Grace
+T00263,2026-01-30T17:28,Email,Billing,Medium,174,27.7,3,Hugo
+T00264,2026-01-30T20:25,Social,Technical,Medium,52,32.7,3,Farid
+T00265,2026-01-31T01:07,Chat,Technical,Medium,20,10.8,4,Diego
+T00266,2026-01-31T06:52,Chat,Shipping,High,41,8.4,4,Ben
+T00267,2026-01-31T08:42,Chat,Account,Low,6,15.1,5,Ben
+T00268,2026-01-31T08:45,Email,Billing,Urgent,254,39.5,3,Ava
+T00269,2026-01-31T14:42,Chat,Shipping,Medium,32,19.7,4,Ava
+T00270,2026-01-31T17:02,Chat,Billing,High,10,23.8,5,Ben
+T00271,2026-01-31T18:56,Email,Product question,Low,165,3.5,4,Hugo
+T00272,2026-01-31T20:52,Email,Shipping,Low,112,14.6,4,Ava
+T00273,2026-01-31T21:50,Chat,Account,Low,5,9.7,4,Diego
+T00274,2026-02-01T04:13,Email,Billing,Medium,112,54.2,4,Grace
+T00275,2026-02-01T07:11,Email,Billing,Medium,227,31.8,2,Esha
+T00276,2026-02-01T10:47,Chat,Technical,Medium,22,3.2,5,Chloe
+T00277,2026-02-01T11:18,Email,Technical,High,73,28.2,5,Grace
+T00278,2026-02-01T12:15,Chat,Technical,Medium,14,35.3,3,Diego
+T00279,2026-02-01T12:45,Phone,Shipping,Low,23,10.4,5,Diego
+T00280,2026-02-01T13:01,Email,Technical,Medium,147,53.2,2,Chloe
+T00281,2026-02-01T18:15,Email,Shipping,High,368,15.3,3,Diego
+T00282,2026-02-01T19:02,Email,Technical,Medium,1151,5.5,2,Ben
+T00283,2026-02-02T00:17,Email,Product question,Medium,81,5.6,5,Ben
+T00284,2026-02-02T01:16,Email,Technical,High,113,13.1,4,Hugo
+T00285,2026-02-02T05:53,Email,Technical,Low,158,3.7,2,Esha
+T00286,2026-02-02T09:21,Email,Technical,Low,379,4.5,3,Ben
+T00287,2026-02-02T09:41,Email,Shipping,Low,115,2.9,5,Chloe
+T00288,2026-02-02T10:24,Email,Account,High,110,8.7,5,Farid
+T00289,2026-02-02T12:04,Social,Account,Medium,21,9.2,4,Hugo
+T00290,2026-02-02T13:33,Email,Account,Medium,72,3.7,3,Chloe
+T00291,2026-02-02T15:27,Email,Technical,Low,73,6.2,4,Esha
+T00292,2026-02-02T16:58,Phone,Account,Medium,9,15.3,5,Farid
+T00293,2026-02-02T17:28,Phone,Technical,Low,5,10.3,5,Esha
+T00294,2026-02-02T22:54,Email,Technical,High,50,8.2,4,Grace
+T00295,2026-02-02T23:42,Social,Shipping,Urgent,37,11.6,4,Esha
+T00296,2026-02-03T00:27,Chat,Billing,Low,13,70.8,3,Farid
+T00297,2026-02-03T03:40,Phone,Technical,Low,15,11.0,4,Farid
+T00298,2026-02-03T08:24,Phone,Technical,Medium,4,8.6,5,Esha
+T00299,2026-02-03T09:09,Chat,Product question,Medium,6,4.2,5,Grace
+T00300,2026-02-03T12:55,Phone,Account,Medium,3,7.4,4,Ava
+T00301,2026-02-03T17:19,Email,Technical,High,37,9.7,5,Diego
+T00302,2026-02-03T18:06,Chat,Technical,High,12,17.3,4,Esha
+T00303,2026-02-03T18:49,Email,Account,Urgent,61,2.7,5,Ben
+T00304,2026-02-03T20:50,Email,Product question,Medium,139,5.7,3,Esha
+T00305,2026-02-03T21:16,Email,Product question,Low,98,11.6,5,Grace
+T00306,2026-02-03T21:56,Social,Billing,Medium,150,15.4,2,Grace
+T00307,2026-02-03T23:07,Phone,Technical,Medium,2,10.6,5,Ava
+T00308,2026-02-04T01:41,Email,Product question,Low,34,10.1,4,Hugo
+T00309,2026-02-04T03:41,Chat,Account,Low,24,7.1,5,Esha
+T00310,2026-02-04T04:21,Email,Account,Low,121,6.9,3,Ben
+T00311,2026-02-04T10:30,Chat,Shipping,Medium,50,6.3,5,Hugo
+T00312,2026-02-05T01:25,Phone,Technical,Medium,4,4.7,4,Hugo
+T00313,2026-02-05T06:44,Phone,Technical,Medium,2,15.9,4,Grace
+T00314,2026-02-05T07:48,Email,Technical,High,198,11.4,3,Grace
+T00315,2026-02-05T10:04,Email,Shipping,Low,70,8.9,4,Esha
+T00316,2026-02-05T16:35,Email,Product question,Low,47,6.9,5,Chloe
+T00317,2026-02-05T18:11,Social,Account,Medium,115,2.6,5,Chloe
+T00318,2026-02-05T19:00,Chat,Billing,Medium,97,26.4,3,Hugo
+T00319,2026-02-05T22:45,Email,Billing,Low,106,9.1,4,Ben
+T00320,2026-02-05T23:08,Email,Product question,Medium,132,7.3,3,Grace
+T00321,2026-02-05T23:28,Email,Billing,Medium,116,24.1,4,Chloe
+T00322,2026-02-05T23:50,Email,Billing,Low,148,18.4,2,Farid
+T00323,2026-02-06T00:56,Email,Shipping,Medium,36,20.2,4,Hugo
+T00324,2026-02-06T04:21,Email,Billing,Medium,125,30.8,1,Diego
+T00325,2026-02-06T04:44,Chat,Technical,Urgent,7,12.1,5,Farid
+T00326,2026-02-06T07:09,Phone,Shipping,Medium,6,18.4,5,Diego
+T00327,2026-02-06T13:01,Email,Account,Medium,80,13.0,5,Diego
+T00328,2026-02-06T14:42,Chat,Technical,Medium,24,7.9,4,Farid
+T00329,2026-02-06T16:25,Email,Shipping,High,29,5.6,4,Chloe
+T00330,2026-02-06T16:54,Email,Billing,Medium,185,16.7,3,Diego
+T00331,2026-02-06T17:36,Chat,Technical,Low,8,11.3,5,Chloe
+T00332,2026-02-06T18:59,Chat,Technical,Low,38,9.8,4,Ben
+T00333,2026-02-06T19:28,Chat,Account,Low,7,5.1,5,Chloe
+T00334,2026-02-06T22:28,Email,Technical,High,50,10.3,5,Diego
+T00335,2026-02-06T23:22,Email,Account,Medium,95,16.8,5,Ben
+T00336,2026-02-06T23:32,Email,Shipping,Medium,96,16.8,4,Ava
+T00337,2026-02-07T01:06,Email,Technical,Urgent,193,18.0,3,Ava
+T00338,2026-02-07T04:53,Email,Technical,Medium,252,33.6,2,Ava
+T00339,2026-02-07T05:14,Email,Product question,Low,84,6.2,4,Ava
+T00340,2026-02-07T07:16,Email,Product question,Low,207,3.8,3,Chloe
+T00341,2026-02-07T07:34,Email,Technical,Medium,455,14.5,2,Esha
+T00342,2026-02-07T11:07,Email,Technical,Medium,370,9.1,3,Esha
+T00343,2026-02-07T11:07,Chat,Shipping,Low,63,14.2,5,Grace
+T00344,2026-02-07T11:11,Chat,Product question,High,25,3.7,5,Diego
+T00345,2026-02-07T12:27,Social,Technical,High,44,13.7,4,Ben
+T00346,2026-02-07T20:44,Chat,Technical,Low,15,25.7,4,Hugo
+T00347,2026-02-07T21:03,Chat,Technical,High,11,16.1,4,Hugo
+T00348,2026-02-08T04:52,Chat,Shipping,High,12,5.8,4,Chloe
+T00349,2026-02-08T06:09,Chat,Technical,Medium,35,6.8,5,Esha
+T00350,2026-02-08T06:32,Phone,Shipping,Medium,4,9.8,5,Diego
+T00351,2026-02-08T06:45,Chat,Billing,Medium,158,10.7,2,Farid
+T00352,2026-02-08T07:13,Email,Account,Medium,125,4.4,2,Diego
+T00353,2026-02-08T15:26,Phone,Billing,Medium,17,15.7,5,Hugo
+T00354,2026-02-08T16:47,Email,Technical,Low,196,16.0,3,Farid
+T00355,2026-02-08T18:56,Social,Technical,Medium,77,26.8,4,Diego
+T00356,2026-02-08T23:38,Chat,Technical,Low,22,7.9,4,Grace
+T00357,2026-02-09T00:10,Email,Shipping,Medium,225,7.9,3,Ben
+T00358,2026-02-09T03:52,Email,Shipping,Low,33,25.6,4,Esha
+T00359,2026-02-09T10:34,Phone,Billing,Low,31,17.7,5,Diego
+T00360,2026-02-09T11:07,Phone,Technical,Low,6,9.8,5,Esha
+T00361,2026-02-09T11:24,Phone,Account,High,5,6.7,4,Hugo
+T00362,2026-02-09T12:25,Phone,Billing,High,10,28.4,4,Ben
+T00363,2026-02-09T15:13,Email,Product question,High,33,3.3,5,Ben
+T00364,2026-02-09T16:03,Social,Billing,Medium,98,15.7,4,Farid
+T00365,2026-02-09T18:34,Email,Product question,Medium,81,4.6,5,Ava
+T00366,2026-02-09T23:18,Email,Shipping,Low,87,6.9,5,Esha
+T00367,2026-02-10T01:44,Chat,Technical,Medium,4,9.4,4,Ava
+T00368,2026-02-10T02:42,Social,Shipping,Urgent,39,11.2,4,Esha
+T00369,2026-02-10T02:54,Chat,Billing,Medium,27,40.7,4,Ava
+T00370,2026-02-10T03:48,Phone,Shipping,Medium,21,9.3,4,Grace
+T00371,2026-02-10T04:34,Chat,Account,High,7,6.4,5,Hugo
+T00372,2026-02-10T06:49,Email,Technical,Urgent,58,19.1,5,Hugo
+T00373,2026-02-10T07:12,Email,Product question,High,28,4.7,4,Chloe
+T00374,2026-02-10T11:10,Phone,Account,Low,7,7.9,5,Diego
+T00375,2026-02-10T15:01,Chat,Technical,High,9,11.1,5,Esha
+T00376,2026-02-10T20:41,Email,Billing,High,151,35.5,3,Diego
+T00377,2026-02-10T20:59,Email,Technical,Low,81,13.5,5,Grace
+T00378,2026-02-10T21:07,Phone,Billing,Low,5,27.5,4,Hugo
+T00379,2026-02-10T22:57,Chat,Technical,Low,8,14.4,4,Hugo
+T00380,2026-02-10T23:34,Email,Account,Low,39,11.8,4,Ava
+T00381,2026-02-11T04:05,Email,Shipping,Low,190,27.5,2,Ava
+T00382,2026-02-11T05:47,Chat,Product question,Medium,52,6.6,5,Farid
+T00383,2026-02-11T09:50,Email,Product question,Low,73,4.0,4,Farid
+T00384,2026-02-11T15:49,Chat,Billing,Medium,60,13.5,5,Diego
+T00385,2026-02-11T20:28,Email,Account,High,88,7.4,5,Ben
+T00386,2026-02-12T02:23,Email,Account,High,159,11.4,3,Diego
+T00387,2026-02-12T06:53,Chat,Account,Low,40,10.9,3,Chloe
+T00388,2026-02-12T07:34,Social,Product question,Medium,69,8.1,4,Esha
+T00389,2026-02-12T08:13,Chat,Technical,Medium,41,11.6,4,Diego
+T00390,2026-02-12T10:33,Chat,Shipping,Low,32,7.4,4,Diego
+T00391,2026-02-12T11:54,Chat,Shipping,Medium,7,12.3,4,Chloe
+T00392,2026-02-12T13:46,Email,Account,Low,210,8.6,2,Ben
+T00393,2026-02-12T14:05,Email,Product question,Medium,190,5.9,3,Chloe
+T00394,2026-02-12T14:22,Chat,Account,Medium,6,3.9,5,Ben
+T00395,2026-02-12T15:25,Chat,Technical,High,2,8.3,4,Diego
+T00396,2026-02-12T20:07,Social,Billing,Low,26,14.8,4,Hugo
+T00397,2026-02-12T21:40,Social,Billing,Low,219,31.9,3,Diego
+T00398,2026-02-13T03:27,Chat,Account,Medium,17,19.5,4,Ava
+T00399,2026-02-13T05:11,Social,Account,Low,291,12.8,2,Grace
+T00400,2026-02-13T05:45,Email,Shipping,Medium,127,7.1,3,Hugo
+T00401,2026-02-13T06:19,Social,Account,Urgent,44,8.9,4,Esha
+T00402,2026-02-13T10:39,Email,Shipping,High,106,12.1,5,Ava
+T00403,2026-02-13T12:33,Chat,Product question,Low,38,10.5,4,Hugo
+T00404,2026-02-13T17:23,Email,Technical,Medium,45,9.9,5,Chloe
+T00405,2026-02-13T17:47,Email,Shipping,Low,59,7.5,5,Grace
+T00406,2026-02-14T03:10,Email,Shipping,High,54,7.6,3,Diego
+T00407,2026-02-14T04:17,Phone,Account,Low,12,14.4,4,Hugo
+T00408,2026-02-14T05:00,Email,Account,Low,395,19.1,3,Esha
+T00409,2026-02-14T05:30,Email,Shipping,Medium,75,23.6,4,Hugo
+T00410,2026-02-14T07:48,Email,Billing,Low,267,26.3,2,Ava
+T00411,2026-02-14T11:53,Email,Technical,Medium,197,15.7,3,Ava
+T00412,2026-02-14T11:54,Chat,Account,Medium,7,24.4,4,Chloe
+T00413,2026-02-14T12:30,Email,Technical,High,103,5.8,5,Ben
+T00414,2026-02-14T17:42,Email,Billing,Low,331,33.4,2,Ava
+T00415,2026-02-14T18:52,Email,Account,Medium,237,12.9,2,Esha
+T00416,2026-02-14T20:23,Chat,Product question,Medium,29,5.0,5,Esha
+T00417,2026-02-14T22:05,Phone,Account,Low,12,10.7,4,Grace
+T00418,2026-02-15T01:23,Email,Shipping,Low,283,23.0,3,Ava
+T00419,2026-02-15T01:34,Social,Billing,Medium,132,27.4,3,Chloe
+T00420,2026-02-15T05:25,Email,Product question,Low,553,6.9,2,Farid
+T00421,2026-02-15T06:06,Chat,Technical,Medium,7,7.1,5,Grace
+T00422,2026-02-15T14:02,Email,Technical,Medium,84,25.7,4,Grace
+T00423,2026-02-15T14:36,Chat,Account,High,24,7.5,4,Diego
+T00424,2026-02-15T15:10,Email,Technical,Low,71,17.3,5,Grace
+T00425,2026-02-15T20:54,Chat,Technical,Low,15,15.7,5,Esha
+T00426,2026-02-15T22:18,Chat,Technical,Medium,9,13.7,5,Chloe
+T00427,2026-02-16T00:17,Chat,Technical,High,30,14.5,5,Ava
+T00428,2026-02-16T02:55,Email,Technical,Medium,43,22.5,4,Esha
+T00429,2026-02-16T03:52,Chat,Account,Medium,18,8.4,5,Ava
+T00430,2026-02-16T06:47,Email,Shipping,Medium,74,8.2,5,Diego
+T00431,2026-02-16T07:26,Chat,Technical,Low,16,18.7,4,Esha
+T00432,2026-02-16T07:31,Email,Billing,Medium,308,72.5,3,Farid
+T00433,2026-02-16T09:47,Email,Technical,Medium,275,16.6,2,Ava
+T00434,2026-02-16T14:46,Social,Billing,Medium,145,24.4,3,Farid
+T00435,2026-02-17T00:23,Chat,Technical,Low,7,11.1,4,Esha
+T00436,2026-02-17T04:06,Email,Billing,Medium,189,22.6,2,Ben
+T00437,2026-02-17T04:13,Chat,Technical,Low,8,7.5,5,Chloe
+T00438,2026-02-17T06:35,Social,Product question,Low,49,6.3,4,Ava
+T00439,2026-02-17T07:32,Email,Account,Low,601,3.5,3,Diego
+T00440,2026-02-17T08:29,Email,Technical,High,17,12.5,4,Ava
+T00441,2026-02-17T08:54,Social,Billing,Low,101,78.8,3,Ben
+T00442,2026-02-17T10:21,Email,Technical,Low,28,21.8,4,Esha
+T00443,2026-02-17T10:58,Email,Technical,Medium,72,15.0,4,Ben
+T00444,2026-02-17T12:56,Email,Technical,High,23,10.8,4,Farid
+T00445,2026-02-17T15:39,Chat,Technical,High,3,9.7,5,Chloe
+T00446,2026-02-17T16:40,Email,Account,Medium,50,4.5,5,Farid
+T00447,2026-02-17T19:54,Phone,Shipping,Low,12,3.3,5,Esha
+T00448,2026-02-17T19:56,Email,Shipping,Medium,122,8.9,3,Chloe
+T00449,2026-02-18T02:02,Email,Product question,High,65,4.1,5,Diego
+T00450,2026-02-18T07:31,Phone,Product question,Low,5,5.5,5,Diego
+T00451,2026-02-18T08:56,Chat,Account,Medium,36,3.0,4,Farid
+T00452,2026-02-18T09:03,Chat,Shipping,Medium,23,10.3,5,Esha
+T00453,2026-02-18T11:33,Email,Account,High,317,18.2,4,Diego
+T00454,2026-02-18T12:29,Chat,Billing,High,14,40.4,4,Ben
+T00455,2026-02-18T15:54,Email,Technical,High,40,3.7,5,Diego
+T00456,2026-02-18T20:14,Email,Account,High,91,1.6,5,Diego
+T00457,2026-02-19T04:48,Social,Billing,High,45,19.5,4,Ava
+T00458,2026-02-19T05:48,Phone,Shipping,High,3,4.5,4,Esha
+T00459,2026-02-19T06:01,Chat,Product question,Low,15,2.4,4,Esha
+T00460,2026-02-19T10:55,Email,Account,Low,130,12.9,3,Esha
+T00461,2026-02-19T15:56,Phone,Billing,Medium,8,36.5,5,Grace
+T00462,2026-02-19T17:01,Chat,Product question,Medium,18,4.9,5,Hugo
+T00463,2026-02-20T03:30,Chat,Billing,Medium,10,34.1,4,Hugo
+T00464,2026-02-20T04:10,Email,Technical,Medium,69,15.9,4,Farid
+T00465,2026-02-20T05:48,Email,Technical,Low,112,8.8,3,Diego
+T00466,2026-02-20T05:57,Social,Billing,Low,48,29.6,4,Ava
+T00467,2026-02-20T09:50,Email,Technical,Medium,212,11.3,2,Hugo
+T00468,2026-02-20T12:49,Email,Shipping,Low,163,7.1,2,Hugo
+T00469,2026-02-20T12:59,Chat,Technical,Urgent,9,25.7,3,Esha
+T00470,2026-02-20T14:25,Email,Billing,Medium,365,25.6,2,Diego
+T00471,2026-02-20T14:34,Phone,Account,Low,8,8.0,5,Diego
+T00472,2026-02-20T15:06,Email,Shipping,High,54,13.9,4,Diego
+T00473,2026-02-20T20:15,Email,Billing,Medium,264,64.6,2,Ava
+T00474,2026-02-20T20:57,Email,Product question,Low,35,4.2,5,Ben
+T00475,2026-02-20T22:09,Chat,Technical,Medium,20,11.5,5,Ben
+T00476,2026-02-20T23:13,Phone,Billing,Low,8,32.1,3,Ava
+T00477,2026-02-21T01:52,Chat,Account,Medium,28,7.4,4,Hugo
+T00478,2026-02-21T01:59,Email,Technical,Medium,174,9.3,2,Chloe
+T00479,2026-02-21T05:51,Chat,Account,Medium,34,10.4,5,Chloe
+T00480,2026-02-21T06:45,Chat,Billing,Medium,24,12.2,5,Esha
+T00481,2026-02-21T09:10,Email,Billing,Medium,71,10.1,4,Grace
+T00482,2026-02-21T10:35,Email,Shipping,Low,114,14.4,4,Ava
+T00483,2026-02-21T12:07,Email,Technical,High,107,19.5,5,Esha
+T00484,2026-02-21T12:38,Email,Billing,Urgent,86,40.0,4,Chloe
+T00485,2026-02-21T14:15,Email,Technical,Low,268,19.9,3,Hugo
+T00486,2026-02-21T16:59,Email,Account,Medium,235,11.3,3,Chloe
+T00487,2026-02-22T02:20,Email,Product question,Low,508,6.5,3,Farid
+T00488,2026-02-22T02:29,Chat,Technical,Low,21,13.1,5,Grace
+T00489,2026-02-22T07:05,Email,Product question,High,70,7.1,3,Ben
+T00490,2026-02-22T10:04,Social,Technical,Medium,107,11.1,4,Grace
+T00491,2026-02-22T10:50,Phone,Billing,Medium,35,12.1,4,Farid
+T00492,2026-02-22T12:28,Chat,Account,High,47,10.6,4,Ben
+T00493,2026-02-22T13:34,Social,Product question,High,154,6.3,3,Ava
+T00494,2026-02-22T15:49,Email,Account,Urgent,59,15.8,4,Grace
+T00495,2026-02-22T21:46,Email,Product question,High,115,8.1,4,Ben
+T00496,2026-02-23T02:04,Email,Technical,High,44,21.3,4,Ava
+T00497,2026-02-23T03:22,Chat,Account,Low,21,5.8,5,Esha
+T00498,2026-02-23T10:42,Social,Technical,Medium,168,7.5,3,Diego
+T00499,2026-02-23T15:18,Email,Shipping,Medium,125,17.2,2,Esha
+T00500,2026-02-23T23:21,Email,Technical,High,58,13.1,4,Grace
+T00501,2026-02-23T23:53,Phone,Shipping,Medium,5,18.0,3,Diego
+T00502,2026-02-24T00:38,Email,Technical,Low,125,7.9,4,Esha
+T00503,2026-02-24T01:02,Phone,Product question,Low,3,8.2,4,Ava
+T00504,2026-02-24T02:24,Social,Technical,Medium,42,20.8,4,Ava
+T00505,2026-02-24T08:08,Email,Technical,High,90,10.7,4,Farid
+T00506,2026-02-24T09:27,Email,Billing,High,101,13.9,3,Chloe
+T00507,2026-02-24T12:03,Chat,Billing,Low,24,31.3,4,Grace
+T00508,2026-02-24T12:05,Phone,Technical,Medium,1,9.4,4,Chloe
+T00509,2026-02-24T12:29,Chat,Technical,Medium,8,12.8,5,Diego
+T00510,2026-02-24T13:09,Email,Shipping,Low,106,6.3,4,Ben
+T00511,2026-02-24T13:22,Email,Shipping,Medium,115,13.0,4,Grace
+T00512,2026-02-24T14:38,Email,Technical,Medium,204,14.3,3,Farid
+T00513,2026-02-24T14:45,Chat,Account,Medium,27,20.4,5,Chloe
+T00514,2026-02-24T16:23,Phone,Shipping,High,2,19.8,4,Farid
+T00515,2026-02-24T21:07,Email,Account,High,28,5.3,4,Diego
+T00516,2026-02-25T01:45,Social,Shipping,Low,59,29.9,4,Hugo
+T00517,2026-02-25T02:34,Email,Shipping,High,70,5.8,4,Ava
+T00518,2026-02-25T08:40,Chat,Shipping,Urgent,6,8.4,5,Esha
+T00519,2026-02-25T10:32,Email,Billing,High,25,35.5,3,Diego
+T00520,2026-02-25T10:43,Phone,Shipping,High,6,19.2,4,Grace
+T00521,2026-02-25T14:04,Phone,Account,High,3,4.9,5,Farid
+T00522,2026-02-25T14:33,Chat,Technical,Low,22,10.7,5,Diego
+T00523,2026-02-25T20:23,Phone,Technical,Low,13,7.1,4,Ava
+T00524,2026-02-25T21:11,Email,Billing,Medium,259,41.9,3,Chloe
+T00525,2026-02-25T23:26,Email,Technical,Low,234,19.8,2,Grace
+T00526,2026-02-26T05:25,Chat,Account,Medium,10,7.1,3,Diego
+T00527,2026-02-26T07:48,Email,Technical,Low,34,19.1,5,Ben
+T00528,2026-02-26T09:46,Phone,Technical,Medium,7,15.8,5,Grace
+T00529,2026-02-26T11:45,Phone,Product question,Low,6,8.6,5,Hugo
+T00530,2026-02-26T11:47,Social,Account,Medium,85,8.0,5,Esha
+T00531,2026-02-26T14:31,Phone,Billing,Low,12,69.2,3,Ben
+T00532,2026-02-26T15:34,Email,Account,Medium,63,5.8,5,Hugo
+T00533,2026-02-26T16:52,Email,Billing,Low,61,27.8,4,Hugo
+T00534,2026-02-26T22:27,Chat,Technical,High,4,12.2,4,Ben
+T00535,2026-02-27T00:33,Chat,Technical,Medium,16,9.1,3,Esha
+T00536,2026-02-27T02:45,Chat,Technical,Low,24,11.1,5,Ava
+T00537,2026-02-27T04:12,Phone,Account,Low,5,2.1,5,Ben
+T00538,2026-02-27T04:55,Email,Billing,Low,146,12.7,3,Ava
+T00539,2026-02-27T06:28,Chat,Account,Urgent,1,8.4,5,Hugo
+T00540,2026-02-27T06:55,Social,Technical,Medium,100,22.4,4,Farid
+T00541,2026-02-27T14:12,Email,Shipping,Low,63,5.5,4,Esha
+T00542,2026-02-27T15:10,Social,Technical,Urgent,61,12.3,4,Chloe
+T00543,2026-02-27T19:00,Email,Account,High,88,7.8,4,Chloe
+T00544,2026-02-27T19:19,Email,Shipping,Medium,58,7.4,4,Diego
+T00545,2026-02-27T21:43,Chat,Product question,Medium,14,9.1,5,Hugo
+T00546,2026-02-27T23:36,Chat,Product question,Medium,5,4.7,5,Ben
+T00547,2026-02-27T23:39,Email,Billing,Medium,137,15.3,2,Farid
+T00548,2026-02-28T02:40,Chat,Account,High,13,11.3,3,Diego
+T00549,2026-02-28T06:58,Phone,Account,High,18,3.1,4,Farid
+T00550,2026-02-28T12:51,Chat,Account,Low,10,3.7,5,Diego
+T00551,2026-02-28T14:07,Email,Account,Urgent,67,6.4,4,Farid
+T00552,2026-02-28T15:29,Email,Account,Medium,211,7.0,3,Ava
+T00553,2026-02-28T17:48,Social,Product question,High,81,2.8,4,Hugo
+T00554,2026-02-28T21:13,Chat,Technical,Medium,11,36.8,4,Farid
+T00555,2026-02-28T21:21,Social,Technical,Low,121,18.5,3,Diego
+T00556,2026-02-28T23:55,Chat,Technical,Low,21,25.3,4,Ben
+T00557,2026-03-01T02:51,Phone,Product question,Low,27,1.5,5,Farid
+T00558,2026-03-01T07:42,Chat,Billing,High,97,47.3,4,Hugo
+T00559,2026-03-01T07:55,Email,Technical,Medium,174,44.6,2,Hugo
+T00560,2026-03-01T07:59,Chat,Account,Medium,5,18.0,5,Ava
+T00561,2026-03-01T08:45,Email,Billing,Medium,600,17.4,3,Ben
+T00562,2026-03-01T09:13,Chat,Product question,Medium,39,6.0,4,Grace
+T00563,2026-03-01T09:21,Chat,Product question,Low,23,4.0,4,Ava
+T00564,2026-03-01T14:21,Email,Billing,Low,81,62.1,3,Esha
+T00565,2026-03-01T18:41,Chat,Account,High,17,7.8,5,Chloe
+T00566,2026-03-01T20:56,Chat,Product question,Medium,11,6.8,5,Ava
+T00567,2026-03-01T21:53,Email,Account,Medium,93,8.9,5,Grace
+T00568,2026-03-02T00:16,Chat,Shipping,High,13,17.3,4,Diego
+T00569,2026-03-02T01:13,Email,Product question,Medium,70,2.7,5,Chloe
+T00570,2026-03-02T01:20,Email,Technical,Medium,268,14.5,3,Ben
+T00571,2026-03-02T03:11,Email,Account,Low,45,4.9,5,Farid
+T00572,2026-03-02T12:04,Email,Technical,High,35,49.2,3,Ben
+T00573,2026-03-02T12:25,Email,Shipping,High,21,8.4,5,Ava
+T00574,2026-03-02T17:04,Chat,Technical,High,7,41.0,4,Ben
+T00575,2026-03-02T17:57,Chat,Technical,Medium,6,19.6,5,Hugo
+T00576,2026-03-02T19:01,Chat,Billing,Low,14,32.6,4,Ben
+T00577,2026-03-03T02:04,Email,Technical,Urgent,34,5.4,5,Hugo
+T00578,2026-03-03T05:27,Email,Account,Low,135,10.3,3,Ava
+T00579,2026-03-03T06:50,Chat,Billing,Medium,64,79.9,3,Esha
+T00580,2026-03-03T07:35,Chat,Technical,High,1,5.8,4,Ben
+T00581,2026-03-03T09:11,Phone,Shipping,Medium,3,22.8,4,Chloe
+T00582,2026-03-03T10:53,Email,Technical,Urgent,157,16.5,4,Ava
+T00583,2026-03-03T10:56,Chat,Account,Medium,12,12.9,4,Hugo
+T00584,2026-03-03T11:38,Phone,Account,Medium,6,8.3,5,Esha
+T00585,2026-03-03T11:42,Email,Technical,Medium,210,13.5,2,Hugo
+T00586,2026-03-03T11:48,Email,Technical,High,67,11.5,5,Esha
+T00587,2026-03-03T17:48,Chat,Product question,Urgent,6,6.9,5,Farid
+T00588,2026-03-03T18:42,Social,Billing,Medium,63,23.0,4,Hugo
+T00589,2026-03-03T19:05,Chat,Shipping,Urgent,11,7.1,4,Farid
+T00590,2026-03-03T20:47,Email,Product question,Medium,103,1.7,5,Diego
+T00591,2026-03-04T01:10,Email,Technical,Medium,49,8.8,5,Grace
+T00592,2026-03-04T07:35,Phone,Product question,Low,4,5.5,3,Ava
+T00593,2026-03-04T09:43,Phone,Account,Medium,7,6.9,4,Esha
+T00594,2026-03-04T14:36,Chat,Product question,High,8,2.9,5,Grace
+T00595,2026-03-04T15:00,Chat,Billing,Low,52,17.2,4,Chloe
+T00596,2026-03-04T20:48,Email,Account,Medium,22,16.9,3,Diego
+T00597,2026-03-04T21:03,Email,Technical,Medium,332,35.1,3,Esha
+T00598,2026-03-04T21:37,Email,Technical,Medium,342,16.4,3,Diego
+T00599,2026-03-04T22:50,Social,Technical,Low,59,14.1,4,Ben
+T00600,2026-03-04T23:13,Email,Technical,Medium,56,4.9,5,Grace
+T00601,2026-03-05T03:34,Email,Shipping,Medium,56,13.3,5,Esha
+T00602,2026-03-05T04:04,Chat,Billing,High,11,14.5,5,Diego
+T00603,2026-03-05T07:27,Email,Billing,Low,349,68.9,2,Grace
+T00604,2026-03-05T08:37,Chat,Technical,Low,14,7.7,4,Grace
+T00605,2026-03-05T11:56,Chat,Account,Low,37,13.1,4,Diego
+T00606,2026-03-05T15:27,Chat,Billing,High,22,41.3,5,Chloe
+T00607,2026-03-05T19:51,Phone,Account,High,3,8.3,4,Hugo
+T00608,2026-03-05T22:23,Chat,Technical,Low,10,14.6,4,Grace
+T00609,2026-03-05T23:50,Chat,Billing,High,44,25.4,5,Esha
+T00610,2026-03-06T00:12,Email,Technical,Low,37,21.3,4,Farid
+T00611,2026-03-06T02:08,Email,Shipping,High,31,3.7,3,Farid
+T00612,2026-03-06T03:47,Phone,Billing,Medium,12,51.4,4,Chloe
+T00613,2026-03-06T06:19,Chat,Technical,Medium,17,10.2,5,Diego
+T00614,2026-03-06T08:20,Chat,Technical,Urgent,11,7.6,5,Ben
+T00615,2026-03-06T15:17,Email,Product question,Low,32,5.4,5,Hugo
+T00616,2026-03-06T15:53,Email,Technical,Medium,126,13.7,3,Ben
+T00617,2026-03-06T16:14,Social,Technical,High,39,22.2,5,Chloe
+T00618,2026-03-06T21:16,Chat,Account,Medium,7,8.8,5,Chloe
+T00619,2026-03-06T22:35,Email,Technical,High,35,20.8,5,Diego
+T00620,2026-03-07T01:27,Chat,Billing,Medium,42,17.6,4,Hugo
+T00621,2026-03-07T01:39,Chat,Technical,Medium,33,11.5,4,Ava
+T00622,2026-03-07T03:02,Email,Account,Low,424,8.0,3,Diego
+T00623,2026-03-07T07:06,Email,Technical,Low,429,29.7,3,Ben
+T00624,2026-03-07T08:24,Social,Account,Low,131,6.8,3,Farid
+T00625,2026-03-07T09:58,Phone,Product question,High,21,3.6,4,Farid
+T00626,2026-03-07T15:52,Phone,Technical,Low,4,8.6,4,Esha
+T00627,2026-03-07T17:20,Email,Shipping,Low,139,14.9,2,Farid
+T00628,2026-03-07T19:34,Email,Product question,Low,286,7.0,2,Hugo
+T00629,2026-03-07T19:41,Chat,Product question,Medium,41,6.0,4,Esha
+T00630,2026-03-07T22:47,Chat,Shipping,High,13,4.3,5,Hugo
+T00631,2026-03-08T01:12,Social,Shipping,Medium,146,29.7,3,Ava
+T00632,2026-03-08T05:54,Email,Technical,High,80,34.8,4,Ben
+T00633,2026-03-08T06:00,Email,Billing,Medium,643,47.4,2,Hugo
+T00634,2026-03-08T06:30,Email,Shipping,Low,177,15.4,3,Farid
+T00635,2026-03-08T07:07,Email,Shipping,Low,239,5.8,2,Ava
+T00636,2026-03-08T10:59,Social,Account,Medium,259,16.2,3,Grace
+T00637,2026-03-08T11:50,Email,Billing,Medium,159,25.2,2,Hugo
+T00638,2026-03-08T12:40,Chat,Technical,Urgent,13,2.0,5,Ben
+T00639,2026-03-08T14:04,Phone,Account,High,3,9.7,4,Farid
+T00640,2026-03-08T14:31,Chat,Product question,Medium,24,3.1,5,Farid
+T00641,2026-03-08T18:59,Email,Account,Low,165,2.9,3,Diego
+T00642,2026-03-08T22:47,Email,Billing,Medium,195,81.7,2,Esha
+T00643,2026-03-09T05:08,Phone,Technical,High,1,8.9,4,Ava
+T00644,2026-03-09T10:59,Email,Shipping,Urgent,385,8.1,2,Grace
+T00645,2026-03-09T12:05,Email,Shipping,High,92,7.7,4,Grace
+T00646,2026-03-09T12:58,Social,Billing,High,94,15.8,4,Esha
+T00647,2026-03-09T13:12,Chat,Billing,Medium,71,13.4,4,Farid
+T00648,2026-03-09T19:03,Phone,Shipping,Low,35,17.1,4,Farid
+T00649,2026-03-09T20:09,Email,Account,Medium,61,5.4,4,Grace
+T00650,2026-03-10T01:52,Chat,Shipping,Medium,33,14.0,4,Hugo
+T00651,2026-03-10T02:27,Chat,Billing,Low,59,7.9,5,Grace
+T00652,2026-03-10T03:27,Email,Shipping,Low,105,4.9,4,Diego
+T00653,2026-03-10T03:53,Phone,Shipping,Medium,18,7.2,4,Farid
+T00654,2026-03-10T06:51,Chat,Shipping,High,7,10.5,5,Grace
+T00655,2026-03-10T09:58,Email,Billing,Medium,109,26.8,5,Ben
+T00656,2026-03-10T10:56,Email,Product question,Medium,36,6.7,4,Esha
+T00657,2026-03-10T12:50,Social,Shipping,Low,44,3.6,4,Diego
+T00658,2026-03-10T22:43,Chat,Technical,Medium,4,7.2,5,Ava
+T00659,2026-03-11T06:44,Chat,Technical,High,11,9.9,4,Hugo
+T00660,2026-03-11T08:29,Social,Technical,Medium,43,21.3,5,Chloe
+T00661,2026-03-11T10:16,Phone,Technical,High,2,7.3,3,Hugo
+T00662,2026-03-11T13:07,Email,Technical,Low,141,25.2,3,Diego
+T00663,2026-03-11T16:20,Email,Technical,Low,174,15.7,3,Farid
+T00664,2026-03-11T16:48,Email,Billing,Low,101,29.9,3,Ava
+T00665,2026-03-11T17:45,Phone,Product question,Medium,19,3.1,5,Chloe
+T00666,2026-03-11T18:39,Chat,Product question,Low,6,8.5,4,Ben
+T00667,2026-03-11T18:52,Social,Shipping,Medium,73,3.1,4,Farid
+T00668,2026-03-11T18:59,Phone,Shipping,Medium,10,21.2,4,Diego
+T00669,2026-03-11T20:31,Email,Account,Low,131,6.9,4,Esha
+T00670,2026-03-11T22:35,Email,Technical,Low,111,13.1,5,Chloe
+T00671,2026-03-12T00:46,Email,Account,Low,101,18.4,4,Hugo
+T00672,2026-03-12T01:34,Phone,Shipping,Low,8,26.0,3,Chloe
+T00673,2026-03-12T03:19,Email,Shipping,Medium,55,4.4,4,Hugo
+T00674,2026-03-12T06:29,Email,Billing,Low,215,11.4,3,Farid
+T00675,2026-03-12T06:46,Phone,Billing,Low,8,25.2,4,Ava
+T00676,2026-03-12T07:51,Email,Product question,High,36,2.7,5,Diego
+T00677,2026-03-12T10:10,Phone,Technical,Low,6,21.2,4,Ben
+T00678,2026-03-12T14:36,Email,Account,Urgent,62,3.7,4,Hugo
+T00679,2026-03-12T18:45,Email,Technical,High,55,30.7,4,Chloe
+T00680,2026-03-12T21:05,Phone,Account,Medium,3,12.5,5,Esha
+T00681,2026-03-12T22:19,Email,Technical,Urgent,42,11.7,4,Farid
+T00682,2026-03-12T23:19,Email,Account,High,31,5.8,4,Chloe
+T00683,2026-03-13T00:48,Chat,Product question,Medium,15,16.8,5,Diego
+T00684,2026-03-13T03:25,Chat,Technical,Low,6,22.5,4,Ben
+T00685,2026-03-13T03:47,Chat,Shipping,Low,12,4.4,5,Esha
+T00686,2026-03-13T03:56,Chat,Technical,High,3,25.9,4,Hugo
+T00687,2026-03-13T04:29,Phone,Shipping,Medium,47,8.3,5,Ben
+T00688,2026-03-13T06:54,Phone,Shipping,Medium,16,22.6,5,Ben
+T00689,2026-03-13T07:47,Phone,Billing,Low,19,56.6,4,Hugo
+T00690,2026-03-13T08:15,Email,Account,Medium,54,9.2,5,Farid
+T00691,2026-03-13T13:38,Chat,Billing,Medium,9,37.9,4,Ava
+T00692,2026-03-13T16:50,Chat,Shipping,Medium,4,15.4,4,Grace
+T00693,2026-03-13T23:30,Email,Billing,Low,251,34.6,2,Esha
+T00694,2026-03-13T23:40,Chat,Account,Medium,4,17.7,5,Ava
+T00695,2026-03-14T00:14,Phone,Technical,Medium,9,28.9,4,Hugo
+T00696,2026-03-14T03:48,Email,Account,Medium,134,8.9,2,Ben
+T00697,2026-03-14T09:44,Phone,Shipping,Medium,7,4.4,4,Ben
+T00698,2026-03-14T12:00,Email,Technical,Low,97,8.9,4,Diego
+T00699,2026-03-14T12:34,Phone,Product question,Low,20,2.8,4,Chloe
+T00700,2026-03-14T13:23,Email,Product question,Low,70,2.8,5,Ava
+T00701,2026-03-14T16:21,Email,Billing,Medium,481,63.4,2,Farid
+T00702,2026-03-14T17:25,Chat,Billing,Medium,4,13.8,4,Ava
+T00703,2026-03-14T23:06,Social,Account,Medium,150,4.0,2,Farid
+T00704,2026-03-15T02:19,Phone,Shipping,Low,7,10.9,4,Farid
+T00705,2026-03-15T09:54,Chat,Account,Medium,13,6.7,5,Grace
+T00706,2026-03-15T11:04,Phone,Account,Medium,5,12.3,5,Farid
+T00707,2026-03-15T12:15,Email,Shipping,Medium,332,7.4,3,Ben
+T00708,2026-03-15T15:37,Email,Shipping,High,67,9.8,5,Ben
+T00709,2026-03-15T18:06,Social,Technical,High,134,15.6,3,Chloe
+T00710,2026-03-15T18:53,Email,Technical,High,112,13.9,5,Esha
+T00711,2026-03-15T19:39,Chat,Technical,Urgent,14,13.8,5,Hugo
+T00712,2026-03-15T21:07,Email,Shipping,Low,256,12.2,2,Hugo
+T00713,2026-03-16T02:26,Phone,Account,Medium,5,4.5,4,Farid
+T00714,2026-03-16T04:14,Email,Account,High,41,6.2,5,Farid
+T00715,2026-03-16T04:20,Phone,Technical,Low,6,7.7,5,Hugo
+T00716,2026-03-16T05:18,Phone,Technical,Low,5,22.2,3,Farid
+T00717,2026-03-16T12:23,Phone,Product question,Medium,10,4.3,5,Farid
+T00718,2026-03-16T13:43,Chat,Billing,Low,6,32.2,4,Chloe
+T00719,2026-03-16T17:08,Chat,Technical,Low,14,12.2,5,Chloe
+T00720,2026-03-16T18:17,Email,Technical,High,53,24.5,5,Hugo
+T00721,2026-03-16T20:12,Email,Billing,Medium,238,35.4,3,Hugo
+T00722,2026-03-16T20:58,Chat,Billing,High,5,70.1,4,Grace
+T00723,2026-03-16T22:05,Chat,Shipping,Medium,5,18.4,5,Grace
+T00724,2026-03-17T00:10,Email,Shipping,Medium,152,15.7,3,Ben
+T00725,2026-03-17T03:56,Email,Technical,Medium,65,5.4,4,Hugo
+T00726,2026-03-17T05:36,Chat,Technical,High,24,24.7,4,Chloe
+T00727,2026-03-17T06:45,Chat,Billing,High,14,34.6,3,Chloe
+T00728,2026-03-17T08:30,Chat,Billing,High,32,28.1,4,Ben
+T00729,2026-03-17T12:01,Email,Account,Medium,178,5.3,2,Esha
+T00730,2026-03-17T12:10,Email,Technical,Low,163,25.5,2,Grace
+T00731,2026-03-17T14:10,Chat,Technical,High,2,12.5,4,Ava
+T00732,2026-03-17T14:12,Chat,Billing,Medium,6,16.1,4,Ben
+T00733,2026-03-17T15:14,Email,Account,High,11,9.0,4,Ben
+T00734,2026-03-17T15:19,Social,Technical,Medium,108,9.9,5,Farid
+T00735,2026-03-17T18:59,Chat,Account,Medium,10,10.4,4,Chloe
+T00736,2026-03-17T19:38,Chat,Product question,Low,10,1.9,4,Esha
+T00737,2026-03-17T20:39,Email,Technical,Medium,56,14.1,4,Farid
+T00738,2026-03-18T04:02,Email,Technical,Low,74,14.4,5,Esha
+T00739,2026-03-18T04:14,Email,Billing,Low,153,40.2,3,Chloe
+T00740,2026-03-18T07:42,Email,Technical,Low,52,16.9,4,Farid
+T00741,2026-03-18T09:53,Chat,Technical,Low,11,12.9,4,Esha
+T00742,2026-03-18T11:22,Phone,Shipping,Medium,6,17.6,5,Esha
+T00743,2026-03-18T13:39,Email,Technical,Urgent,53,10.3,4,Farid
+T00744,2026-03-18T20:47,Chat,Shipping,Medium,3,8.8,4,Diego
+T00745,2026-03-19T02:49,Social,Account,Low,24,15.6,3,Ava
+T00746,2026-03-19T04:13,Phone,Billing,Low,5,101.7,3,Ava
+T00747,2026-03-19T05:53,Chat,Technical,Medium,9,5.4,4,Grace
+T00748,2026-03-19T07:49,Chat,Billing,Low,28,24.9,3,Grace
+T00749,2026-03-19T11:55,Email,Product question,High,96,3.9,5,Farid
+T00750,2026-03-19T11:56,Email,Technical,Medium,131,6.4,2,Ava
+T00751,2026-03-19T13:03,Email,Account,Medium,49,5.4,4,Diego
+T00752,2026-03-19T13:47,Email,Product question,Medium,165,4.5,3,Diego
+T00753,2026-03-19T14:48,Email,Technical,Low,94,15.4,5,Chloe
+T00754,2026-03-19T14:58,Email,Account,Medium,82,16.1,4,Hugo
+T00755,2026-03-19T17:00,Chat,Technical,Medium,12,22.8,4,Hugo
+T00756,2026-03-19T17:56,Email,Product question,Medium,45,2.2,4,Diego
+T00757,2026-03-19T21:07,Email,Product question,High,55,8.5,4,Ava
+T00758,2026-03-19T22:06,Chat,Product question,Low,5,5.8,4,Diego
+T00759,2026-03-19T22:27,Chat,Account,Medium,42,5.0,5,Hugo
+T00760,2026-03-20T00:13,Chat,Technical,Medium,34,16.9,4,Esha
+T00761,2026-03-20T02:35,Email,Product question,Low,40,6.2,5,Ben
+T00762,2026-03-20T04:24,Social,Account,High,53,11.4,5,Ben
+T00763,2026-03-20T06:07,Email,Technical,Low,83,22.3,5,Esha
+T00764,2026-03-20T06:54,Chat,Account,Medium,10,8.4,4,Diego
+T00765,2026-03-20T07:49,Chat,Account,Medium,42,8.4,4,Ava
+T00766,2026-03-20T08:21,Chat,Technical,Low,48,12.4,4,Farid
+T00767,2026-03-20T12:27,Chat,Account,High,12,5.5,5,Farid
+T00768,2026-03-20T12:48,Chat,Technical,Medium,7,13.8,5,Chloe
+T00769,2026-03-20T13:57,Phone,Account,High,4,5.3,4,Ava
+T00770,2026-03-20T15:11,Phone,Product question,Medium,35,2.8,4,Diego
+T00771,2026-03-20T15:25,Email,Technical,Low,143,8.1,3,Farid
+T00772,2026-03-20T17:08,Phone,Account,Medium,4,19.6,4,Chloe
+T00773,2026-03-20T19:31,Chat,Shipping,Medium,10,3.6,5,Grace
+T00774,2026-03-20T20:07,Email,Technical,Medium,47,30.0,4,Grace
+T00775,2026-03-20T22:24,Chat,Technical,Low,26,13.0,5,Farid
+T00776,2026-03-20T23:14,Email,Shipping,High,62,13.6,5,Hugo
+T00777,2026-03-21T07:04,Email,Technical,Medium,183,9.9,4,Diego
+T00778,2026-03-21T07:39,Email,Billing,Low,300,21.3,3,Ben
+T00779,2026-03-21T15:40,Phone,Product question,Low,4,2.5,5,Hugo
+T00780,2026-03-21T17:03,Email,Technical,Low,73,19.5,4,Grace
+T00781,2026-03-21T19:28,Social,Billing,Low,355,34.2,3,Farid
+T00782,2026-03-21T21:10,Chat,Product question,Low,21,3.2,4,Farid
+T00783,2026-03-21T21:19,Chat,Account,Low,25,6.6,5,Ava
+T00784,2026-03-22T03:54,Chat,Product question,Medium,13,6.5,4,Ben
+T00785,2026-03-22T06:01,Email,Technical,Urgent,265,12.9,2,Chloe
+T00786,2026-03-22T07:32,Email,Technical,Urgent,221,22.6,3,Esha
+T00787,2026-03-22T11:18,Phone,Technical,Medium,11,27.0,4,Esha
+T00788,2026-03-22T13:26,Email,Technical,Low,305,5.2,3,Esha
+T00789,2026-03-22T16:57,Email,Shipping,Medium,49,9.8,5,Hugo
+T00790,2026-03-22T21:52,Chat,Billing,Low,76,45.0,4,Esha
+T00791,2026-03-22T23:19,Email,Shipping,Low,255,11.1,2,Ben
+T00792,2026-03-23T03:49,Email,Shipping,Medium,78,9.7,4,Diego
+T00793,2026-03-23T08:01,Chat,Account,Medium,25,5.1,4,Diego
+T00794,2026-03-23T10:12,Chat,Account,Low,15,6.1,5,Esha
+T00795,2026-03-23T12:36,Chat,Billing,Low,20,21.8,4,Farid
+T00796,2026-03-23T13:00,Email,Technical,Medium,61,21.3,3,Chloe
+T00797,2026-03-23T17:46,Phone,Billing,Medium,7,23.6,4,Diego
+T00798,2026-03-23T18:55,Chat,Account,Low,7,6.7,5,Chloe
+T00799,2026-03-23T21:09,Email,Account,Urgent,71,12.9,4,Ava
+T00800,2026-03-23T23:12,Email,Product question,High,114,8.3,5,Farid
+T00801,2026-03-24T05:22,Email,Technical,Medium,66,21.3,5,Farid
+T00802,2026-03-24T07:54,Chat,Technical,Urgent,3,21.9,4,Esha
+T00803,2026-03-24T09:17,Email,Technical,Urgent,53,8.7,4,Grace
+T00804,2026-03-24T10:31,Email,Billing,Low,285,36.6,2,Chloe
+T00805,2026-03-24T13:20,Social,Technical,Medium,32,13.2,4,Farid
+T00806,2026-03-24T14:25,Email,Account,Medium,22,7.4,5,Grace
+T00807,2026-03-24T18:21,Email,Billing,Medium,134,11.7,2,Chloe
+T00808,2026-03-24T21:24,Email,Technical,Urgent,144,17.5,3,Grace
+T00809,2026-03-24T21:59,Email,Technical,Medium,222,12.8,2,Esha
+T00810,2026-03-25T00:12,Email,Billing,Low,57,13.2,5,Diego
+T00811,2026-03-25T02:28,Phone,Account,Low,16,15.6,5,Grace
+T00812,2026-03-25T03:06,Phone,Account,Medium,20,4.5,4,Farid
+T00813,2026-03-25T03:58,Email,Technical,Low,91,11.4,4,Grace
+T00814,2026-03-25T10:05,Chat,Billing,Medium,20,18.6,4,Chloe
+T00815,2026-03-25T14:14,Email,Shipping,Medium,82,11.9,4,Chloe
+T00816,2026-03-25T20:20,Phone,Shipping,Medium,1,15.7,4,Esha
+T00817,2026-03-25T20:48,Chat,Billing,Urgent,7,37.0,5,Ben
+T00818,2026-03-26T00:25,Email,Technical,Medium,117,7.7,4,Esha
+T00819,2026-03-26T00:56,Email,Technical,Low,73,23.9,4,Ava
+T00820,2026-03-26T02:03,Chat,Shipping,Medium,12,9.1,3,Hugo
+T00821,2026-03-26T04:24,Chat,Shipping,Low,10,11.3,4,Ben
+T00822,2026-03-26T05:01,Email,Shipping,Low,89,15.8,4,Chloe
+T00823,2026-03-26T09:50,Social,Technical,High,19,13.1,5,Grace
+T00824,2026-03-26T17:53,Email,Billing,Low,194,14.3,3,Ava
+T00825,2026-03-26T21:22,Email,Technical,Low,100,6.1,4,Ben
+T00826,2026-03-27T05:29,Chat,Technical,Medium,17,18.3,5,Chloe
+T00827,2026-03-27T07:57,Email,Product question,Medium,94,3.8,5,Ava
+T00828,2026-03-27T12:10,Email,Account,Low,42,12.3,4,Hugo
+T00829,2026-03-27T14:50,Phone,Technical,Low,6,23.9,3,Diego
+T00830,2026-03-27T15:19,Chat,Technical,Urgent,19,12.6,5,Grace
+T00831,2026-03-27T16:52,Chat,Shipping,Medium,11,9.5,4,Ava
+T00832,2026-03-27T17:18,Chat,Billing,Medium,7,21.5,4,Esha
+T00833,2026-03-27T19:22,Email,Billing,Medium,273,24.1,3,Chloe
+T00834,2026-03-28T01:50,Chat,Billing,High,9,24.3,5,Hugo
+T00835,2026-03-28T08:01,Email,Product question,Urgent,215,4.7,3,Farid
+T00836,2026-03-28T08:56,Email,Product question,Low,127,7.5,2,Ava
+T00837,2026-03-28T10:31,Phone,Billing,High,29,29.2,4,Ava
+T00838,2026-03-28T11:21,Chat,Account,High,7,6.6,4,Ben
+T00839,2026-03-28T15:18,Chat,Shipping,Medium,26,11.3,4,Esha
+T00840,2026-03-28T18:24,Email,Account,Low,124,12.7,2,Chloe
+T00841,2026-03-28T19:18,Email,Technical,High,118,8.7,5,Hugo
+T00842,2026-03-28T23:02,Email,Billing,Medium,742,23.6,3,Diego
+T00843,2026-03-28T23:48,Chat,Product question,Low,12,7.2,5,Esha
+T00844,2026-03-29T12:46,Phone,Account,Medium,14,16.2,5,Ava
+T00845,2026-03-29T12:46,Email,Billing,Low,231,36.2,2,Esha
+T00846,2026-03-29T13:39,Email,Billing,Medium,128,18.2,3,Chloe
+T00847,2026-03-29T14:28,Phone,Billing,Low,46,16.1,4,Chloe
+T00848,2026-03-29T17:19,Email,Billing,Low,130,80.3,2,Ava
+T00849,2026-03-29T19:04,Email,Product question,High,73,9.1,5,Ava
+T00850,2026-03-29T19:43,Phone,Shipping,Medium,9,5.2,4,Ben
+T00851,2026-03-29T21:51,Phone,Billing,High,5,43.2,5,Farid
+T00852,2026-03-30T00:18,Chat,Account,Low,10,7.7,5,Farid
+T00853,2026-03-30T02:39,Chat,Product question,Low,18,4.8,5,Ava
+T00854,2026-03-30T02:48,Chat,Technical,Medium,6,28.3,5,Grace
+T00855,2026-03-30T06:42,Email,Billing,High,232,17.9,3,Farid
+T00856,2026-03-30T10:59,Chat,Shipping,Low,16,5.0,4,Ben
+T00857,2026-03-30T12:13,Chat,Shipping,Low,13,6.9,4,Farid
+T00858,2026-03-30T13:28,Chat,Billing,High,4,44.5,4,Chloe
+T00859,2026-03-30T16:35,Chat,Product question,High,12,2.3,5,Diego
+T00860,2026-03-30T16:37,Email,Technical,High,152,28.5,3,Diego
+T00861,2026-03-30T17:46,Chat,Product question,Low,11,9.9,4,Hugo
+T00862,2026-03-30T18:30,Email,Shipping,Urgent,89,5.8,5,Grace
+T00863,2026-03-30T23:31,Phone,Shipping,Low,6,11.3,5,Esha
+T00864,2026-03-31T00:45,Social,Shipping,Low,99,9.3,4,Chloe
+T00865,2026-03-31T01:30,Social,Billing,Low,115,9.9,4,Chloe
+T00866,2026-03-31T02:51,Chat,Product question,Medium,17,1.6,5,Grace
+T00867,2026-03-31T06:52,Email,Product question,Low,185,3.2,3,Hugo
+T00868,2026-03-31T07:30,Email,Account,Medium,276,11.2,4,Hugo
+T00869,2026-03-31T09:21,Social,Technical,Low,89,9.2,5,Grace
+T00870,2026-03-31T10:30,Chat,Shipping,High,25,5.5,5,Hugo
+T00871,2026-03-31T10:50,Email,Product question,Low,144,3.4,3,Grace
+T00872,2026-03-31T11:19,Chat,Technical,High,14,43.8,5,Ben
+T00873,2026-03-31T12:20,Email,Billing,High,43,104.7,4,Farid
+T00874,2026-03-31T14:28,Email,Technical,High,132,7.5,3,Diego
+T00875,2026-03-31T21:16,Email,Billing,Low,258,13.6,3,Grace
+T00876,2026-04-01T00:24,Email,Billing,High,45,47.2,3,Hugo
+T00877,2026-04-01T02:13,Chat,Shipping,High,46,24.8,4,Farid
+T00878,2026-04-01T04:55,Email,Billing,Low,51,21.1,3,Farid
+T00879,2026-04-01T09:16,Phone,Account,High,3,10.7,4,Esha
+T00880,2026-04-01T09:20,Phone,Technical,Medium,2,15.5,5,Grace
+T00881,2026-04-01T11:48,Chat,Technical,Low,13,13.5,4,Esha
+T00882,2026-04-01T12:16,Chat,Account,Medium,10,2.3,4,Ben
+T00883,2026-04-01T13:15,Phone,Account,Low,4,9.7,4,Hugo
+T00884,2026-04-01T15:21,Email,Billing,High,29,11.1,4,Hugo
+T00885,2026-04-01T15:28,Chat,Technical,Medium,15,11.6,4,Chloe
+T00886,2026-04-01T17:34,Social,Account,Low,138,6.9,4,Hugo
+T00887,2026-04-01T19:20,Chat,Shipping,Urgent,4,7.5,5,Chloe
+T00888,2026-04-01T22:00,Chat,Technical,Medium,4,24.9,3,Ava
+T00889,2026-04-02T01:47,Email,Product question,Medium,97,2.8,4,Chloe
+T00890,2026-04-02T01:52,Email,Billing,Low,94,22.2,4,Grace
+T00891,2026-04-02T02:57,Chat,Shipping,High,2,10.5,5,Chloe
+T00892,2026-04-02T10:52,Chat,Billing,Low,33,43.6,4,Farid
+T00893,2026-04-02T11:53,Email,Account,Low,83,12.7,4,Ben
+T00894,2026-04-02T16:57,Email,Product question,Medium,187,5.8,3,Farid
+T00895,2026-04-02T20:24,Email,Shipping,Medium,151,5.4,2,Farid
+T00896,2026-04-02T20:48,Email,Billing,High,79,22.6,5,Farid
+T00897,2026-04-03T00:09,Email,Technical,Urgent,31,4.7,5,Diego
+T00898,2026-04-03T01:02,Email,Technical,Medium,73,5.7,5,Ben
+T00899,2026-04-03T01:12,Email,Technical,Low,52,11.6,5,Farid
+T00900,2026-04-03T01:45,Chat,Account,Low,25,5.2,4,Diego
+T00901,2026-04-03T01:55,Chat,Product question,High,7,8.0,5,Hugo
+T00902,2026-04-03T03:15,Chat,Billing,Medium,28,56.7,4,Ben
+T00903,2026-04-03T04:14,Chat,Account,High,3,19.1,4,Ben
+T00904,2026-04-03T04:19,Email,Product question,Low,77,9.4,5,Chloe
+T00905,2026-04-03T10:02,Email,Technical,Urgent,84,10.8,5,Esha
+T00906,2026-04-03T11:59,Phone,Billing,High,3,35.0,3,Diego
+T00907,2026-04-03T14:01,Email,Billing,Low,77,26.6,4,Diego
+T00908,2026-04-03T14:59,Phone,Shipping,High,2,14.0,4,Diego
+T00909,2026-04-03T16:36,Phone,Shipping,Low,10,14.1,4,Chloe
+T00910,2026-04-03T21:06,Phone,Technical,Medium,12,10.3,5,Ava
+T00911,2026-04-03T23:20,Social,Product question,Urgent,108,5.8,5,Hugo
+T00912,2026-04-03T23:24,Chat,Technical,Low,52,12.8,4,Diego
+T00913,2026-04-04T00:25,Email,Account,Low,258,6.0,3,Farid
+T00914,2026-04-04T02:21,Chat,Billing,Low,102,21.8,4,Hugo
+T00915,2026-04-04T02:42,Phone,Billing,Medium,11,42.4,3,Esha
+T00916,2026-04-04T07:52,Email,Technical,Low,142,16.0,2,Ava
+T00917,2026-04-04T12:15,Chat,Technical,Medium,16,60.9,4,Grace
+T00918,2026-04-04T12:30,Email,Technical,Medium,261,12.0,3,Chloe
+T00919,2026-04-04T18:01,Email,Technical,High,189,12.1,2,Chloe
+T00920,2026-04-04T19:23,Phone,Technical,Low,6,14.2,5,Esha
+T00921,2026-04-04T19:45,Email,Billing,Low,205,28.4,2,Grace
+T00922,2026-04-04T20:02,Chat,Technical,Low,10,11.7,5,Hugo
+T00923,2026-04-04T22:19,Social,Technical,Medium,291,6.7,3,Ben
+T00924,2026-04-05T05:21,Chat,Technical,Low,17,51.5,5,Hugo
+T00925,2026-04-05T05:25,Chat,Billing,Low,44,32.9,4,Grace
+T00926,2026-04-05T07:36,Email,Technical,Low,122,30.4,4,Diego
+T00927,2026-04-05T09:23,Chat,Technical,Low,7,25.4,4,Esha
+T00928,2026-04-05T10:31,Chat,Account,Medium,18,13.0,4,Hugo
+T00929,2026-04-05T11:21,Email,Shipping,High,24,6.0,5,Ben
+T00930,2026-04-05T14:39,Phone,Technical,Medium,18,34.7,3,Grace
+T00931,2026-04-05T15:10,Chat,Account,Medium,21,8.7,5,Hugo
+T00932,2026-04-05T19:53,Email,Product question,High,96,6.3,4,Grace
+T00933,2026-04-05T20:48,Email,Shipping,Low,197,6.4,3,Farid
+T00934,2026-04-05T22:33,Email,Technical,Medium,151,3.4,4,Chloe
+T00935,2026-04-06T00:55,Chat,Technical,High,10,14.3,4,Esha
+T00936,2026-04-06T01:32,Email,Account,Medium,58,6.2,4,Diego
+T00937,2026-04-06T03:07,Email,Account,Low,150,11.2,2,Ben
+T00938,2026-04-06T03:19,Chat,Account,Low,34,6.4,5,Ava
+T00939,2026-04-06T11:53,Chat,Account,Medium,15,8.5,4,Esha
+T00940,2026-04-06T15:56,Email,Technical,Low,60,46.5,4,Ava
+T00941,2026-04-06T21:42,Chat,Technical,High,3,8.2,4,Esha
+T00942,2026-04-06T22:30,Email,Shipping,Medium,69,13.3,4,Diego
+T00943,2026-04-06T22:51,Email,Technical,Low,77,21.3,4,Farid
+T00944,2026-04-06T23:24,Phone,Shipping,Medium,7,9.3,5,Ava
+T00945,2026-04-06T23:53,Chat,Technical,Medium,24,6.3,5,Hugo
+T00946,2026-04-07T00:47,Chat,Billing,Low,19,35.8,5,Hugo
+T00947,2026-04-07T02:29,Chat,Technical,Low,9,27.5,4,Esha
+T00948,2026-04-07T02:55,Email,Shipping,Medium,163,12.0,3,Esha
+T00949,2026-04-07T03:31,Social,Technical,Medium,42,7.8,4,Chloe
+T00950,2026-04-07T04:25,Email,Technical,Low,40,4.1,3,Ava
+T00951,2026-04-07T06:43,Phone,Product question,High,6,3.6,4,Hugo
+T00952,2026-04-07T10:42,Chat,Product question,Medium,47,7.2,4,Chloe
+T00953,2026-04-07T11:06,Social,Product question,Medium,48,0.8,4,Esha
+T00954,2026-04-07T12:10,Email,Technical,Medium,95,15.3,4,Hugo
+T00955,2026-04-07T12:45,Chat,Shipping,Low,31,23.1,5,Hugo
+T00956,2026-04-07T15:48,Email,Billing,Low,389,23.6,2,Grace
+T00957,2026-04-07T17:59,Email,Billing,Low,414,16.7,3,Hugo
+T00958,2026-04-08T01:33,Email,Shipping,High,46,12.3,4,Grace
+T00959,2026-04-08T05:15,Chat,Technical,Medium,7,4.1,5,Farid
+T00960,2026-04-08T05:19,Email,Shipping,Urgent,55,13.5,4,Grace
+T00961,2026-04-08T08:33,Chat,Product question,Low,5,14.1,4,Farid
+T00962,2026-04-08T08:54,Social,Billing,High,106,75.1,3,Ben
+T00963,2026-04-08T12:45,Email,Account,Medium,48,11.8,5,Grace
+T00964,2026-04-08T15:30,Phone,Billing,Low,14,26.5,5,Chloe
+T00965,2026-04-08T16:13,Phone,Billing,Low,10,26.8,4,Chloe
+T00966,2026-04-08T22:13,Chat,Billing,Medium,30,29.3,4,Ava
+T00967,2026-04-09T05:12,Email,Billing,Low,126,25.1,3,Hugo
+T00968,2026-04-09T07:14,Chat,Billing,Low,24,65.5,4,Farid
+T00969,2026-04-09T18:56,Chat,Account,Medium,6,9.0,3,Grace
+T00970,2026-04-09T19:06,Chat,Shipping,Low,3,26.0,4,Farid
+T00971,2026-04-09T20:01,Chat,Billing,High,11,11.4,4,Chloe
+T00972,2026-04-09T20:58,Email,Billing,Medium,35,19.2,5,Diego
+T00973,2026-04-09T21:07,Chat,Product question,Low,10,4.2,5,Diego
+T00974,2026-04-09T21:34,Phone,Shipping,Medium,9,5.2,4,Esha
+T00975,2026-04-09T23:42,Chat,Technical,Medium,45,41.3,4,Hugo
+T00976,2026-04-10T00:02,Email,Account,Low,61,10.8,4,Diego
+T00977,2026-04-10T06:17,Chat,Shipping,Medium,8,6.3,5,Grace
+T00978,2026-04-10T12:06,Social,Technical,High,24,11.3,4,Chloe
+T00979,2026-04-10T14:43,Chat,Product question,Urgent,19,3.3,4,Diego
+T00980,2026-04-10T18:37,Chat,Technical,Medium,52,8.9,4,Chloe
+T00981,2026-04-10T21:58,Email,Shipping,Low,38,22.7,4,Ava
+T00982,2026-04-10T22:07,Chat,Product question,Urgent,5,7.1,5,Esha
+T00983,2026-04-11T00:11,Chat,Billing,Medium,41,26.3,4,Grace
+T00984,2026-04-11T03:54,Phone,Technical,High,3,7.8,4,Ava
+T00985,2026-04-11T07:50,Email,Account,Medium,196,13.4,3,Hugo
+T00986,2026-04-11T08:03,Phone,Billing,High,32,29.8,4,Grace
+T00987,2026-04-11T08:40,Phone,Billing,High,3,16.4,4,Diego
+T00988,2026-04-11T13:39,Email,Billing,High,90,5.2,4,Esha
+T00989,2026-04-11T15:04,Email,Shipping,Medium,187,7.5,3,Ben
+T00990,2026-04-11T15:30,Email,Technical,High,79,26.8,3,Ben
+T00991,2026-04-11T16:28,Email,Billing,Low,165,49.6,2,Ava
+T00992,2026-04-11T17:35,Phone,Account,Low,5,5.6,5,Diego
+T00993,2026-04-11T17:57,Social,Technical,Medium,149,31.6,2,Ben
+T00994,2026-04-11T18:21,Chat,Shipping,Medium,16,18.1,5,Ava
+T00995,2026-04-12T02:54,Email,Technical,Low,285,15.8,3,Hugo
+T00996,2026-04-12T05:58,Email,Technical,Medium,116,36.5,4,Chloe
+T00997,2026-04-12T06:24,Email,Product question,Low,202,13.0,3,Grace
+T00998,2026-04-12T06:46,Chat,Technical,Low,23,6.4,4,Farid
+T00999,2026-04-12T10:42,Email,Account,Medium,236,3.2,3,Hugo
+T01000,2026-04-12T12:25,Chat,Account,Medium,14,18.5,4,Ben
+T01001,2026-04-12T19:44,Phone,Account,Medium,5,8.7,5,Farid
+T01002,2026-04-12T21:24,Email,Technical,Low,31,23.7,4,Farid
+T01003,2026-04-13T01:01,Phone,Account,Low,3,5.1,5,Esha
+T01004,2026-04-13T02:25,Email,Technical,Low,126,5.9,3,Esha
+T01005,2026-04-13T03:08,Phone,Account,Medium,6,7.4,5,Esha
+T01006,2026-04-13T05:29,Chat,Technical,Urgent,7,22.3,5,Diego
+T01007,2026-04-13T11:04,Chat,Shipping,Medium,17,21.5,4,Grace
+T01008,2026-04-13T13:22,Email,Technical,Medium,351,5.3,2,Ben
+T01009,2026-04-13T13:38,Email,Technical,High,145,14.5,3,Chloe
+T01010,2026-04-13T17:08,Phone,Billing,Low,10,54.5,4,Ben
+T01011,2026-04-13T19:21,Email,Billing,Medium,79,19.5,4,Ava
+T01012,2026-04-13T20:40,Chat,Technical,Urgent,3,3.9,4,Chloe
+T01013,2026-04-13T21:25,Social,Account,Low,84,4.6,4,Diego
+T01014,2026-04-14T15:18,Phone,Account,Medium,7,1.4,4,Ava
+T01015,2026-04-14T16:35,Email,Technical,High,77,6.7,5,Ben
+T01016,2026-04-14T21:26,Phone,Billing,High,5,21.9,4,Diego
+T01017,2026-04-15T00:32,Email,Billing,Medium,217,22.7,3,Esha
+T01018,2026-04-15T02:47,Chat,Shipping,Low,4,2.7,4,Hugo
+T01019,2026-04-15T04:56,Email,Account,Low,70,2.8,5,Hugo
+T01020,2026-04-15T11:25,Email,Technical,Medium,45,16.1,4,Grace
+T01021,2026-04-15T12:37,Chat,Account,Medium,15,12.8,4,Esha
+T01022,2026-04-15T13:49,Email,Technical,Low,180,25.0,2,Ava
+T01023,2026-04-15T14:40,Chat,Shipping,Medium,15,12.3,5,Chloe
+T01024,2026-04-15T22:16,Phone,Billing,Medium,17,34.2,3,Hugo
+T01025,2026-04-16T00:17,Chat,Technical,Medium,10,14.7,5,Hugo
+T01026,2026-04-16T00:26,Chat,Billing,Medium,11,36.1,4,Hugo
+T01027,2026-04-16T00:48,Email,Product question,Medium,140,11.6,3,Diego
+T01028,2026-04-16T04:39,Email,Technical,Low,79,14.5,4,Diego
+T01029,2026-04-16T08:36,Email,Technical,Medium,36,30.4,5,Diego
+T01030,2026-04-16T10:37,Phone,Shipping,Medium,7,7.3,5,Ben
+T01031,2026-04-16T10:54,Chat,Billing,Low,51,59.3,4,Chloe
+T01032,2026-04-16T14:54,Phone,Account,High,2,14.0,4,Hugo
+T01033,2026-04-16T16:35,Chat,Product question,Medium,6,5.6,5,Esha
+T01034,2026-04-16T23:00,Email,Technical,Medium,104,25.1,3,Ava
+T01035,2026-04-16T23:51,Phone,Technical,Low,6,11.5,5,Diego
+T01036,2026-04-16T23:58,Email,Billing,Low,155,26.1,3,Ben
+T01037,2026-04-17T05:22,Email,Technical,High,50,11.6,5,Farid
+T01038,2026-04-17T11:13,Chat,Product question,High,7,3.7,4,Grace
+T01039,2026-04-17T16:35,Chat,Shipping,Low,19,6.7,5,Diego
+T01040,2026-04-17T17:00,Email,Shipping,Low,74,35.8,4,Ben
+T01041,2026-04-17T18:02,Email,Shipping,High,48,18.0,5,Diego
+T01042,2026-04-17T22:23,Email,Technical,Medium,78,37.5,5,Grace
+T01043,2026-04-18T03:50,Email,Account,Medium,159,3.2,3,Hugo
+T01044,2026-04-18T04:39,Email,Technical,Low,71,14.6,3,Hugo
+T01045,2026-04-18T05:08,Phone,Technical,High,33,7.1,4,Ava
+T01046,2026-04-18T07:30,Email,Billing,Low,227,34.5,2,Hugo
+T01047,2026-04-18T16:41,Social,Technical,Low,56,18.6,4,Farid
+T01048,2026-04-18T18:16,Chat,Shipping,Medium,10,13.4,5,Farid
+T01049,2026-04-18T21:27,Email,Billing,High,174,44.2,3,Farid
+T01050,2026-04-18T23:37,Chat,Technical,Medium,26,13.9,4,Ben
+T01051,2026-04-19T04:18,Email,Shipping,Medium,252,13.7,2,Chloe
+T01052,2026-04-19T07:58,Phone,Account,Low,12,15.2,5,Grace
+T01053,2026-04-19T11:12,Phone,Shipping,Medium,8,6.3,4,Diego
+T01054,2026-04-19T11:33,Chat,Shipping,Medium,44,6.3,4,Hugo
+T01055,2026-04-19T13:44,Email,Technical,Medium,245,7.7,3,Ava
+T01056,2026-04-19T15:33,Chat,Billing,Low,36,17.0,5,Farid
+T01057,2026-04-19T23:41,Chat,Billing,Medium,4,17.6,4,Chloe
+T01058,2026-04-19T23:42,Chat,Billing,Medium,39,34.3,5,Grace
+T01059,2026-04-20T04:32,Chat,Technical,Medium,3,22.6,4,Chloe
+T01060,2026-04-20T07:35,Email,Product question,High,216,6.8,3,Diego
+T01061,2026-04-20T10:40,Email,Shipping,High,50,24.5,5,Farid
+T01062,2026-04-20T11:04,Chat,Account,Medium,50,3.5,4,Farid
+T01063,2026-04-20T14:29,Email,Technical,Low,99,22.5,5,Esha
+T01064,2026-04-20T16:03,Chat,Product question,Medium,13,14.5,5,Chloe
+T01065,2026-04-20T16:22,Phone,Shipping,Low,23,9.8,4,Ben
+T01066,2026-04-20T21:54,Email,Account,Medium,77,13.5,5,Hugo
+T01067,2026-04-20T22:43,Email,Technical,Medium,46,19.8,4,Ben
+T01068,2026-04-21T00:18,Email,Shipping,Medium,62,6.5,4,Farid
+T01069,2026-04-21T02:43,Chat,Technical,Low,37,30.9,4,Ava
+T01070,2026-04-21T03:41,Email,Technical,Medium,42,17.7,4,Esha
+T01071,2026-04-21T05:34,Social,Product question,High,113,4.3,5,Chloe
+T01072,2026-04-21T07:08,Chat,Billing,Low,75,74.2,4,Esha
+T01073,2026-04-21T09:51,Chat,Shipping,Medium,44,6.5,5,Diego
+T01074,2026-04-21T11:10,Chat,Technical,Medium,9,16.6,3,Ben
+T01075,2026-04-21T14:00,Chat,Billing,Medium,8,39.8,3,Farid
+T01076,2026-04-21T14:08,Chat,Billing,Medium,4,63.6,5,Diego
+T01077,2026-04-21T15:42,Social,Product question,Medium,44,6.1,4,Ava
+T01078,2026-04-21T18:14,Social,Billing,Urgent,71,40.5,4,Grace
+T01079,2026-04-21T19:02,Phone,Shipping,Medium,2,6.9,5,Grace
+T01080,2026-04-21T20:07,Email,Product question,High,95,5.1,4,Ben
+T01081,2026-04-21T22:24,Email,Account,High,44,4.5,5,Chloe
+T01082,2026-04-22T08:18,Chat,Technical,High,8,16.1,4,Esha
+T01083,2026-04-22T14:08,Chat,Product question,High,12,5.2,5,Diego
+T01084,2026-04-22T16:05,Email,Technical,High,58,14.8,4,Diego
+T01085,2026-04-22T19:40,Email,Technical,Low,56,15.0,4,Grace
+T01086,2026-04-22T22:42,Social,Technical,Medium,56,12.7,3,Hugo
+T01087,2026-04-23T03:14,Email,Billing,Medium,229,20.0,3,Diego
+T01088,2026-04-23T06:09,Chat,Product question,Low,56,5.2,5,Hugo
+T01089,2026-04-23T12:40,Email,Product question,Low,111,8.7,4,Chloe
+T01090,2026-04-23T13:13,Email,Shipping,Medium,77,9.3,4,Ava
+T01091,2026-04-23T14:40,Chat,Product question,Medium,20,4.8,5,Esha
+T01092,2026-04-23T15:08,Chat,Account,Medium,11,16.6,4,Grace
+T01093,2026-04-23T18:55,Phone,Shipping,Medium,3,9.7,4,Esha
+T01094,2026-04-23T19:52,Chat,Technical,Medium,5,13.1,5,Diego
+T01095,2026-04-23T20:01,Email,Product question,High,184,7.4,3,Ava
+T01096,2026-04-23T21:30,Chat,Billing,Low,20,23.8,4,Ben
+T01097,2026-04-24T00:11,Email,Account,Low,151,20.1,4,Grace
+T01098,2026-04-24T03:55,Email,Product question,Medium,104,3.0,4,Diego
+T01099,2026-04-24T05:57,Email,Product question,Low,54,4.6,3,Grace
+T01100,2026-04-24T09:22,Social,Account,Low,56,3.7,4,Hugo
+T01101,2026-04-24T12:01,Phone,Account,Medium,10,12.7,4,Diego
+T01102,2026-04-24T13:09,Chat,Technical,Medium,5,9.9,5,Grace
+T01103,2026-04-24T15:03,Email,Account,Medium,27,8.9,5,Grace
+T01104,2026-04-24T19:49,Chat,Technical,High,2,29.2,5,Diego
+T01105,2026-04-24T21:56,Chat,Billing,Medium,20,28.7,5,Ben
+T01106,2026-04-24T23:04,Social,Billing,Low,178,25.6,3,Farid
+T01107,2026-04-25T05:34,Email,Technical,Medium,64,41.8,4,Ben
+T01108,2026-04-25T06:42,Email,Account,Low,236,15.8,2,Grace
+T01109,2026-04-25T07:54,Chat,Account,Low,10,2.4,5,Diego
+T01110,2026-04-25T07:58,Email,Billing,Low,288,42.8,2,Chloe
+T01111,2026-04-25T17:52,Chat,Account,Urgent,9,17.6,4,Diego
+T01112,2026-04-25T19:20,Email,Product question,Low,111,7.4,4,Diego
+T01113,2026-04-25T20:23,Chat,Shipping,Low,27,13.3,4,Ava
+T01114,2026-04-25T21:17,Email,Billing,Medium,272,32.3,3,Grace
+T01115,2026-04-26T01:51,Email,Technical,High,39,25.6,4,Esha
+T01116,2026-04-26T03:45,Chat,Shipping,Medium,32,12.6,5,Esha
+T01117,2026-04-26T04:26,Phone,Shipping,Medium,5,15.2,4,Hugo
+T01118,2026-04-26T05:35,Chat,Technical,High,55,8.2,5,Ben
+T01119,2026-04-26T08:43,Email,Billing,Medium,97,25.4,3,Ben
+T01120,2026-04-26T09:28,Phone,Billing,Medium,40,19.8,5,Chloe
+T01121,2026-04-26T15:03,Chat,Technical,Medium,6,11.8,5,Diego
+T01122,2026-04-26T16:25,Email,Technical,Medium,206,12.7,2,Chloe
+T01123,2026-04-26T19:28,Phone,Technical,High,2,8.8,5,Diego
+T01124,2026-04-26T20:58,Chat,Product question,High,7,4.2,4,Ben
+T01125,2026-04-27T02:07,Email,Billing,Medium,254,21.9,3,Hugo
+T01126,2026-04-27T02:31,Email,Billing,Medium,256,40.9,2,Farid
+T01127,2026-04-27T04:15,Social,Technical,Low,21,6.1,4,Ben
+T01128,2026-04-27T04:16,Email,Technical,Medium,122,10.5,3,Hugo
+T01129,2026-04-27T04:39,Chat,Shipping,Medium,14,16.3,4,Ava
+T01130,2026-04-27T07:37,Email,Shipping,Medium,40,15.9,5,Esha
+T01131,2026-04-27T09:09,Email,Billing,Low,184,36.1,3,Farid
+T01132,2026-04-27T10:02,Email,Technical,Medium,137,26.1,2,Hugo
+T01133,2026-04-27T10:18,Chat,Shipping,Medium,10,9.7,4,Grace
+T01134,2026-04-27T11:28,Phone,Product question,Medium,3,3.6,4,Grace
+T01135,2026-04-27T12:46,Chat,Shipping,Medium,15,29.1,4,Ava
+T01136,2026-04-27T17:43,Chat,Shipping,Low,17,16.0,4,Ava
+T01137,2026-04-27T19:19,Email,Billing,Medium,98,36.4,4,Chloe
+T01138,2026-04-28T00:43,Chat,Technical,High,2,19.5,4,Hugo
+T01139,2026-04-28T07:40,Chat,Billing,Low,13,37.4,4,Grace
+T01140,2026-04-28T09:19,Chat,Shipping,High,4,14.6,4,Ben
+T01141,2026-04-28T09:34,Chat,Billing,Medium,18,64.6,3,Diego
+T01142,2026-04-28T09:57,Email,Technical,High,21,30.6,4,Chloe
+T01143,2026-04-28T11:08,Chat,Account,Urgent,7,17.8,5,Diego
+T01144,2026-04-28T11:31,Chat,Account,Medium,18,18.8,5,Esha
+T01145,2026-04-28T19:21,Email,Technical,High,201,27.8,2,Grace
+T01146,2026-04-28T20:14,Email,Account,Medium,54,4.8,4,Esha
+T01147,2026-04-28T20:45,Social,Technical,Medium,14,17.0,3,Ben
+T01148,2026-04-28T22:38,Email,Shipping,High,92,8.6,4,Farid
+T01149,2026-04-28T23:00,Chat,Product question,Low,20,4.1,4,Farid
+T01150,2026-04-29T00:48,Email,Account,High,216,17.5,3,Ava
+T01151,2026-04-29T01:07,Email,Account,Medium,124,6.3,3,Ava
+T01152,2026-04-29T02:34,Chat,Account,Medium,12,18.1,5,Esha
+T01153,2026-04-29T03:18,Email,Billing,Low,64,40.8,4,Hugo
+T01154,2026-04-29T08:59,Chat,Product question,Low,24,3.3,4,Grace
+T01155,2026-04-29T09:39,Phone,Billing,High,3,45.3,4,Ava
+T01156,2026-04-29T14:08,Chat,Billing,High,16,24.7,4,Hugo
+T01157,2026-04-29T18:59,Social,Product question,Medium,64,5.3,5,Grace
+T01158,2026-04-29T21:20,Social,Technical,Low,50,47.1,4,Ava
+T01159,2026-04-29T22:17,Email,Billing,Urgent,78,35.3,3,Diego
+T01160,2026-04-30T04:15,Email,Billing,Low,129,36.0,2,Farid
+T01161,2026-04-30T06:29,Chat,Account,Low,8,5.8,5,Farid
+T01162,2026-04-30T08:08,Email,Account,High,128,2.6,3,Esha
+T01163,2026-04-30T08:27,Chat,Account,High,9,8.0,5,Ava
+T01164,2026-04-30T08:49,Chat,Shipping,Urgent,15,17.3,3,Chloe
+T01165,2026-04-30T10:19,Phone,Billing,Medium,9,70.2,5,Diego
+T01166,2026-04-30T13:28,Chat,Product question,Low,23,7.0,5,Grace
+T01167,2026-04-30T15:47,Email,Shipping,Medium,49,15.5,5,Ava
+T01168,2026-04-30T20:19,Email,Product question,Medium,308,6.7,3,Chloe
+T01169,2026-04-30T20:54,Chat,Technical,Low,5,25.0,4,Grace
+T01170,2026-04-30T21:11,Email,Technical,Low,18,11.4,5,Hugo
+T01171,2026-04-30T22:51,Chat,Product question,Low,37,12.1,4,Esha
+T01172,2026-04-30T23:55,Chat,Technical,Medium,9,11.9,5,Chloe
+T01173,2026-05-01T03:34,Phone,Billing,Low,15,13.9,4,Hugo
+T01174,2026-05-01T04:10,Chat,Shipping,Medium,7,4.7,5,Diego
+T01175,2026-05-01T08:58,Phone,Technical,Low,2,9.1,4,Hugo
+T01176,2026-05-01T11:58,Email,Product question,Urgent,63,5.1,3,Farid
+T01177,2026-05-01T13:16,Chat,Billing,High,10,21.4,4,Diego
+T01178,2026-05-01T15:14,Email,Technical,Low,171,28.8,2,Grace
+T01179,2026-05-01T15:55,Email,Account,High,105,1.9,5,Grace
+T01180,2026-05-01T18:15,Email,Billing,Low,39,57.1,4,Diego
+T01181,2026-05-01T18:48,Chat,Product question,Medium,39,7.0,5,Esha
+T01182,2026-05-01T21:38,Social,Shipping,High,48,11.3,5,Ava
+T01183,2026-05-01T22:18,Email,Shipping,Medium,50,17.1,4,Ava
+T01184,2026-05-01T22:38,Email,Product question,Low,180,8.2,3,Farid
+T01185,2026-05-02T00:16,Email,Account,Low,202,7.7,2,Esha
+T01186,2026-05-02T02:18,Phone,Shipping,Medium,16,3.5,5,Farid
+T01187,2026-05-02T02:49,Email,Technical,Low,50,22.3,4,Ben
+T01188,2026-05-02T07:46,Email,Shipping,Low,156,11.2,2,Ava
+T01189,2026-05-02T10:58,Phone,Billing,Low,14,64.9,3,Esha
+T01190,2026-05-02T13:05,Email,Product question,Medium,184,6.4,3,Ben
+T01191,2026-05-02T13:49,Email,Technical,Low,49,8.8,4,Chloe
+T01192,2026-05-02T16:14,Chat,Technical,Medium,29,8.0,5,Ava
+T01193,2026-05-02T22:34,Chat,Shipping,Medium,76,6.9,5,Chloe
+T01194,2026-05-02T23:23,Email,Shipping,Low,93,7.2,4,Farid
+T01195,2026-05-03T02:18,Email,Account,Low,65,5.6,5,Grace
+T01196,2026-05-03T02:19,Chat,Shipping,Medium,16,4.8,4,Ava
+T01197,2026-05-03T04:12,Chat,Product question,Low,8,3.3,5,Chloe
+T01198,2026-05-03T05:26,Phone,Shipping,Medium,20,4.4,5,Farid
+T01199,2026-05-03T07:43,Email,Billing,Medium,148,11.4,4,Ava
+T01200,2026-05-03T08:21,Chat,Technical,High,29,9.9,5,Grace
+T01201,2026-05-03T17:27,Phone,Billing,Low,8,27.5,4,Farid
+T01202,2026-05-03T18:37,Social,Shipping,High,208,8.7,3,Hugo
+T01203,2026-05-03T19:21,Email,Technical,Urgent,159,14.2,3,Farid
+T01204,2026-05-03T19:25,Phone,Account,Medium,5,3.9,4,Diego
+T01205,2026-05-03T20:54,Email,Account,High,182,3.6,3,Ben
+T01206,2026-05-03T22:25,Chat,Billing,Low,16,19.3,5,Diego
+T01207,2026-05-04T01:26,Chat,Technical,Medium,8,12.9,5,Farid
+T01208,2026-05-04T02:02,Email,Technical,High,97,11.1,4,Esha
+T01209,2026-05-04T08:04,Social,Product question,Medium,152,3.5,3,Grace
+T01210,2026-05-04T11:30,Chat,Shipping,High,16,3.5,4,Esha
+T01211,2026-05-04T13:58,Chat,Shipping,Low,16,6.7,3,Grace
+T01212,2026-05-04T15:38,Social,Billing,Medium,164,61.8,1,Ava
+T01213,2026-05-04T16:48,Phone,Shipping,Medium,7,7.0,5,Chloe
+T01214,2026-05-04T17:36,Social,Shipping,Medium,105,13.3,5,Ben
+T01215,2026-05-04T17:56,Phone,Technical,Medium,6,14.1,5,Diego
+T01216,2026-05-05T01:25,Email,Account,Low,69,27.3,3,Farid
+T01217,2026-05-05T02:03,Chat,Shipping,High,26,18.8,5,Farid
+T01218,2026-05-05T04:31,Phone,Account,Medium,3,7.5,4,Chloe
+T01219,2026-05-05T06:03,Phone,Product question,High,5,4.4,5,Hugo
+T01220,2026-05-05T06:23,Email,Account,Medium,126,11.0,3,Diego
+T01221,2026-05-05T07:57,Chat,Technical,Low,3,12.0,4,Ava
+T01222,2026-05-05T08:40,Chat,Shipping,High,19,14.8,4,Ava
+T01223,2026-05-05T08:50,Phone,Account,Medium,13,5.6,4,Chloe
+T01224,2026-05-05T10:20,Email,Billing,Medium,131,48.4,2,Diego
+T01225,2026-05-05T15:50,Email,Billing,Low,417,22.1,3,Ben
+T01226,2026-05-05T21:14,Email,Product question,Medium,72,4.1,4,Diego
+T01227,2026-05-05T21:55,Chat,Shipping,High,9,9.7,3,Farid
+T01228,2026-05-05T23:11,Chat,Technical,High,6,10.4,5,Farid
+T01229,2026-05-06T02:44,Email,Technical,Medium,52,16.1,5,Ben
+T01230,2026-05-06T02:52,Email,Shipping,Low,74,6.6,4,Diego
+T01231,2026-05-06T05:16,Phone,Account,Low,7,8.5,5,Ava
+T01232,2026-05-06T14:05,Phone,Billing,Medium,12,20.4,4,Esha
+T01233,2026-05-06T16:51,Chat,Technical,High,12,7.0,5,Grace
+T01234,2026-05-06T17:58,Email,Technical,Low,48,4.5,5,Ben
+T01235,2026-05-06T18:01,Email,Technical,Low,80,12.8,4,Ben
+T01236,2026-05-06T19:55,Email,Shipping,Medium,77,4.7,4,Grace
+T01237,2026-05-06T21:22,Email,Billing,High,73,30.4,4,Esha
+T01238,2026-05-06T21:28,Email,Billing,High,73,44.7,4,Hugo
+T01239,2026-05-07T08:01,Email,Technical,Medium,88,11.3,5,Esha
+T01240,2026-05-07T11:26,Social,Product question,High,20,4.8,3,Ben
+T01241,2026-05-07T11:53,Email,Shipping,Low,137,9.0,2,Hugo
+T01242,2026-05-07T13:56,Chat,Technical,Medium,19,8.7,5,Grace
+T01243,2026-05-07T18:46,Chat,Billing,Low,37,15.4,4,Grace
+T01244,2026-05-07T20:12,Social,Billing,Urgent,53,27.0,4,Grace
+T01245,2026-05-07T22:21,Email,Shipping,High,49,14.4,4,Farid
+T01246,2026-05-08T03:34,Chat,Technical,Low,22,24.7,5,Chloe
+T01247,2026-05-08T05:34,Email,Technical,Medium,302,30.3,2,Chloe
+T01248,2026-05-08T06:56,Email,Shipping,Low,122,16.8,3,Grace
+T01249,2026-05-08T08:17,Phone,Technical,Low,7,16.5,5,Ava
+T01250,2026-05-08T08:34,Social,Shipping,Low,209,10.7,3,Farid
+T01251,2026-05-08T08:45,Email,Shipping,High,109,14.0,3,Ava
+T01252,2026-05-08T10:53,Chat,Technical,High,5,11.8,5,Grace
+T01253,2026-05-08T11:01,Chat,Billing,Medium,21,56.5,4,Grace
+T01254,2026-05-08T14:28,Phone,Account,High,21,6.5,5,Chloe
+T01255,2026-05-08T14:51,Email,Account,Low,50,18.7,4,Esha
+T01256,2026-05-08T15:07,Chat,Technical,High,2,8.6,4,Diego
+T01257,2026-05-08T16:10,Phone,Billing,Low,12,13.5,5,Ava
+T01258,2026-05-08T19:44,Chat,Technical,High,7,8.8,4,Diego
+T01259,2026-05-08T22:55,Email,Shipping,Medium,86,12.8,4,Diego
+T01260,2026-05-09T01:33,Phone,Technical,Medium,7,24.3,5,Grace
+T01261,2026-05-09T01:54,Email,Product question,Medium,83,2.1,5,Ava
+T01262,2026-05-09T02:25,Phone,Technical,Low,18,15.5,3,Ben
+T01263,2026-05-09T11:42,Email,Technical,Medium,121,18.7,3,Farid
+T01264,2026-05-09T15:13,Phone,Technical,Medium,17,7.4,4,Hugo
+T01265,2026-05-09T15:46,Email,Technical,High,50,9.6,5,Ben
+T01266,2026-05-09T18:14,Phone,Billing,Medium,53,27.2,4,Grace
+T01267,2026-05-09T18:24,Chat,Technical,Low,36,39.5,4,Ava
+T01268,2026-05-09T18:35,Email,Technical,High,60,7.7,4,Diego
+T01269,2026-05-10T02:51,Email,Technical,Medium,100,18.4,4,Farid
+T01270,2026-05-10T03:54,Chat,Product question,Medium,80,3.3,5,Hugo
+T01271,2026-05-10T05:08,Social,Technical,Medium,83,12.0,4,Diego
+T01272,2026-05-10T06:22,Email,Billing,Low,195,31.6,2,Ben
+T01273,2026-05-10T07:11,Phone,Account,Medium,6,17.2,4,Diego
+T01274,2026-05-10T07:28,Chat,Account,Medium,13,5.4,5,Grace
+T01275,2026-05-10T08:56,Chat,Billing,Medium,57,41.4,4,Chloe
+T01276,2026-05-10T09:15,Social,Shipping,Low,75,8.7,4,Chloe
+T01277,2026-05-10T10:20,Social,Product question,Low,192,5.2,3,Ava
+T01278,2026-05-10T10:48,Phone,Shipping,Urgent,5,11.1,4,Grace
+T01279,2026-05-10T16:00,Email,Billing,High,337,55.3,2,Chloe
+T01280,2026-05-10T17:33,Phone,Technical,Medium,12,15.9,5,Hugo
+T01281,2026-05-10T18:35,Email,Technical,Low,278,11.9,2,Esha
+T01282,2026-05-10T19:05,Chat,Shipping,Low,11,10.2,4,Grace
+T01283,2026-05-11T05:11,Chat,Billing,Low,47,28.6,5,Farid
+T01284,2026-05-11T06:43,Social,Product question,Medium,45,8.7,5,Chloe
+T01285,2026-05-11T08:51,Email,Technical,High,201,36.0,3,Ben
+T01286,2026-05-11T09:35,Phone,Account,Low,53,10.5,5,Diego
+T01287,2026-05-11T12:49,Email,Product question,Low,20,6.9,4,Ava
+T01288,2026-05-11T15:23,Email,Billing,Low,161,50.7,2,Ava
+T01289,2026-05-11T17:12,Social,Technical,Medium,87,21.9,3,Ava
+T01290,2026-05-11T20:12,Email,Technical,Low,28,11.8,4,Esha
+T01291,2026-05-12T13:57,Chat,Product question,Low,15,4.1,4,Farid
+T01292,2026-05-12T17:55,Phone,Product question,Low,4,2.7,5,Farid
+T01293,2026-05-12T23:38,Chat,Billing,Medium,29,14.9,3,Ava
+T01294,2026-05-13T02:40,Chat,Billing,Medium,12,66.6,4,Ava
+T01295,2026-05-13T06:17,Email,Account,Low,95,7.1,5,Esha
+T01296,2026-05-13T08:49,Email,Account,Low,98,3.3,4,Esha
+T01297,2026-05-13T10:54,Email,Account,Medium,125,12.9,3,Farid
+T01298,2026-05-13T15:16,Email,Shipping,Medium,207,8.4,3,Ben
+T01299,2026-05-13T15:36,Email,Product question,Low,111,11.7,5,Ben
+T01300,2026-05-14T06:34,Chat,Shipping,Low,8,4.2,5,Diego
+T01301,2026-05-14T10:05,Email,Technical,High,209,18.2,3,Esha
+T01302,2026-05-14T11:51,Email,Account,Low,216,10.5,3,Ava
+T01303,2026-05-14T12:12,Chat,Technical,Low,14,10.5,4,Grace
+T01304,2026-05-14T17:23,Chat,Technical,Low,10,50.1,4,Esha
+T01305,2026-05-14T21:33,Chat,Billing,High,20,17.3,5,Esha
+T01306,2026-05-15T02:56,Chat,Technical,Medium,8,10.6,5,Diego
+T01307,2026-05-15T03:55,Phone,Account,Medium,9,21.2,4,Chloe
+T01308,2026-05-15T04:29,Chat,Technical,Medium,16,16.1,4,Chloe
+T01309,2026-05-15T04:40,Chat,Technical,Low,8,13.8,4,Hugo
+T01310,2026-05-15T06:11,Chat,Product question,High,2,3.3,5,Farid
+T01311,2026-05-15T08:46,Chat,Technical,Medium,13,10.4,4,Ben
+T01312,2026-05-15T13:07,Chat,Account,Low,7,2.6,4,Esha
+T01313,2026-05-15T15:30,Social,Billing,Low,105,25.9,4,Chloe
+T01314,2026-05-15T17:27,Chat,Billing,Low,5,99.3,2,Farid
+T01315,2026-05-15T20:13,Email,Billing,Low,47,68.8,3,Ava
+T01316,2026-05-16T01:44,Social,Account,Urgent,56,9.6,5,Farid
+T01317,2026-05-16T02:28,Email,Account,Low,78,19.6,4,Chloe
+T01318,2026-05-16T07:26,Phone,Account,Medium,63,7.0,4,Farid
+T01319,2026-05-16T09:42,Email,Technical,High,65,19.6,5,Chloe
+T01320,2026-05-16T10:25,Email,Account,Medium,51,10.5,4,Ava
+T01321,2026-05-16T10:31,Chat,Shipping,Medium,8,11.2,5,Ava
+T01322,2026-05-16T12:36,Social,Technical,Urgent,115,6.7,5,Ava
+T01323,2026-05-16T20:35,Email,Billing,Low,361,47.3,3,Farid
+T01324,2026-05-17T04:46,Phone,Shipping,Medium,3,10.0,5,Ava
+T01325,2026-05-17T06:46,Social,Technical,Medium,58,25.2,4,Ben
+T01326,2026-05-17T07:47,Phone,Account,High,3,15.6,5,Hugo
+T01327,2026-05-17T08:16,Chat,Account,Low,17,12.5,5,Farid
+T01328,2026-05-17T08:58,Social,Product question,Low,143,10.2,2,Ava
+T01329,2026-05-17T11:50,Chat,Product question,Low,35,9.0,5,Grace
+T01330,2026-05-17T13:36,Phone,Billing,Medium,69,18.1,4,Farid
+T01331,2026-05-17T14:39,Email,Billing,Medium,182,41.6,2,Farid
+T01332,2026-05-18T01:54,Chat,Technical,Low,14,19.4,5,Farid
+T01333,2026-05-18T03:23,Chat,Billing,Low,54,16.6,5,Chloe
+T01334,2026-05-18T04:53,Phone,Technical,Low,2,14.7,4,Hugo
+T01335,2026-05-18T05:24,Email,Shipping,Medium,137,8.4,3,Hugo
+T01336,2026-05-18T07:34,Chat,Billing,Medium,22,34.2,4,Ben
+T01337,2026-05-18T09:06,Chat,Shipping,Low,5,5.2,4,Hugo
+T01338,2026-05-18T12:48,Chat,Billing,Low,20,23.1,5,Ava
+T01339,2026-05-18T15:56,Email,Billing,High,163,23.3,3,Farid
+T01340,2026-05-18T21:32,Chat,Account,Low,17,19.0,4,Grace
+T01341,2026-05-18T23:29,Email,Technical,Low,419,13.8,3,Ava
+T01342,2026-05-19T01:25,Email,Billing,Medium,175,21.1,2,Diego
+T01343,2026-05-19T03:02,Email,Product question,Low,119,2.1,5,Esha
+T01344,2026-05-19T03:33,Chat,Shipping,Medium,22,7.8,5,Ava
+T01345,2026-05-19T04:52,Phone,Technical,Medium,13,21.3,4,Esha
+T01346,2026-05-19T05:29,Chat,Product question,Low,6,5.7,4,Ben
+T01347,2026-05-19T06:40,Chat,Shipping,Medium,7,13.3,5,Chloe
+T01348,2026-05-19T12:52,Chat,Account,Medium,7,7.1,5,Diego
+T01349,2026-05-19T14:13,Chat,Shipping,Low,7,17.0,4,Diego
+T01350,2026-05-19T15:39,Chat,Technical,Urgent,11,9.2,5,Grace
+T01351,2026-05-19T16:37,Chat,Billing,Low,6,10.1,5,Hugo
+T01352,2026-05-19T16:46,Email,Technical,Medium,56,15.1,4,Grace
+T01353,2026-05-19T19:14,Email,Technical,Medium,123,21.9,2,Ben
+T01354,2026-05-20T06:08,Phone,Account,High,4,10.7,4,Farid
+T01355,2026-05-20T06:51,Chat,Shipping,High,4,21.5,3,Esha
+T01356,2026-05-20T09:03,Chat,Product question,Medium,17,3.3,4,Diego
+T01357,2026-05-20T10:21,Social,Shipping,Medium,66,4.8,4,Hugo
+T01358,2026-05-20T16:09,Email,Account,Medium,35,4.0,5,Farid
+T01359,2026-05-20T20:43,Chat,Technical,High,3,22.4,5,Ben
+T01360,2026-05-21T08:55,Phone,Shipping,Low,2,15.8,4,Chloe
+T01361,2026-05-21T09:17,Chat,Technical,Low,7,14.7,4,Hugo
+T01362,2026-05-21T09:50,Email,Technical,Medium,140,22.5,3,Farid
+T01363,2026-05-21T09:51,Social,Technical,Low,13,13.6,4,Farid
+T01364,2026-05-21T21:47,Chat,Technical,Urgent,11,23.3,4,Chloe
+T01365,2026-05-22T02:45,Social,Technical,Low,82,11.2,5,Hugo
+T01366,2026-05-22T05:07,Chat,Shipping,High,2,13.0,4,Ben
+T01367,2026-05-22T07:50,Email,Billing,Low,136,24.4,2,Ben
+T01368,2026-05-22T09:16,Social,Account,Medium,31,16.6,5,Diego
+T01369,2026-05-22T12:00,Chat,Shipping,Medium,6,11.8,4,Hugo
+T01370,2026-05-22T13:22,Chat,Product question,Low,35,4.6,5,Diego
+T01371,2026-05-22T13:30,Email,Billing,Low,184,66.0,3,Esha
+T01372,2026-05-23T01:03,Email,Technical,Low,112,6.5,5,Farid
+T01373,2026-05-23T02:07,Chat,Product question,Low,41,4.5,5,Esha
+T01374,2026-05-23T02:59,Email,Shipping,Urgent,40,16.0,5,Hugo
+T01375,2026-05-23T04:06,Chat,Technical,High,18,22.2,5,Chloe
+T01376,2026-05-23T04:47,Phone,Technical,Low,12,8.0,5,Ava
+T01377,2026-05-23T05:48,Email,Billing,High,82,18.5,4,Hugo
+T01378,2026-05-23T08:51,Chat,Account,Medium,17,8.5,4,Chloe
+T01379,2026-05-23T10:32,Phone,Billing,Medium,44,94.3,4,Chloe
+T01380,2026-05-23T14:50,Chat,Technical,Medium,27,9.8,5,Chloe
+T01381,2026-05-23T14:53,Email,Product question,Medium,208,6.0,3,Ben
+T01382,2026-05-23T15:41,Social,Billing,Low,112,39.4,4,Ava
+T01383,2026-05-23T16:35,Chat,Product question,High,4,6.9,5,Diego
+T01384,2026-05-23T17:02,Email,Product question,Low,139,5.2,3,Diego
+T01385,2026-05-23T20:54,Email,Product question,Low,178,7.9,2,Esha
+T01386,2026-05-23T21:38,Email,Shipping,Medium,655,8.8,2,Ben
+T01387,2026-05-24T03:36,Email,Product question,Medium,263,6.9,3,Diego
+T01388,2026-05-24T08:43,Chat,Account,Medium,32,26.4,3,Hugo
+T01389,2026-05-24T12:08,Email,Technical,Medium,381,13.2,3,Hugo
+T01390,2026-05-24T13:37,Chat,Technical,Medium,7,24.7,4,Ava
+T01391,2026-05-25T04:18,Email,Shipping,Low,121,10.8,2,Esha
+T01392,2026-05-25T04:23,Chat,Technical,Medium,12,10.1,4,Hugo
+T01393,2026-05-25T05:42,Email,Billing,High,36,72.0,2,Chloe
+T01394,2026-05-25T12:38,Email,Account,Medium,181,10.8,3,Diego
+T01395,2026-05-25T13:27,Email,Product question,Low,46,9.1,5,Farid
+T01396,2026-05-25T15:34,Chat,Shipping,Medium,19,9.4,4,Farid
+T01397,2026-05-25T17:24,Email,Technical,Low,424,15.5,2,Diego
+T01398,2026-05-25T17:31,Email,Billing,Medium,41,23.5,5,Grace
+T01399,2026-05-25T19:11,Email,Technical,Low,96,56.0,4,Diego
+T01400,2026-05-25T19:23,Email,Account,Medium,77,9.2,4,Grace
+T01401,2026-05-25T21:26,Social,Billing,Medium,78,46.3,3,Farid
+T01402,2026-05-25T22:22,Social,Billing,Medium,157,13.0,2,Grace
+T01403,2026-05-25T23:26,Email,Product question,Low,22,5.8,4,Ava
+T01404,2026-05-25T23:36,Chat,Account,Medium,25,6.6,4,Ava
+T01405,2026-05-26T01:06,Social,Technical,Urgent,25,14.0,4,Chloe
+T01406,2026-05-26T01:25,Email,Billing,High,92,57.8,4,Diego
+T01407,2026-05-26T08:25,Chat,Product question,High,10,2.0,5,Esha
+T01408,2026-05-26T08:36,Email,Billing,High,29,43.3,3,Chloe
+T01409,2026-05-26T11:25,Email,Technical,Medium,114,28.9,4,Diego
+T01410,2026-05-26T11:45,Email,Account,Medium,66,10.7,4,Esha
+T01411,2026-05-26T17:24,Chat,Technical,High,2,30.1,4,Diego
+T01412,2026-05-26T18:37,Chat,Billing,Urgent,7,36.7,4,Farid
+T01413,2026-05-26T18:56,Email,Account,Medium,56,9.8,4,Diego
+T01414,2026-05-26T22:51,Email,Product question,Low,277,6.7,3,Ben
+T01415,2026-05-27T00:17,Phone,Technical,Medium,2,28.5,4,Ava
+T01416,2026-05-27T02:47,Email,Billing,High,98,13.4,4,Esha
+T01417,2026-05-27T06:14,Chat,Shipping,Low,10,8.0,4,Grace
+T01418,2026-05-27T06:42,Chat,Technical,Medium,26,18.2,5,Diego
+T01419,2026-05-27T09:17,Email,Shipping,Urgent,85,6.7,3,Ava
+T01420,2026-05-27T09:41,Chat,Account,Medium,9,3.0,4,Chloe
+T01421,2026-05-27T13:26,Email,Billing,Medium,323,27.4,3,Ben
+T01422,2026-05-27T15:29,Chat,Shipping,Medium,18,13.5,5,Chloe
+T01423,2026-05-27T17:12,Email,Account,Low,80,17.5,5,Esha
+T01424,2026-05-27T17:24,Chat,Shipping,High,25,4.6,3,Ben
+T01425,2026-05-27T21:56,Social,Account,Low,68,6.3,4,Diego
+T01426,2026-05-27T23:23,Email,Product question,Medium,71,7.8,4,Ava
+T01427,2026-05-28T01:28,Email,Technical,Low,335,18.2,3,Chloe
+T01428,2026-05-28T08:28,Email,Technical,High,30,19.6,5,Diego
+T01429,2026-05-28T08:32,Phone,Shipping,High,2,6.1,5,Diego
+T01430,2026-05-28T08:57,Email,Account,Low,75,10.2,5,Ben
+T01431,2026-05-28T14:29,Email,Technical,High,17,28.5,4,Ava
+T01432,2026-05-28T17:39,Phone,Account,Low,2,6.2,4,Grace
+T01433,2026-05-28T18:26,Chat,Technical,Medium,10,29.6,5,Farid
+T01434,2026-05-28T18:41,Email,Product question,Medium,50,8.2,4,Ava
+T01435,2026-05-28T22:44,Social,Account,High,3,6.4,4,Ben
+T01436,2026-05-29T00:26,Email,Technical,Medium,69,6.1,5,Esha
+T01437,2026-05-29T01:06,Phone,Account,High,4,4.0,4,Hugo
+T01438,2026-05-29T05:52,Chat,Technical,Low,18,12.3,5,Grace
+T01439,2026-05-29T09:26,Chat,Product question,Medium,5,12.5,4,Ben
+T01440,2026-05-29T10:56,Email,Billing,High,30,17.3,4,Chloe
+T01441,2026-05-29T11:48,Email,Technical,Low,121,24.5,1,Chloe
+T01442,2026-05-29T15:38,Email,Billing,Medium,336,53.2,2,Esha
+T01443,2026-05-29T18:20,Email,Billing,Medium,304,49.7,3,Ben
+T01444,2026-05-29T22:17,Social,Technical,Low,101,11.8,5,Esha
+T01445,2026-05-30T00:56,Social,Technical,Low,205,20.4,3,Chloe
+T01446,2026-05-30T04:43,Social,Billing,Medium,421,11.1,3,Ben
+T01447,2026-05-30T05:43,Email,Billing,Low,472,11.3,3,Farid
+T01448,2026-05-30T08:30,Chat,Billing,Low,85,34.0,5,Diego
+T01449,2026-05-30T08:48,Email,Account,Medium,188,2.8,3,Grace
+T01450,2026-05-30T09:26,Email,Shipping,Low,229,12.0,3,Chloe
+T01451,2026-05-30T12:34,Social,Technical,High,104,45.9,5,Hugo
+T01452,2026-05-30T13:29,Social,Technical,Low,119,15.0,5,Chloe
+T01453,2026-05-30T17:14,Phone,Billing,Medium,26,30.8,4,Grace
+T01454,2026-05-30T18:17,Email,Billing,Medium,470,13.9,2,Hugo
+T01455,2026-05-30T22:01,Chat,Billing,Medium,21,14.4,5,Ava
+T01456,2026-05-31T00:28,Email,Billing,Medium,500,18.7,3,Ben
+T01457,2026-05-31T01:04,Chat,Technical,Low,21,9.2,5,Grace
+T01458,2026-05-31T05:42,Social,Product question,Low,297,4.1,3,Chloe
+T01459,2026-05-31T05:47,Email,Account,Medium,164,9.3,3,Ava
+T01460,2026-05-31T06:08,Chat,Shipping,Urgent,8,17.0,3,Esha
+T01461,2026-05-31T07:30,Phone,Shipping,Medium,10,15.2,4,Grace
+T01462,2026-05-31T11:53,Email,Billing,Urgent,44,22.7,4,Esha
+T01463,2026-05-31T18:21,Email,Billing,Low,78,33.2,4,Farid
+T01464,2026-05-31T18:52,Email,Account,Low,183,10.6,3,Ben
+T01465,2026-05-31T23:51,Email,Billing,Low,219,54.1,2,Grace
+T01466,2026-05-31T23:56,Chat,Shipping,Low,17,11.0,5,Esha
+T01467,2026-06-01T02:35,Email,Product question,Low,322,18.9,3,Hugo
+T01468,2026-06-01T04:40,Social,Product question,Urgent,40,1.6,5,Farid
+T01469,2026-06-01T05:12,Chat,Product question,Low,11,4.9,4,Ben
+T01470,2026-06-01T10:21,Social,Technical,High,51,14.0,4,Ben
+T01471,2026-06-01T11:04,Email,Account,Medium,66,5.4,5,Ava
+T01472,2026-06-01T12:57,Email,Technical,Medium,79,23.8,4,Hugo
+T01473,2026-06-01T13:21,Phone,Billing,Low,15,29.3,4,Chloe
+T01474,2026-06-01T14:28,Email,Account,Low,76,4.9,3,Ben
+T01475,2026-06-01T15:17,Social,Billing,High,30,40.0,4,Diego
+T01476,2026-06-01T16:31,Email,Account,Low,46,10.8,5,Chloe
+T01477,2026-06-01T17:53,Email,Shipping,Low,119,6.3,5,Farid
+T01478,2026-06-01T18:55,Chat,Technical,High,6,10.4,5,Hugo
+T01479,2026-06-01T20:00,Email,Technical,Medium,53,7.3,4,Ben
+T01480,2026-06-01T20:42,Email,Shipping,Low,123,18.2,3,Ben
+T01481,2026-06-01T20:59,Email,Shipping,Low,190,9.4,2,Esha
+T01482,2026-06-01T21:37,Social,Technical,Low,68,15.4,4,Ben
+T01483,2026-06-01T22:08,Phone,Account,Low,22,2.2,4,Ben
+T01484,2026-06-02T05:54,Phone,Billing,Low,29,70.6,3,Hugo
+T01485,2026-06-02T06:29,Email,Shipping,Medium,117,9.4,4,Grace
+T01486,2026-06-02T08:50,Chat,Billing,Medium,11,33.0,5,Ben
+T01487,2026-06-02T08:52,Email,Billing,Low,152,34.3,3,Grace
+T01488,2026-06-02T11:31,Chat,Technical,Urgent,4,14.1,4,Hugo
+T01489,2026-06-02T16:27,Chat,Technical,Medium,10,14.2,5,Ben
+T01490,2026-06-02T17:14,Chat,Technical,Medium,6,23.5,4,Diego
+T01491,2026-06-02T21:08,Email,Account,High,111,8.8,5,Ben
+T01492,2026-06-03T00:13,Chat,Shipping,Low,6,13.6,5,Chloe
+T01493,2026-06-03T01:08,Chat,Billing,Medium,6,40.1,3,Farid
+T01494,2026-06-03T02:49,Chat,Shipping,Medium,10,8.7,4,Grace
+T01495,2026-06-03T03:16,Email,Product question,Medium,298,3.9,2,Esha
+T01496,2026-06-03T04:02,Chat,Technical,High,6,7.4,5,Diego
+T01497,2026-06-03T05:16,Email,Technical,Low,197,14.2,2,Hugo
+T01498,2026-06-03T08:13,Email,Technical,Low,52,5.8,4,Ava
+T01499,2026-06-03T08:41,Email,Billing,Low,93,13.5,4,Farid
+T01500,2026-06-03T15:06,Phone,Technical,Medium,12,23.3,5,Diego

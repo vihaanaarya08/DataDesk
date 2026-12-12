@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataDesk Console: a data analyst you can hire in ASI:One</title>
+  <meta name="description" content="Hire a data analyst in ASI:One. It gets its own computer, runs the real numbers, and shows its work. Watch a real job run live.">
+  <meta name="theme-color" content="#0C1220">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dd-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#runner">Skip to the job runner</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="DataDesk, back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 40h9V24h9v22h8V18h8v14h6" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="32" r="5" fill="var(--mint)"/></svg>
+        <span>DataDesk</span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#runner">Run a job</a>
+        <a href="#feed">Live feed</a>
+        <a href="#how">How it works</a>
+        <a href="/book/">Book</a>
+      </nav>
+      <div class="runtime" id="runtime-badge" data-kind="loading" role="status">
+        <span class="runtime-dot" aria-hidden="true"></span>
+        <span class="runtime-text">Checking runtime</span>
+      </div>
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 017.4 3.5a7 7 0 109.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="wordmark">DataDesk</h1>
+          <p class="tagline">Hire a data analyst in ASI:One. It gets its own computer, runs the real numbers, and shows its work.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#runner" id="cta-run">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>
+              Run a sample job
+            </a>
+            <span class="hire-wrap" id="hire-wrap">
+              <a class="btn btn-ghost" id="cta-hire" href="#" aria-disabled="true" aria-describedby="hire-tip" tabindex="0">Hire in ASI:One</a>
+              <span class="tooltip" role="tooltip" id="hire-tip">Agent going live soon</span>
+            </span>
+          </div>
+          <p class="planner-note" id="planner-note" hidden></p>
+          <p class="credits">Built on <strong>Fetch.ai</strong>, <strong>Luxor</strong> and <strong>Shelled AI</strong></p>
+        </div>
+
+        <figure class="hero-scope" aria-label="Animated replay of one job: the question goes from ASI:One to the DataDesk agent, runs in a Luxor VM, fails once, gets fixed, and the report goes back to the chat">
+          <div class="scope-head">
+            <span class="scope-title">Job replay</span>
+            <span class="scope-q" id="replay-q">“Why did revenue drop in March?”</span>
+          </div>
+          <svg class="hero-flow" id="hero-flow" viewBox="0 0 600 150" aria-hidden="true" focusable="false" data-phase="received">
+            <path class="hf-edge" id="hf-e1" d="M116 70H152"/>
+            <path class="hf-edge" id="hf-e2" d="M272 70H308"/>
+            <path class="hf-edge" id="hf-e3" d="M458 70H494"/>
+            <path class="hf-edge hf-back" id="hf-e4" d="M545 100C545 146 60 146 60 100"/>
+            <g class="hf-node" id="hf-user">
+              <rect x="4" y="40" width="112" height="60" rx="12"/>
+              <path class="hf-icon" d="M22 58h22a4 4 0 014 4v9a4 4 0 01-4 4h-12l-6 5v-5h-4a4 4 0 01-4-4v-9a4 4 0 014-4z"/>
+              <text x="58" y="67" class="hf-t">You</text>
+              <text x="58" y="83" class="hf-s">ASI:One</text>
+            </g>
+            <g class="hf-node" id="hf-agent">
+              <rect x="152" y="40" width="120" height="60" rx="12"/>
+              <text x="212" y="66" class="hf-t" text-anchor="middle">DataDesk</text>
+              <text x="212" y="83" class="hf-s" text-anchor="middle">agent</text>
+            </g>
+            <g class="hf-node hf-vm" id="hf-vm">
+              <rect x="308" y="16" width="150" height="108" rx="12"/>
+              <text x="322" y="38" class="hf-t">Luxor VM</text>
+              <circle class="hf-led" cx="442" cy="33" r="4"/>
+              <rect class="hf-code c1" x="322" y="52" width="92" height="6" rx="3"/>
+              <rect class="hf-code c2" x="334" y="66" width="104" height="6" rx="3"/>
+              <rect class="hf-code c3" x="334" y="80" width="70" height="6" rx="3"/>
+              <rect class="hf-code c4" x="322" y="94" width="84" height="6" rx="3"/>
+              <text x="322" y="116" class="hf-s hf-status" id="hf-status">booting</text>
+            </g>
+            <g class="hf-node hf-report" id="hf-report">
+              <rect x="494" y="40" width="102" height="60" rx="12"/>
+              <text x="510" y="60" class="hf-s">report</text>
+              <rect class="hf-bar" x="510" y="78" width="12" height="12" rx="1.5"/>
+              <rect class="hf-bar" x="527" y="70" width="12" height="20" rx="1.5"/>
+              <rect class="hf-bar" x="544" y="74" width="12" height="16" rx="1.5"/>
+              <rect class="hf-bar" x="561" y="66" width="12" height="24" rx="1.5"/>
+            </g>
+            <circle class="hf-packet" id="hf-packet" r="5" cx="116" cy="70"/>
+          </svg>
+          <div class="trace trace-hero" id="hero-trace"></div>
+          <figcaption class="scope-foot">
+            <span>The analyst's code failed once, it read the traceback, fixed it and finished.</span>
+            <span class="scope-clock" id="replay-clock" aria-hidden="true">0.0 s</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="stats" id="stats" aria-label="DataDesk so far">
+          <div class="stat"><dt>Jobs run</dt><dd data-stat="jobs_total">–</dd></div>
+          <div class="stat"><dt>Sandboxes started</dt><dd data-stat="sandboxes_started">–</dd></div>
+          <div class="stat"><dt>Errors it fixed itself</dt><dd data-stat="self_fixes">–</dd></div>
+          <div class="stat"><dt>Average job time</dt><dd data-stat="avg_seconds" data-suffix=" s" data-decimals="1">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- RUNNER -->
+    <section class="section runner" id="runner" aria-labelledby="runner-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="runner-title">Run a sample job</h2>
+          <p>Pick a dataset and ask a question. A fresh sandbox starts, the agent writes and runs the code, and you watch every step.</p>
+        </header>
+
+        <form class="runner-form" id="runner-form" novalidate>
+          <fieldset class="datasets">
+            <legend class="field-label"><span class="step-no">1</span> Choose a dataset</legend>
+            <div class="dataset-list" id="dataset-list" aria-busy="true">
+              <div class="dataset-card skeleton"></div>
+              <div class="dataset-card skeleton"></div>
+            </div>
+          </fieldset>
+
+          <div class="ask">
+            <label class="field-label" for="question"><span class="step-no">2</span> Ask a question</label>
+            <div class="chips" id="chips" aria-label="Suggested questions"></div>
+            <div class="ask-box">
+              <textarea id="question" name="question" rows="3" minlength="3" maxlength="300" placeholder="Which region grew fastest, and why?" aria-describedby="question-meta form-status" required></textarea>
+              <div class="ask-meta">
+                <span id="question-meta" class="counter"><span id="q-count">0</span>/300</span>
+                <button class="btn btn-primary btn-run" type="submit" id="run-btn">
+                  <span class="btn-label">Run job</span>
+                  <span class="spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+            <p class="form-status" id="form-status" role="alert" aria-live="assertive"></p>
+            <p class="fine" id="fine-sample">Three runs per visitor every 10 minutes. Each run gets at most 60 seconds.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- LIVE JOB -->
+    <section class="section job" id="job" aria-labelledby="job-title" hidden>
+      <div class="wrap">
+        <div class="job-shell">
+          <header class="job-head">
+            <div class="job-head-main">
+              <p class="job-meta"><span id="job-source"></span> <span class="job-id" id="job-id"></span></p>
+              <h2 id="job-title" class="job-question">Loading job</h2>
+            </div>
+            <div class="job-head-side">
+              <span class="live-ind" id="live-ind" data-mode="connecting" title="How this view gets updates"><span class="dot" aria-hidden="true"></span><span id="live-mode">Connecting</span></span>
+              <span class="pill" id="job-pill" data-state="received">received</span>
+              <span class="job-elapsed" id="job-elapsed" aria-hidden="true">0.0 s</span>
+              <button class="btn btn-small btn-copy" id="job-copy" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 005 0l2.5-2.5a3.5 3.5 0 00-5-5l-1 1M11.5 8.5a3.5 3.5 0 00-5 0L4 11a3.5 3.5 0 005 5l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span id="job-copy-label">Copy link</span>
+              </button>
+              <button class="icon-btn" id="job-close" type="button" aria-label="Close job view">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </header>
+          <p class="sr-only" id="job-live" aria-live="polite"></p>
+
+          <div class="trace-wrap">
+            <div class="trace trace-live" id="job-trace"></div>
+            <ol class="timeline" id="job-timeline" aria-label="State history"></ol>
+          </div>
+
+          <div class="panes">
+            <section class="pane terminal" aria-labelledby="term-title">
+              <header class="pane-head">
+                <h3 id="term-title">Sandbox console</h3>
+                <span class="pane-tag" id="term-tag"></span>
+              </header>
+              <pre class="term-body" id="term-body" tabindex="0" aria-label="Sandbox output"></pre>
+            </section>
+            <section class="pane code" aria-labelledby="code-title">
+              <header class="pane-head">
+                <h3 id="code-title">analysis.py</h3>
+                <span class="pane-tag" id="code-tag"></span>
+              </header>
+              <pre class="code-body" id="code-body" tabindex="0" aria-label="Generated Python code"><code id="code-el"></code></pre>
+            </section>
+          </div>
+
+          <section class="results" aria-labelledby="charts-title">
+            <h3 id="charts-title" class="results-title">Charts</h3>
+            <div class="charts" id="charts"></div>
+          </section>
+
+          <section class="results report-wrap" aria-labelledby="report-title">
+            <h3 id="report-title" class="results-title">Report</h3>
+            <article class="report" id="report"></article>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEED -->
+    <section class="section feed" id="feed" aria-labelledby="feed-title">
+      <div class="wrap">
+        <header class="section-head section-head-row">
+          <div>
+            <h2 id="feed-title">Live feed</h2>
+            <p>Every job DataDesk runs, from this page and from ASI:One. Jobs hired in ASI:One keep their data private.</p>
+          </div>
+          <span class="feed-pulse" id="feed-pulse"><span class="dot" aria-hidden="true"></span> Updates every 5 s</span>
+        </header>
+        <ul class="feed-list" id="feed-list" aria-busy="true" aria-label="Recent jobs"></ul>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="how-title">How it works</h2>
+          <p>DataDesk is an agent on Fetch.ai. You hire it in a chat, and it does the work on a computer of its own.</p>
+        </header>
+
+        <svg class="flow" viewBox="0 0 960 178" role="img" aria-labelledby="flow-title">
+          <title id="flow-title">You chat in ASI:One, the DataDesk agent quotes and gets paid, runs code in a Luxor microVM with up to three tries, then sends the report back to the chat.</title>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5A6780"/></marker>
+          </defs>
+          <g class="flow-node"><rect x="8" y="44" width="170" height="62" rx="12"/><text x="93" y="72">ASI:One chat</text><text x="93" y="91" class="sub">your question + CSV</text></g>
+          <g class="flow-node accent"><rect x="262" y="44" width="190" height="62" rx="12"/><text x="357" y="72">DataDesk agent</text><text x="357" y="91" class="sub">quote, payment, plan</text></g>
+          <g class="flow-node vm"><rect x="536" y="30" width="220" height="90" rx="12"/><text x="646" y="62">Luxor microVM</text><text x="646" y="82" class="sub">python analysis.py</text><text x="646" y="100" class="sub">up to 3 tries</text></g>
+          <g class="flow-node done"><rect x="826" y="44" width="126" height="62" rx="12"/><text x="889" y="72">Report</text><text x="889" y="91" class="sub">+ charts</text></g>
+          <path class="flow-edge" d="M178 75H258" marker-end="url(#arr)"/>
+          <path class="flow-edge" d="M452 75H532" marker-end="url(#arr)"/>
+          <path class="flow-edge" d="M756 75H822" marker-end="url(#arr)"/>
+          <path class="flow-loop" d="M600 120c0 22 92 22 92 0" marker-end="url(#arr)"/>
+          <text x="646" y="146" class="loop-label">reads the traceback, fixes, reruns</text>
+          <path class="flow-edge back" d="M889 106c0 50-30 60-70 60H128c-30 0-35-30-35-56" marker-end="url(#arr)"/>
+        </svg>
+
+        <ol class="how-steps">
+          <li>
+            <h3>Ask in ASI:One</h3>
+            <p>Describe what you want to know and attach a CSV or paste a link. DataDesk checks the job is something it can do.</p>
+          </li>
+          <li>
+            <h3>Agree on a price, pay</h3>
+            <p>It quotes a fixed price in FET. You accept in the chat and the payment is verified before any work starts.</p>
+          </li>
+          <li>
+            <h3>It gets its own computer</h3>
+            <p>A fresh Luxor microVM starts. The agent writes pandas and matplotlib code, runs it, and when it fails, reads the error and fixes it, up to three times.</p>
+          </li>
+          <li>
+            <h3>Report and charts in the chat</h3>
+            <p>You get a short plain-English report and the charts as images, right in the conversation. The sandbox is closed.</p>
+          </li>
+        </ol>
+        <p class="book-link"><a class="text-link" href="/book/">Read the DataDesk book</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">DataDesk, built for Merry Shipmas 2026.</p>
+        <p class="footer-credits">Data: Cloudflare D1 + R2 · Realtime: Supabase · Runs on Luxor · Hired via Fetch.ai ASI:One</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#">GitHub repository</a>
+        <a href="/book/">The DataDesk book</a>
+        <a href="/book/">API docs</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Chart viewer">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-name"></span>
+        <div class="lightbox-actions">
+          <button class="icon-btn" type="button" id="lb-prev" aria-label="Previous chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" id="lb-next" aria-label="Next chart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="icon-btn" type="button" id="lb-close" aria-label="Close chart viewer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

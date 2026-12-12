@@ -1,0 +1,93 @@
+"""Thin wrapper around a Luxor sandbox (luxor-ai SDK).
+
+All LLM-written code runs here, inside an isolated microVM, never on the agent host.
+LUXOR_API_KEY is read from the server environment by the SDK.
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+from typing import Protocol
+
+log = logging.getLogger(__name__)
+
+WORKDIR = "job"
+SCRIPT = f"{WORKDIR}/analysis.py"
+CHART_DIR = f"{WORKDIR}/charts"
+MAX_OUTPUT_BYTES = 200_000
+
+# Runs before the analysis so headless matplotlib works and charts land in one folder.
+_PRELUDE = (
+    "import os, matplotlib\n"
+    "matplotlib.use('Agg')\n"
+    f"os.makedirs('{CHART_DIR.split('/', 1)[1]}', exist_ok=True)\n"
+)
+
+
+@dataclass(frozen=True)
+class RunResult:
+    ok: bool
+    stdout: str
+    stderr: str
+    charts: dict[str, bytes] = field(default_factory=dict)
+
+
+class Sandbox(Protocol):
+    def upload(self, name: str, data: bytes) -> None: ...
+    def run_python(self, code: str, timeout: float) -> RunResult: ...
+    def close(self) -> None: ...
+
+
+class LuxorSandbox:
+    """One fresh Luxor VM per job. Always call close()."""
+
+    def __init__(self, cpu_cores: int = 2, memory_mb: int = 2048, max_minutes: int = 10) -> None:
+        from luxor_ai import Sandbox as _LuxorSandbox  # imported lazily so tests need no key
+
+        self._sb = _LuxorSandbox.create(
+            name="datadesk-job",
+            cpu_cores=cpu_cores,
+            memory_mb=memory_mb,
+            idle_timeout_minutes=max_minutes,
+            tags=["datadesk"],
+        )
+        self.id = getattr(self._sb, "id", "")
+        self._sb.fs.mkdir(CHART_DIR)
+        self._ensure_libs()
+
+    def _ensure_libs(self) -> None:
+        check = self._sb.exec("python3", "-c", "import pandas, matplotlib", timeout=30)
+        if check.ok:
+            return
+        log.info("installing pandas/matplotlib in sandbox %s", self.id)
+        self._sb.exec(
+            "python3", "-m", "pip", "install", "-q", "pandas", "matplotlib", "seaborn",
+            timeout=240, check=True,
+        )
+
+    def upload(self, name: str, data: bytes) -> None:
+        self._sb.fs.write_bytes(f"{WORKDIR}/{name}", data)
+
+    def run_python(self, code: str, timeout: float) -> RunResult:
+        self._sb.fs.write_text(SCRIPT, _PRELUDE + code)
+        res = self._sb.exec(
+            "python3", "analysis.py",
+            cwd=WORKDIR, timeout=timeout, max_output_bytes=MAX_OUTPUT_BYTES,
+        )
+        charts: dict[str, bytes] = {}
+        if res.ok:
+            for info in self._sb.fs.list(CHART_DIR):
+                name = getattr(info, "name", "")
+                if name.lower().endswith(".png"):
+                    charts[name] = self._sb.fs.read_bytes(f"{CHART_DIR}/{name}")
+        stderr = res.stderr_text
+        if res.timed_out:
+            stderr = f"Timed out after {timeout}s.\n{stderr}"
+        return RunResult(ok=bool(res.ok), stdout=res.stdout_text, stderr=stderr, charts=charts)
+
+    def close(self) -> None:
+        try:
+            self._sb.close()
+        except Exception:  # closing must never mask the job's real outcome
+            log.exception("failed to close sandbox %s", self.id)
