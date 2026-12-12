@@ -75,11 +75,11 @@ class Hub:
             except Exception:
                 log.exception("chart upload failed for %s", key)
         view = job.public_view()
-        try:
-            self.store.save(job)
-        except Exception:
-            log.exception("store save failed for %s", job.id)
-        if job.id not in self.private:
+        if job.id not in self.private:  # uploads stay in memory only: never persisted or broadcast
+            try:
+                self.store.save(job)
+            except Exception:
+                log.exception("store save failed for %s", job.id)
             self.broadcaster.publish(view)
         if self._loop:
             for q in list(self._listeners.get(job.id, ())):
@@ -135,14 +135,18 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         else NullBroadcaster()
     )
     hub = Hub(store, charts, broadcaster)
-    planner = AsiPlanner(settings.asi1_api_key, settings.asi1_model) if settings.asi1_api_key else OfflinePlanner()
+    planner = AsiPlanner(settings.asi1_api_key, settings.asi1_model, timeout_s=settings.llm_timeout_s) if settings.asi1_api_key else OfflinePlanner()
+
+    pool = None
+    if settings.luxor_api_key:
+        from core.pool import WarmPool
+        from core.sandbox import LuxorSandbox
+
+        # One pre-booted VM (pandas ready) so ASI:One jobs finish well inside 20s. Still single-use.
+        pool = WarmPool(LuxorSandbox, size=settings.warm_sandboxes)
 
     def sandbox_factory():
-        if settings.luxor_api_key:
-            from core.sandbox import LuxorSandbox
-
-            return LuxorSandbox()
-        return LocalSandbox()
+        return pool.take() if pool else LocalSandbox()
 
     runner = runner_override or JobRunner(planner, sandbox_factory, Limits(), on_update=hub.update)
     if runner_override:
@@ -154,6 +158,8 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         hub.bind_loop(asyncio.get_running_loop())
+        if pool:
+            pool.start()
         if isinstance(store, D1Store):
             await asyncio.to_thread(store.migrate)
         agent_task = None
@@ -167,6 +173,8 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         yield
         if agent_task:
             agent_task.cancel()
+        if pool:
+            await asyncio.to_thread(pool.shutdown)
 
     app = FastAPI(title="DataDesk", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.agent_address = None

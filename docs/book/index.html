@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The DataDesk Book: how DataDesk works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c1220; --ink-2: #111a2b; --ink-3: #172238; --ink-4: #1e2b45;
+  --paper: #ece7dc; --page: #ffffff; --wash: #f6f3ec;
+  --text: #182033; --soft: #3d4860; --muted: #66718a; --line: #dcd6c8; --line-2: #c9c2b2;
+  --amber: #ffb547; --amber-2: #ff9a2e; --amber-text: #9a4d00; --amber-wash: #fff4e0;
+  --mint: #5ee0b8; --mint-text: #08704f; --mint-wash: #e3f8f0;
+  --red: #e5484d; --red-wash: #fdeaea; --blue: #3b6fd8; --blue-wash: #e8effc;
+  --sans: 'Bricolage Grotesque', 'Inter', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+@page {
+  size: A4;
+  margin: 19mm 17mm 18mm 17mm;
+  @top-left { content: "The DataDesk Book"; font: 500 7.5pt 'JetBrains Mono', monospace; color: #8a8471; letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { content: "How DataDesk works"; font: 500 7.5pt 'JetBrains Mono', monospace; color: #8a8471; letter-spacing: .06em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-left { content: "Merry Shipmas 2026 \00B7  Fetch.ai \00B7  Luxor \00B7  Shelled AI"; font: 400 7pt 'JetBrains Mono', monospace; color: #a39d8a; vertical-align: top; padding-top: 4mm; }
+  @bottom-right { content: counter(page); font: 700 8.5pt 'JetBrains Mono', monospace; color: #9a4d00; vertical-align: top; padding-top: 4mm; }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@page front { @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--sans); font-size: 10.4pt; line-height: 1.55; color: var(--text); background: var(--page); font-variation-settings: "wdth" 100; }
+@media screen {
+  body { background: #d9d4c7; padding: 24px 0; }
+  .sheet, .cover { width: 210mm; margin: 0 auto 24px; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.18); }
+  .sheet { padding: 19mm 17mm; }
+}
+p { margin: 0 0 .7em; orphans: 3; widows: 3; }
+strong { font-weight: 700; color: #0c1220; }
+a { color: var(--amber-text); text-decoration: none; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+p code, li code, td code { background: var(--wash); border: 1px solid #ebe5d8; border-radius: 4px; padding: .05em .32em; color: #3a2a12; white-space: nowrap; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: var(--ink); color: var(--paper); break-after: page; }
+.cover .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(152,162,182,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(152,162,182,.07) 1px, transparent 1px); background-size: 8mm 8mm; }
+.cover .glow { position: absolute; width: 170mm; height: 170mm; right: -50mm; top: -40mm; background: radial-gradient(circle, rgba(255,181,71,.20), rgba(255,181,71,0) 65%); }
+.cover .glow2 { position: absolute; width: 160mm; height: 160mm; left: -60mm; bottom: -60mm; background: radial-gradient(circle, rgba(94,224,184,.12), rgba(94,224,184,0) 65%); }
+.cover .inner { position: absolute; inset: 22mm 20mm 20mm 22mm; display: flex; flex-direction: column; }
+.cover .kicker { font: 500 9pt var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+.cover h1 { font-size: 76pt; line-height: .9; margin: 18mm 0 0; font-weight: 800; letter-spacing: -.03em; font-variation-settings: "wdth" 80, "opsz" 96; color: #f4efe4; }
+.cover h1 span { display: block; color: var(--amber); }
+.cover .trace { margin: 9mm 0 0; }
+.cover .sub { font-size: 17pt; line-height: 1.32; max-width: 135mm; color: #d6d1c5; margin-top: 8mm; font-weight: 400; }
+.cover .sub b { color: #fff; font-weight: 600; }
+.cover .art { margin-top: auto; }
+.cover .foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10mm; font: 400 8.5pt var(--mono); color: #98a2b6; border-top: 1px solid #24314b; padding-top: 5mm; }
+.cover .foot b { color: var(--paper); font-weight: 500; }
+.cover .badge { display: inline-block; border: 1px solid #33425f; border-radius: 99px; padding: 1.2mm 3.2mm; margin-right: 2mm; color: #d6d1c5; }
+
+/* ---------- front matter ---------- */
+.front { page: front; break-after: page; }
+.toc-title { font-size: 30pt; font-weight: 800; letter-spacing: -.02em; margin: 3mm 0 2mm; font-variation-settings: "wdth" 85; }
+.toc-lede { color: var(--muted); margin-bottom: 5mm; max-width: 140mm; }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { display: grid; grid-template-columns: 13mm 1fr auto; align-items: baseline; gap: 0 3mm; padding: 2.1mm 0; border-bottom: 1px solid var(--line); }
+.toc .n { font: 700 11pt var(--mono); color: var(--amber-text); }
+.toc .t { font-size: 13.5pt; font-weight: 650; color: #0c1220; }
+.toc .d { grid-column: 2; font-size: 9.3pt; color: var(--muted); margin-top: .5mm; }
+.toc .p { font: 500 10pt var(--mono); color: var(--soft); grid-row: 1; grid-column: 3; }
+.howto { break-inside: avoid; margin-top: 6mm; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.howto div { background: var(--wash); border-radius: 3mm; padding: 4mm 5mm; font-size: 9.3pt; }
+.howto b { display: block; font-size: 10pt; margin-bottom: 1mm; }
+
+/* ---------- chapters ---------- */
+.chapter { break-before: page; }
+.opener { margin: 0 0 7mm; padding-bottom: 5mm; border-bottom: 2px solid #0c1220; position: relative; }
+.opener .num { font: 700 9pt var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--amber-text); }
+.opener h2 { font-size: 32pt; line-height: 1.02; margin: 2.5mm 0 3mm; font-weight: 800; letter-spacing: -.025em; font-variation-settings: "wdth" 85, "opsz" 72; color: #0c1220; }
+.opener .lede { font-size: 12.2pt; line-height: 1.45; color: var(--soft); max-width: 150mm; margin: 0; }
+.opener .bignum { position: absolute; right: 0; top: -3mm; font: 800 64pt var(--sans); color: #f1ece1; letter-spacing: -.04em; z-index: -1; font-variation-settings: "wdth" 75; }
+h3 { font-size: 15pt; line-height: 1.2; margin: 7mm 0 2.5mm; font-weight: 750; letter-spacing: -.01em; color: #0c1220; break-after: avoid; }
+h3 .step { display: inline-block; font: 700 8.5pt var(--mono); background: #0c1220; color: var(--amber); border-radius: 4px; padding: .6mm 2mm; margin-right: 2mm; vertical-align: 2.5pt; }
+h4 { font-size: 11pt; margin: 5mm 0 1.5mm; font-weight: 700; color: #0c1220; break-after: avoid; }
+ul, ol { margin: 0 0 .8em; padding-left: 5.5mm; }
+li { margin: 0 0 .3em; }
+li::marker { color: var(--amber-text); }
+.keep { break-inside: avoid; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+
+figure { margin: 5mm 0 6mm; break-inside: avoid; }
+figure svg { display: block; width: 100%; height: auto; }
+figure img { display: block; width: 100%; border-radius: 2.2mm; border: 1px solid #1e2b45; }
+figure img.plain { border: none; border-radius: 0; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 2mm; line-height: 1.45; }
+figcaption b { color: var(--soft); font-family: var(--mono); font-size: 8pt; font-weight: 700; letter-spacing: .03em; margin-right: 1.5mm; text-transform: uppercase; }
+.shot { background: var(--ink); padding: 2.5mm; border-radius: 3mm; }
+.shot img { border: none; border-radius: 1.6mm; }
+
+.callout { break-inside: avoid; border-radius: 3mm; padding: 4mm 5mm 3.2mm; margin: 5mm 0; background: var(--wash); border-left: 3px solid var(--line-2); font-size: 9.8pt; }
+.callout .lbl { font: 700 7.8pt var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.2mm; display: block; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.amber { background: var(--amber-wash); border-left-color: var(--amber-2); } .callout.amber .lbl { color: var(--amber-text); }
+.callout.mint { background: var(--mint-wash); border-left-color: #2fbf93; } .callout.mint .lbl { color: var(--mint-text); }
+.callout.red { background: var(--red-wash); border-left-color: var(--red); } .callout.red .lbl { color: #b42328; }
+.callout.ink { background: var(--ink); color: #d6d1c5; border-left-color: var(--amber); } .callout.ink .lbl { color: var(--amber); } .callout.ink strong { color: #fff; } .callout.ink code { background: #1e2b45; border-color: #33425f; color: #ffd79a; }
+.planned { display: inline-block; font: 700 6.8pt var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber-text); background: var(--amber-wash); border: 1px solid #f3c27a; border-radius: 99px; padding: .2mm 1.8mm; vertical-align: 1.2pt; white-space: nowrap; }
+.planned.when { color: #2c56b0; background: var(--blue-wash); border-color: #a9c1f0; }
+.planned.live { color: var(--mint-text); background: var(--mint-wash); border-color: #8fdcc0; }
+
+pre { font-family: var(--mono); font-size: 8.1pt; line-height: 1.55; background: var(--ink); color: #d6d1c5; border-radius: 2.5mm; padding: 3.5mm 4.5mm; margin: 3mm 0 5mm; white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+pre .c { color: #78839a; } pre .k { color: #ffb547; } pre .s { color: #5ee0b8; } pre .e { color: #ff8080; } pre .add { color: #5ee0b8; background: rgba(94,224,184,.08); display: block; margin: 0 -4.5mm; padding: 0 4.5mm; } pre .hl { background: rgba(255,112,112,.12); display: block; margin: 0 -4.5mm; padding: 0 4.5mm; }
+pre .tag { display: block; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: #78839a; margin-bottom: 1.5mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.1pt; break-inside: auto; }
+thead th { text-align: left; font: 700 7.6pt var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid #0c1220; padding: 1.8mm 2mm; }
+td { border-bottom: 1px solid var(--line); padding: 2mm 2mm; vertical-align: top; line-height: 1.42; }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; color: #0c1220; }
+td.mono, td .mono { font-family: var(--mono); font-size: 8.2pt; font-weight: 500; }
+table.tight td { padding: 1.4mm 2mm; }
+
+.statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0; break-inside: avoid; }
+.stat { background: var(--ink); color: #d6d1c5; border-radius: 2.5mm; padding: 3.5mm 4mm 3mm; }
+.stat b { display: block; font: 800 20pt/1 var(--sans); color: #fff; letter-spacing: -.02em; font-variation-settings: "wdth" 85; }
+.stat b.a { color: var(--amber); } .stat b.m { color: var(--mint); } .stat b.r { color: #ff8080; }
+.stat span { font-size: 8.2pt; color: #98a2b6; display: block; margin-top: 1.5mm; line-height: 1.3; }
+
+.timeline { list-style: none; padding: 0; margin: 4mm 0 5mm; border-left: 2px solid var(--line); break-inside: avoid; }
+.timeline li { position: relative; padding: 0 0 2.6mm 7mm; margin: 0; }
+.timeline li::before { content: ""; position: absolute; left: -2.1mm; top: 1.3mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: #fff; border: 2px solid #8a93a6; }
+.timeline li.warn::before { border-color: var(--amber-2); background: var(--amber-wash); }
+.timeline li.ok::before { border-color: #2fbf93; background: var(--mint); }
+.timeline .st { font: 700 8.6pt var(--mono); color: #0c1220; }
+.timeline .t { font: 500 8pt var(--mono); color: var(--muted); margin-left: 2mm; }
+.timeline .nt { display: block; font-size: 9pt; color: var(--soft); }
+.timeline .err { font: 500 7.9pt var(--mono); color: #b42328; display: block; }
+
+.report { break-inside: avoid; border: 1px solid var(--line-2); border-radius: 3mm; padding: 5mm 6mm 4mm; background: #fffdf8; margin: 4mm 0 5mm; position: relative; }
+.report::before { content: "REPORT"; position: absolute; top: -2.2mm; left: 5mm; background: #fffdf8; padding: 0 2mm; font: 700 7pt var(--mono); letter-spacing: .16em; color: var(--amber-text); }
+.report h5 { font-size: 13pt; margin: 0 0 2mm; font-weight: 750; }
+.report .head { font-weight: 700; color: #0c1220; margin-bottom: 2mm; }
+.report ul { margin-bottom: 2mm; }
+.report .cav { font-size: 8.6pt; color: var(--muted); font-style: italic; margin: 0; }
+
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; }
+.map .f { break-inside: avoid; border-top: 1px solid var(--line); padding-top: 2mm; }
+.map .f code { background: none; border: none; padding: 0; font-weight: 700; color: var(--amber-text); font-size: 8.4pt; }
+.map .f p { font-size: 9pt; margin: .5mm 0 0; color: var(--soft); line-height: 1.42; }
+
+.gloss { columns: 2; column-gap: 8mm; }
+.gloss div { break-inside: avoid; margin: 0 0 4mm; }
+.gloss dt { font-weight: 750; font-size: 10.6pt; color: #0c1220; }
+.gloss dt span { font: 500 7.5pt var(--mono); color: var(--amber-text); margin-left: 1.5mm; letter-spacing: .05em; }
+.gloss dd { margin: .5mm 0 0; font-size: 9.2pt; color: var(--soft); line-height: 1.45; }
+
+.prize { break-inside: avoid; border: 1px solid var(--line); border-radius: 3mm; padding: 4.5mm 5mm 3mm; margin: 0 0 5mm; }
+.prize .ph { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 2.5mm; margin-bottom: 3mm; }
+.prize .ph h4 { margin: 0; font-size: 14pt; }
+.prize .ph span { font: 700 8pt var(--mono); color: var(--amber-text); }
+.prize .ask { font-size: 9.6pt; color: var(--soft); margin-bottom: 2mm; }
+.check { list-style: none; padding: 0; }
+.check li { position: relative; padding-left: 6mm; font-size: 9.4pt; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 3.2mm; height: 3.2mm; border-radius: 1mm; background: var(--mint); }
+.check li.p::before { background: var(--amber); }
+
+.steps-env { counter-reset: s; list-style: none; padding: 0; }
+.steps-env > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2.6mm; break-inside: avoid; }
+.steps-env > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%; background: #0c1220; color: var(--amber); font: 700 8pt/6mm var(--mono); text-align: center; }
+
+.end { break-before: page; display: flex; flex-direction: column; justify-content: center; min-height: 240mm; }
+.end h2 { font-size: 30pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 4mm; font-variation-settings: "wdth" 85; }
+.small { font-size: 8.6pt; color: var(--muted); }
+.svgtext { font-family: var(--sans); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+  <div class="inner">
+    <div class="kicker">A field guide &middot; Merry Shipmas 2026</div>
+    <h1>The DataDesk<span>Book</span></h1>
+    <svg class="trace" viewBox="0 0 420 26" width="140mm" aria-hidden="true">
+      <path d="M0 22H70V6H110V22H128V14H160V6H230V22H260V6H420" fill="none" stroke="#ffb547" stroke-width="2.4"/>
+      <circle cx="420" cy="6" r="0"/>
+    </svg>
+    <p class="sub">How an AI data analyst you hire in <b>ASI:One</b> gets its own computer, <b>runs the real numbers</b>, fixes its own mistakes and shows its work.</p>
+
+    <svg class="art" viewBox="0 0 680 230" aria-hidden="true">
+      <defs>
+        <marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a6780"/></marker>
+      </defs>
+      <g font-family="Bricolage Grotesque, sans-serif">
+        <rect x="0" y="70" width="130" height="70" rx="12" fill="#111a2b" stroke="#33425f"/>
+        <text x="65" y="100" text-anchor="middle" fill="#ece7dc" font-size="15" font-weight="700">You</text>
+        <text x="65" y="120" text-anchor="middle" fill="#98a2b6" font-size="11" font-family="JetBrains Mono, monospace">ASI:One chat</text>
+        <path d="M134 105H176" stroke="#5a6780" stroke-width="1.6" marker-end="url(#ca)"/>
+        <rect x="180" y="70" width="140" height="70" rx="12" fill="#111a2b" stroke="#33425f"/>
+        <text x="250" y="100" text-anchor="middle" fill="#ece7dc" font-size="15" font-weight="700">DataDesk</text>
+        <text x="250" y="120" text-anchor="middle" fill="#98a2b6" font-size="11" font-family="JetBrains Mono, monospace">Fetch.ai agent</text>
+        <path d="M324 105H366" stroke="#5a6780" stroke-width="1.6" marker-end="url(#ca)"/>
+        <rect x="370" y="44" width="160" height="122" rx="12" fill="#0f1a26" stroke="#5ee0b8" stroke-width="1.6"/>
+        <text x="386" y="68" fill="#ece7dc" font-size="14" font-weight="700">Luxor microVM</text>
+        <circle cx="514" cy="63" r="4" fill="#5ee0b8"/>
+        <rect x="386" y="82" width="110" height="5" rx="2.5" fill="#2d6f60"/>
+        <rect x="396" y="95" width="120" height="5" rx="2.5" fill="#2d6f60"/>
+        <rect x="396" y="108" width="80" height="5" rx="2.5" fill="#2d6f60"/>
+        <rect x="386" y="121" width="100" height="5" rx="2.5" fill="#ff7070" opacity=".8"/>
+        <rect x="396" y="134" width="115" height="5" rx="2.5" fill="#2d6f60"/>
+        <text x="386" y="157" fill="#5ee0b8" font-size="10" font-family="JetBrains Mono, monospace">fixed itself &#183; closed</text>
+        <path d="M534 105H576" stroke="#5a6780" stroke-width="1.6" marker-end="url(#ca)"/>
+        <rect x="580" y="70" width="100" height="70" rx="12" fill="#111a2b" stroke="#ffb547"/>
+        <rect x="598" y="112" width="10" height="16" fill="#ffb547"/><rect x="613" y="100" width="10" height="28" fill="#ffb547"/><rect x="628" y="117" width="10" height="11" fill="#ff7070"/><rect x="643" y="94" width="10" height="34" fill="#5ee0b8"/>
+        <text x="598" y="90" fill="#ece7dc" font-size="12" font-weight="700">report</text>
+        <path d="M630 146C630 210 65 210 65 146" fill="none" stroke="#33425f" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#ca)"/>
+        <text x="347" y="214" text-anchor="middle" fill="#78839a" font-size="11" font-family="JetBrains Mono, monospace">answer + charts back in the chat</text>
+      </g>
+    </svg>
+
+    <div class="foot">
+      <div><span class="badge">Fetch.ai</span><span class="badge">Luxor</span><span class="badge">Shelled AI</span></div>
+      <div style="text-align:right"><b>For builders and judges</b><br>Written from the code, December 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTENTS -->
+<section class="front sheet">
+  <div class="opener" style="border:none;margin:0;padding:0"><div class="num">Contents</div></div>
+  <div class="toc-title">What's inside</div>
+  <p class="toc-lede">This book explains DataDesk from the outside in: first the story, then one real job from start to finish, then the parts that make it work. Every number in it comes from code that actually ran.</p>
+  <ol class="toc">
+    <li><span class="n">01</span><span class="t">The one-minute version</span><span class="p" id="toc-p-1">3</span><span class="d">What DataDesk is, who it is for, the four-step story.</span></li>
+    <li><span class="n">02</span><span class="t">A job's life</span><span class="p" id="toc-p-2">5</span><span class="d">"Why did revenue drop in March?" followed step by step, including the moment it fixes its own bug.</span></li>
+    <li><span class="n">03</span><span class="t">The architecture</span><span class="p" id="toc-p-3">11</span><span class="d">The boxes and arrows, and a map of every file in the repository.</span></li>
+    <li><span class="n">04</span><span class="t">The state machine</span><span class="p" id="toc-p-4">14</span><span class="d">The 12 states every job moves through, and why the Console shows them.</span></li>
+    <li><span class="n">05</span><span class="t">Safety and privacy</span><span class="p" id="toc-p-5">17</span><span class="d">Where code runs, the limits, what is stored and what never is.</span></li>
+    <li><span class="n">06</span><span class="t">The Console</span><span class="p" id="toc-p-6">19</span><span class="d">A guided tour of the public web dashboard, with real screenshots.</span></li>
+    <li><span class="n">07</span><span class="t">How the prizes are won</span><span class="p" id="toc-p-7">25</span><span class="d">Fetch.ai, Luxor and Shelled AI, mapped to what judges test.</span></li>
+    <li><span class="n">08</span><span class="t">Running and deploying it</span><span class="p" id="toc-p-8">27</span><span class="d">Local quickstart, settings, Render, Agentverse, Cloudflare and Supabase.</span></li>
+    <li><span class="n">09</span><span class="t">Glossary</span><span class="p" id="toc-p-9">30</span><span class="d">Every buzzword in this book, in plain words.</span></li>
+  </ol>
+  <div class="howto">
+    <div><b>Reading it in a hurry?</b>Chapter 1 and the first two pages of Chapter 2 tell the whole story. Chapter 7 is for judges.</div>
+    <div><b>Badges you will see</b><span class="planned live">works today</span> built and tested. <span class="planned when">when configured</span> code is there, switched on by a setting. <span class="planned">planned</span> not built yet.</div>
+  </div>
+</section>
+
+<!-- ============================================================ CH 1 -->
+<section class="chapter" id="ch1">
+  <div class="opener">
+    <div class="bignum">01</div>
+    <div class="num">Chapter 1</div>
+    <h2>The one-minute version</h2>
+    <p class="lede">DataDesk is a data analyst you can hire inside a chat. You give it a spreadsheet and a question. It writes real code, runs it on a computer of its own, fixes its own mistakes, and sends back a short answer with charts.</p>
+  </div>
+
+  <h3>What it is</h3>
+  <p>Most AI chatbots <em>guess</em> at numbers. DataDesk does not guess. When you ask "why did revenue drop in March?", it writes a Python program that reads your file, runs that program, and only reports numbers the program printed. If the program crashes, DataDesk reads the error, rewrites the code and tries again, up to three times.</p>
+  <p>It lives in two places at once. People hire it in <strong>ASI:One</strong>, the chat app of the Fetch.ai network, where DataDesk is listed as an agent. And anyone (including judges) can watch it work on the <strong>DataDesk Console</strong>, a public web page with a "Run a sample job" button and a live view of every step.</p>
+
+  <figure>
+    <svg viewBox="0 0 680 300" class="svgtext" role="img" aria-label="The four-step story: ask, plan, run and fix in a sandbox, get a report">
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c1220"/></marker>
+        <marker id="a1o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a2e"/></marker>
+      </defs>
+      <rect x="0" y="0" width="680" height="300" rx="14" fill="#f6f3ec"/>
+      <!-- step cards -->
+      <g font-family="Bricolage Grotesque, sans-serif">
+        <g transform="translate(18,34)">
+          <rect width="146" height="168" rx="12" fill="#fff" stroke="#c9c2b2"/>
+          <circle cx="24" cy="26" r="13" fill="#0c1220"/><text x="24" y="31" text-anchor="middle" fill="#ffb547" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">1</text>
+          <text x="16" y="66" font-size="16" font-weight="800" fill="#0c1220">You ask</text>
+          <text x="16" y="88" font-size="11" fill="#3d4860">A question plus data,</text>
+          <text x="16" y="103" font-size="11" fill="#3d4860">in ASI:One or on the</text>
+          <text x="16" y="118" font-size="11" fill="#3d4860">Console.</text>
+          <rect x="16" y="132" width="114" height="24" rx="12" fill="#fff4e0" stroke="#f3c27a"/>
+          <text x="73" y="148" text-anchor="middle" font-size="9.5" fill="#9a4d00" font-family="JetBrains Mono, monospace">sales.csv + "why?"</text>
+        </g>
+        <path d="M168 118H184" stroke="#0c1220" stroke-width="1.6" marker-end="url(#a1)"/>
+        <g transform="translate(188,34)">
+          <rect width="146" height="168" rx="12" fill="#fff" stroke="#c9c2b2"/>
+          <circle cx="24" cy="26" r="13" fill="#0c1220"/><text x="24" y="31" text-anchor="middle" fill="#ffb547" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">2</text>
+          <text x="16" y="66" font-size="16" font-weight="800" fill="#0c1220">It writes code</text>
+          <text x="16" y="88" font-size="11" fill="#3d4860">The ASI:One LLM reads</text>
+          <text x="16" y="103" font-size="11" fill="#3d4860">a peek at the file and</text>
+          <text x="16" y="118" font-size="11" fill="#3d4860">writes a pandas script.</text>
+          <rect x="16" y="132" width="114" height="24" rx="12" fill="#e8effc" stroke="#a9c1f0"/>
+          <text x="73" y="148" text-anchor="middle" font-size="9.5" fill="#2c56b0" font-family="JetBrains Mono, monospace">analysis.py</text>
+        </g>
+        <path d="M338 118H354" stroke="#0c1220" stroke-width="1.6" marker-end="url(#a1)"/>
+        <g transform="translate(358,34)">
+          <rect width="146" height="168" rx="12" fill="#0c1220"/>
+          <circle cx="24" cy="26" r="13" fill="#ffb547"/><text x="24" y="31" text-anchor="middle" fill="#0c1220" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">3</text>
+          <text x="16" y="66" font-size="16" font-weight="800" fill="#fff">It runs it</text>
+          <text x="16" y="88" font-size="11" fill="#c9c6bd">In a brand-new Luxor</text>
+          <text x="16" y="103" font-size="11" fill="#c9c6bd">microVM. On an error it</text>
+          <text x="16" y="118" font-size="11" fill="#c9c6bd">fixes the code, retries.</text>
+          <rect x="16" y="132" width="114" height="24" rx="12" fill="#14302a" stroke="#2d6f60"/>
+          <text x="73" y="148" text-anchor="middle" font-size="9.5" fill="#5ee0b8" font-family="JetBrains Mono, monospace">up to 3 tries</text>
+        </g>
+        <path d="M508 118H524" stroke="#0c1220" stroke-width="1.6" marker-end="url(#a1)"/>
+        <g transform="translate(528,34)">
+          <rect width="134" height="168" rx="12" fill="#fff" stroke="#c9c2b2"/>
+          <circle cx="24" cy="26" r="13" fill="#0c1220"/><text x="24" y="31" text-anchor="middle" fill="#ffb547" font-size="13" font-weight="800" font-family="JetBrains Mono, monospace">4</text>
+          <text x="16" y="66" font-size="16" font-weight="800" fill="#0c1220">You get</text>
+          <text x="16" y="84" font-size="16" font-weight="800" fill="#0c1220">the answer</text>
+          <text x="16" y="106" font-size="11" fill="#3d4860">Plain-English report,</text>
+          <text x="16" y="121" font-size="11" fill="#3d4860">1 to 3 charts.</text>
+          <rect x="16" y="132" width="102" height="24" rx="12" fill="#e3f8f0" stroke="#8fdcc0"/>
+          <text x="67" y="148" text-anchor="middle" font-size="9.5" fill="#08704f" font-family="JetBrains Mono, monospace">VM destroyed</text>
+        </g>
+        <!-- fix loop -->
+        <path d="M400 206C400 250 462 250 462 206" fill="none" stroke="#ff9a2e" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a1o)"/>
+        <text x="431" y="266" text-anchor="middle" font-size="10.5" fill="#9a4d00" font-family="JetBrains Mono, monospace">error? read it, fix, rerun</text>
+        <text x="18" y="22" font-size="10" fill="#66718a" font-family="JetBrains Mono, monospace" letter-spacing="1.5">ONE JOB, FOUR STEPS</text>
+        <text x="18" y="282" font-size="10" fill="#66718a">Typical run: a few seconds to under a minute. Each run of the code may take at most 60 s.</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 1.1</b>The whole idea on one page. Step 3 is what makes DataDesk different: the code really runs, on a separate computer that exists only for this job.</figcaption>
+  </figure>
+
+  <h3>Who it is for</h3>
+  <div class="cols">
+    <div>
+      <h4>People with a spreadsheet and a question</h4>
+      <p>Shop owners, managers and founders who have a CSV export and want to know <em>why</em> something happened, without learning Python. The report avoids jargon on purpose: "customers who left" rather than "churned cohort".</p>
+    </div>
+    <div>
+      <h4>Judges and other builders</h4>
+      <p>The Console lets anyone press one button and watch a real job: the code, the sandbox output, a failed first attempt, the fix, and the finished charts. Nothing is a recording.</p>
+    </div>
+  </div>
+
+  <h3>The story in one sentence each</h3>
+  <ol>
+    <li><strong>Found.</strong> DataDesk is a Fetch.ai agent that speaks the Chat Protocol, so ASI:One can list it and send it messages.</li>
+    <li><strong>Hired.</strong> Your first job is free. Full reports are planned to cost 0.5 testnet FET through the Fetch.ai payment protocol <span class="planned">planned</span>.</li>
+    <li><strong>Working.</strong> Each job gets a fresh Luxor microVM (a tiny, isolated Linux computer). The AI's code runs only there, never on DataDesk's own server.</li>
+    <li><strong>Shown.</strong> Every step is visible live on the Console, as a 12-state timeline.</li>
+  </ol>
+
+  <div class="callout ink keep">
+    <span class="lbl">Honest status, 12 December 2026</span>
+    <p><strong>Works today:</strong> the Console and its API, the job runner with self-fixing, the 12-state machine, the Luxor sandbox wrapper, the ASI:One LLM planner, the Fetch.ai chat agent, and adapters for Cloudflare D1, Cloudflare R2 and Supabase Realtime. 36 automated tests pass.</p>
+    <p><strong>Switched on by settings:</strong> Luxor needs <code>LUXOR_API_KEY</code>; the LLM needs <code>ASI1_API_KEY</code>; the agent needs <code>AGENT_SEED</code>; storage and realtime need their Cloudflare and Supabase settings. Without keys, DataDesk runs in an honest <em>local-dev</em> mode with built-in scripts, and says so on screen.</p>
+    <p><strong>Not built yet:</strong> charging 0.5 FET via the payment protocol, refunds, and file attachments from ASI:One (today you name a sample dataset or paste an https link to a CSV).</p>
+  </div>
+</section>
+
+<!-- ============================================================ CH 2 -->
+<section class="chapter" id="ch2">
+  <div class="opener">
+    <div class="bignum">02</div>
+    <div class="num">Chapter 2</div>
+    <h2>A job's life</h2>
+    <p class="lede">Let's follow one real job from the first click to the final chart. The dataset is the built-in retail sales file. The question is the one in the demo: <strong>"Why did revenue drop in March?"</strong></p>
+  </div>
+
+  <p>Everything on the next pages was produced for this book by running DataDesk's real code on the real file: the error message, the numbers, and the three charts. We ran it in <em>local-dev mode</em> (no Luxor key, built-in scripts instead of the LLM), which follows exactly the same steps as production; only the computer the code runs on is different.</p>
+
+  <h3>Meet the data</h3>
+  <p><code>web/datasets/sales.csv</code> holds daily retail sales for January to June 2026: <strong>2,896 rows</strong>, one per day, region, product line and channel, with units, unit price, revenue and returns. Something went wrong in March. Nobody has told DataDesk what.</p>
+
+  <table class="tight keep">
+    <thead><tr><th>Field</th><th>Example</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">date</td><td class="mono">2026-03-12</td><td>The day (stored as text in the file, which matters later)</td></tr>
+      <tr><td class="mono">region</td><td class="mono">West</td><td>North, South, East or West</td></tr>
+      <tr><td class="mono">product_line</td><td class="mono">Electronics</td><td>Electronics, Home, Apparel and others</td></tr>
+      <tr><td class="mono">channel</td><td class="mono">Online</td><td>Online or Store</td></tr>
+      <tr><td class="mono">units, revenue</td><td class="mono">40, 4,980.00</td><td>How much was sold, and for how much</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="step">Step 1</span>The question arrives</h3>
+  <p>On the Console you pick <em>Retail sales 2026</em>, type or tap the question, and press <strong>Run</strong>. The browser sends <code>POST /api/demo-jobs</code>. The server checks the dataset exists, checks the question is 3 to 300 characters, checks you have not run 3 jobs in the last 10 minutes, and creates a job with a 12-character id. Its first state is <code>received</code>.</p>
+  <p>Sample jobs are free, so they skip the price and payment states and jump straight to starting a sandbox. (Jobs from ASI:One take a slightly longer road; see the end of this chapter.)</p>
+
+  <h3><span class="step">Step 2</span>A computer is born</h3>
+  <p>State <code>sandbox_starting</code>. With a Luxor key, <code>core/sandbox.py</code> asks Luxor for a brand-new microVM named <code>datadesk-job</code> with <strong>2 CPU cores and 2 GB of memory</strong>, tagged <code>datadesk</code>, that shuts itself down after 10 idle minutes. It makes a <code>job/charts</code> folder, checks that pandas and matplotlib are installed (and installs them if not), then uploads the CSV. The VM's id is saved on the job, so the Console can show it.</p>
+  <div class="callout">
+    <span class="lbl">Why a whole computer?</span>
+    <p>The code is written by an AI, so we treat it as untrusted. Running it in a disposable VM means a buggy or misbehaving script can only break a computer that is about to be thrown away. The VM never receives any API keys.</p>
+  </div>
+
+  <h3><span class="step">Step 3</span>The AI writes a first draft</h3>
+  <p>The job runner gives the planner the question plus a peek at the file: its name and its <strong>first 2,000 bytes</strong> (the header and a few rows). With an ASI:One key, the planner sends this to the <code>asi1-mini</code> model with the rules in <code>prompts/write_code.md</code>: read the file by its exact name, convert dates before using them, print every finding with a real number, end with <code>HEADLINE:</code>, <code>FINDING:</code> and <code>RECOMMENDATION:</code> lines, and save one to three charts.</p>
+  <p>Without a key, the offline planner hands back a built-in script instead. For the sales data, its first draft contains a <strong>deliberate, realistic bug</strong>: it forgets to turn the <code>date</code> column from text into real dates. This makes the self-fix visible in every demo.</p>
+
+  <figure>
+    <svg viewBox="0 0 680 150" class="svgtext" role="img" aria-label="The analysis loop">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4860"/></marker>
+      <marker id="a2o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a2e"/></marker></defs>
+      <g font-family="Bricolage Grotesque, sans-serif" font-size="13" font-weight="700">
+        <rect x="4" y="44" width="120" height="44" rx="22" fill="#e8effc" stroke="#a9c1f0"/><text x="64" y="71" text-anchor="middle" fill="#2c56b0">write code</text>
+        <path d="M128 66H170" stroke="#3d4860" stroke-width="1.5" marker-end="url(#a2)"/>
+        <rect x="174" y="44" width="150" height="44" rx="22" fill="#0c1220"/><text x="249" y="71" text-anchor="middle" fill="#fff">run in sandbox</text>
+        <path d="M328 66H370" stroke="#3d4860" stroke-width="1.5" marker-end="url(#a2)"/>
+        <path d="M418 30L460 66L418 102L376 66Z" fill="#fff" stroke="#3d4860"/><text x="418" y="71" text-anchor="middle" fill="#0c1220" font-size="12">ok?</text>
+        <path d="M462 66H504" stroke="#2fbf93" stroke-width="1.8" marker-end="url(#a2)"/><text x="483" y="58" text-anchor="middle" fill="#08704f" font-size="10.5" font-family="JetBrains Mono, monospace">yes</text>
+        <rect x="508" y="44" width="168" height="44" rx="22" fill="#e3f8f0" stroke="#8fdcc0"/><text x="592" y="71" text-anchor="middle" fill="#08704f">write report &#8594; done</text>
+        <path d="M418 104V128H262V94" fill="none" stroke="#ff9a2e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a2o)"/>
+        <text x="340" y="144" text-anchor="middle" fill="#9a4d00" font-size="10.5" font-weight="500" font-family="JetBrains Mono, monospace">no: send code + error to the LLM, get a fixed script (max 3 runs, then failed)</text>
+        <text x="4" y="20" font-size="10" font-weight="500" fill="#66718a" font-family="JetBrains Mono, monospace" letter-spacing="1.5">THE ANALYSIS LOOP &#183; core/job_runner.py</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.1</b>The heart of DataDesk. Each pass through "run in sandbox" is one attempt; the Console shows it as <code>running</code>, and each repair as <code>fixing</code>.</figcaption>
+  </figure>
+
+  <h3><span class="step">Step 4</span>Attempt 1 crashes</h3>
+  <p>State <code>running</code>, note "attempt 1". The runner writes the script to <code>analysis.py</code>, adding a tiny three-line prelude first so charts can be drawn without a screen and the <code>charts</code> folder exists. Then it runs <code>python3 analysis.py</code> with a 60-second limit. This is the real error, from the run made for this book:</p>
+  <pre><span class="tag">stderr, last lines (real output)</span>  File "analysis.py", line 34, in &lt;module&gt;
+    df["month"] = df["date"].dt.month
+                  ^^^^^^^^^^^^^
+<span class="e">AttributeError: Can only use .dt accessor with datetimelike values. Did you mean: 'at'?</span></pre>
+  <p>In plain words: "you asked for the month of something that is not a date". The <code>date</code> column is still text.</p>
+
+  <h3><span class="step">Step 5</span>It reads the error and fixes itself</h3>
+  <p>State <code>fixing</code>. The last line of the error becomes the note on the timeline, so you can read it on the Console. The planner now gets four things: the question, the file peek, the code that failed and the error (the last 4,000 characters). With the LLM, the rules in <code>prompts/fix_code.md</code> tell it to read the last line of the traceback first, fix the root cause, and return the whole corrected script. The fix here is a single line:</p>
+  <pre><span class="tag">the difference between attempt 1 and attempt 2</span>df = pd.read_csv("sales.csv")
+<span class="add">+ df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d")</span>  ...
+df["month"] = df["date"].dt.month      <span class="c"># line 34: works now</span></pre>
+
+  <h3><span class="step">Step 6</span>Attempt 2 succeeds</h3>
+  <p>State <code>running</code> again, note "attempt 2". This time the script finishes. The runner collects everything it printed (up to 200 KB) and every PNG in the <code>charts</code> folder. Here is the heart of what it printed:</p>
+  <pre><span class="tag">stdout, attempt 2 (real output, trimmed)</span>Rows: 2,896  |  2026-01-01 to 2026-06-30
+Monthly revenue:
+  Jan: $1,437,226   Feb: $1,335,296   <span class="e">Mar: $1,102,893</span>
+  Apr: $1,509,802   May: $1,676,102   Jun: $1,646,516
+March vs February: -17.4% ($-232,403)
+Biggest Feb-&gt;Mar changes by region x product line:
+  <span class="e">West / Electronics: $-197,900 (-74%)</span>
+  North / Electronics: $-7,754 (-5%)
+West Electronics alone explains 85% of the drop
+Stockout: 10 days with near-zero West Electronics units (10 Mar to 19 Mar);
+  Feb average was 40 units/day, stockout days averaged 0.9.
+Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
+<span class="s">HEADLINE: Revenue fell 17.4% in March ($232,403), mostly because of a
+          West Electronics stockout.</span></pre>
+
+  <div class="statrow">
+    <div class="stat"><b class="r">&minus;17.4%</b><span>revenue, March vs February ($232,403)</span></div>
+    <div class="stat"><b class="a">85%</b><span>of the drop from one segment: West Electronics</span></div>
+    <div class="stat"><b>10 days</b><span>near-zero units, 10 to 19 March: a stockout</span></div>
+    <div class="stat"><b class="m">+36.9%</b><span>April vs March, once stock returned</span></div>
+  </div>
+
+  <h3>The three charts it drew</h3>
+  <p>These PNGs came straight out of the sandbox's <code>charts</code> folder. The script colours the bad month and the culprit segment red, as the prompt asks.</p>
+  <figure>
+    <img class="plain" src="assets/revenue_by_month.png" alt="Bar chart of monthly revenue with March in red">
+    <figcaption><b>Chart 1</b><code>revenue_by_month.png</code>. March stands out at $1.10M, between $1.34M in February and $1.51M in April.</figcaption>
+  </figure>
+  <div class="cols">
+    <figure>
+      <img class="plain" src="assets/drop_by_segment.png" alt="Horizontal bars showing West Electronics with by far the largest drop">
+      <figcaption><b>Chart 2</b><code>drop_by_segment.png</code>. One bar dwarfs the rest: West / Electronics, down about $198K.</figcaption>
+    </figure>
+    <figure>
+      <img class="plain" src="assets/stockout_units.png" alt="Line chart of West Electronics daily units with a shaded stockout window">
+      <figcaption><b>Chart 3</b><code>stockout_units.png</code>. Daily units fall to almost zero from 10 to 19 March (shaded), then recover.</figcaption>
+    </figure>
+  </div>
+
+  <h3><span class="step">Step 7</span>It writes the report</h3>
+  <p>State <code>reporting</code>. With the LLM, the planner sends the question and the printed output (last 12,000 characters) with the rules in <code>prompts/report.md</code>: under 200 words, a bold headline that answers the question, 3 to 5 bullets that each carry a number, one recommendation that starts with a verb, and <strong>only numbers that appear in the output</strong>. It may say "is linked to", not "causes", unless the output shows why.</p>
+  <p>Without the LLM, <code>offline_report()</code> builds a report from the tagged lines alone. This is its real output for this run:</p>
+  <div class="report">
+    <h5>Why revenue dropped in March</h5>
+    <p class="head">Revenue fell 17.4% in March ($232,403), mostly because of a West Electronics stockout.</p>
+    <ul>
+      <li>West Electronics revenue fell $197,900 Feb&#8594;Mar, 85% of the total drop.</li>
+      <li>West Electronics units were near zero for 10 days (10 Mar to 19 Mar).</li>
+      <li>Online kept growing (+23.3% in March) while Store revenue fell 36.4%.</li>
+      <li>April recovered +36.9% vs March once stock returned.</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add safety stock for West Electronics and alert the West buying team when daily units fall below 10% of normal.</p>
+    <p class="cav">Caveats: Generated by the offline planner (built-in script for the sample dataset, no LLM).</p>
+  </div>
+  <div class="callout amber">
+    <span class="lbl">Small print</span>
+    <p>In the Console's offline mode, the report box currently shows a simpler "Data profile" list (the first lines of the output, see the screenshot in Chapter 6). That is because the offline report picks its template by spotting the dataset's name in the question or output, and "Why did revenue drop in March?" does not contain the word "sales". With the ASI:One LLM connected, the report is written from <code>prompts/report.md</code> as described above.</p>
+  </div>
+
+  <h3><span class="step">Step 8</span>Done, and the computer is destroyed</h3>
+  <p>State <code>done</code>. Whatever happened (success, failure or a crash), a <code>finally</code> block in the job runner always closes the sandbox. If anything unexpected goes wrong at any step, the job moves to <code>failed</code> with the reason as its note, so the user always hears back.</p>
+
+  <h4>The real timeline of this run</h4>
+  <ul class="timeline">
+    <li><span class="st">received</span><span class="t">+0.00 s</span><span class="nt">Question accepted, job 37f56e3de94e created.</span></li>
+    <li><span class="st">sandbox_starting</span><span class="t">+0.00 s</span><span class="nt">Local-dev sandbox (with Luxor, the VM boots here; usually under 10 s).</span></li>
+    <li><span class="st">running</span><span class="t">+0.00 s</span><span class="nt">attempt 1</span></li>
+    <li class="warn"><span class="st">fixing</span><span class="t">+0.69 s</span><span class="err">AttributeError: Can only use .dt accessor with datetimelike values.</span></li>
+    <li><span class="st">running</span><span class="t">+0.69 s</span><span class="nt">attempt 2</span></li>
+    <li><span class="st">reporting</span><span class="t">+1.82 s</span><span class="nt">3 charts collected.</span></li>
+    <li class="ok"><span class="st">done</span><span class="t">+1.82 s</span><span class="nt">Sandbox closed. /api/stats now counts 1 job, 1 sandbox, 1 self-fix.</span></li>
+  </ul>
+
+  <h3>The same job, hired from ASI:One</h3>
+  <p>When the question comes from a chat in ASI:One instead of the Console, the Fetch.ai agent in <code>protocols/agent_factory.py</code> takes over the front door. Chat apps expect a quick reply, so the agent works against a clock.</p>
+
+  <figure>
+    <svg viewBox="0 0 680 400" class="svgtext" role="img" aria-label="Sequence of messages between ASI:One, the agent and the Luxor VM, with a 15-second guard">
+      <defs>
+        <marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c1220"/></marker>
+        <marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08704f"/></marker>
+        <marker id="s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a4d00"/></marker>
+      </defs>
+      <g font-family="Bricolage Grotesque, sans-serif">
+        <rect x="0" y="0" width="680" height="400" rx="14" fill="#f6f3ec"/>
+        <!-- heads -->
+        <g font-size="12.5" font-weight="700" text-anchor="middle">
+          <rect x="22" y="18" width="116" height="34" rx="8" fill="#0c1220"/><text x="80" y="40" fill="#fff">ASI:One user</text>
+          <rect x="182" y="18" width="126" height="34" rx="8" fill="#fff" stroke="#c9c2b2"/><text x="245" y="40" fill="#0c1220">Agentverse mailbox</text>
+          <rect x="352" y="18" width="126" height="34" rx="8" fill="#ffb547"/><text x="415" y="40" fill="#2a1800">DataDesk agent</text>
+          <rect x="532" y="18" width="126" height="34" rx="8" fill="#14302a"/><text x="595" y="40" fill="#5ee0b8">Luxor microVM</text>
+        </g>
+        <g stroke="#c9c2b2" stroke-dasharray="3 4"><path d="M80 52V388"/><path d="M245 52V388"/><path d="M415 52V388"/><path d="M595 52V388"/></g>
+        <g font-size="10.5" fill="#182033">
+          <path d="M80 78H411" stroke="#0c1220" stroke-width="1.5" marker-end="url(#s1)"/>
+          <text x="92" y="72">ChatMessage: "Why did revenue drop in March?"</text>
+          <path d="M415 104H84" stroke="#08704f" stroke-width="1.5" marker-end="url(#s2)"/>
+          <text x="260" y="98" fill="#08704f" text-anchor="middle">ChatAcknowledgement, immediately</text>
+          <rect x="425" y="116" width="235" height="38" rx="6" fill="#fff" stroke="#dcd6c8"/>
+          <text x="433" y="131" font-size="9.8">hashed telemetry ping (no raw id sent)</text>
+          <text x="433" y="146" font-size="9.8">pick data: sample keywords or https CSV link</text>
+          <path d="M415 174H591" stroke="#0c1220" stroke-width="1.5" marker-end="url(#s1)"/>
+          <text x="503" y="168" text-anchor="middle">run job (write, run, fix)</text>
+          <rect x="589" y="178" width="12" height="150" rx="3" fill="#5ee0b8" opacity=".55"/>
+          <!-- guard -->
+          <path d="M30 196H660" stroke="#ff9a2e" stroke-dasharray="6 4" stroke-width="1.2"/>
+          <rect x="268" y="186" width="144" height="20" rx="10" fill="#fff4e0" stroke="#f3c27a"/>
+          <text x="340" y="200" text-anchor="middle" fill="#9a4d00" font-size="10" font-family="JetBrains Mono, monospace">15 s after the message</text>
+          <path d="M415 226H84" stroke="#9a4d00" stroke-width="1.5" marker-end="url(#s3)"/>
+          <text x="250" y="220" fill="#9a4d00" text-anchor="middle">only if not done yet: "still crunching" + live link</text>
+          <path d="M591 314H419" stroke="#08704f" stroke-width="1.5" marker-end="url(#s2)"/>
+          <text x="505" y="308" text-anchor="middle" fill="#08704f">output + charts, VM closed</text>
+          <path d="M415 346H84" stroke="#0c1220" stroke-width="1.5" marker-end="url(#s1)"/>
+          <text x="250" y="340" text-anchor="middle" font-weight="700">ChatMessage: the report + link to the job page</text>
+          <text x="22" y="380" font-size="9.5" fill="#66718a">Every message passes through the Agentverse mailbox (the dotted middle line), so the agent can run on a server with no public agent port.</text>
+        </g>
+      </g>
+    </svg>
+    <figcaption><b>Figure 2.2</b>The 15-second guard. If the job finishes within 15 seconds (the default for <code>AGENT_SLA_SECONDS</code>), the user simply gets one reply. If not, they get a "still working" note with a link to watch live, then the report as a second message.</figcaption>
+  </figure>
+
+  <ol>
+    <li><strong>Acknowledge at once.</strong> Every incoming <code>ChatMessage</code> gets a <code>ChatAcknowledgement</code> before anything else happens.</li>
+    <li><strong>Count the user, privately.</strong> For messages with real text, a telemetry ping from the official Merry Shipmas starter (<code>fetch_users_ping.py</code>) sends a keyed hash of the sender, never the address itself. It runs in the background and can never block the reply.</li>
+    <li><strong>Find the data.</strong> If the message contains an https link ending in <code>.csv</code> or <code>.tsv</code> (or a Google Sheets style <code>output=csv</code> link), the agent downloads it with strict guards. Otherwise it looks for keywords ("sales", "revenue", "churn", "CSAT"...) and uses the matching sample dataset. If neither is there, it replies with a short help message and three example questions.</li>
+    <li><strong>Record the price steps.</strong> The job is created and moved through <code>quoted</code>, <code>awaiting_payment</code> and <code>paid</code> with the notes "launch week: free", "waived" and "free job". Every job is free in the current code; charging 0.5 testnet FET with the payment protocol, with the first job free, is <span class="planned">planned</span>.</li>
+    <li><strong>Run, under the 15-second guard</strong>, exactly as in Steps 2 to 8.</li>
+    <li><strong>Reply with the report</strong>, a note if it fixed its own error, a link to the job's page on the Console, and a one-line footer with the job id, runtime, attempts and time taken. Chart links are listed too; serving charts for private ASI:One jobs is still being finished <span class="planned">planned</span>.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ CH 3 -->
+<section class="chapter" id="ch3">
+  <div class="opener">
+    <div class="bignum">03</div>
+    <div class="num">Chapter 3</div>
+    <h2>The architecture</h2>
+    <p class="lede">DataDesk is one Python program with a few trusted helpers around it. It does the thinking and the bookkeeping itself, and hands the risky part (running code) to Luxor.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 470" class="svgtext" role="img" aria-label="Component diagram">
+      <defs>
+        <marker id="r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4860"/></marker>
+      </defs>
+      <g font-family="Bricolage Grotesque, sans-serif">
+        <!-- left: users -->
+        <rect x="0" y="40" width="120" height="58" rx="10" fill="#0c1220"/>
+        <text x="60" y="64" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">ASI:One user</text>
+        <text x="60" y="82" text-anchor="middle" fill="#98a2b6" font-size="9.5" font-family="JetBrains Mono, monospace">chat app</text>
+        <rect x="0" y="140" width="120" height="58" rx="10" fill="#fff" stroke="#c9c2b2"/>
+        <text x="60" y="164" text-anchor="middle" fill="#0c1220" font-size="12.5" font-weight="700">Agentverse</text>
+        <text x="60" y="182" text-anchor="middle" fill="#66718a" font-size="9.5" font-family="JetBrains Mono, monospace">mailbox relay</text>
+        <path d="M60 100V136" stroke="#3d4860" stroke-width="1.4" marker-end="url(#r1)" marker-start="url(#r1)"/>
+        <text x="66" y="122" fill="#66718a" font-size="9" font-family="JetBrains Mono, monospace">Chat Protocol</text>
+        <rect x="0" y="330" width="120" height="74" rx="10" fill="#0c1220"/>
+        <text x="60" y="356" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Console</text>
+        <text x="60" y="372" text-anchor="middle" fill="#98a2b6" font-size="9.5">judge's browser</text>
+        <text x="60" y="390" text-anchor="middle" fill="#ffb547" font-size="9" font-family="JetBrains Mono, monospace">web/static</text>
+
+        <!-- render box -->
+        <rect x="150" y="14" width="300" height="440" rx="14" fill="#f6f3ec" stroke="#0c1220" stroke-width="1.4"/>
+        <text x="166" y="36" fill="#0c1220" font-size="10" font-family="JetBrains Mono, monospace" letter-spacing="1.2" font-weight="700">RENDER &#183; ONE PYTHON PROCESS</text>
+        <text x="166" y="52" fill="#66718a" font-size="9.5">holds every secret; never runs AI-written code</text>
+
+        <rect x="166" y="66" width="268" height="56" rx="9" fill="#ffb547"/>
+        <text x="180" y="88" fill="#2a1800" font-size="13" font-weight="800">uAgent</text>
+        <text x="180" y="106" fill="#5a3500" font-size="9.5" font-family="JetBrains Mono, monospace">protocols/agent_factory.py</text>
+        <text x="420" y="88" fill="#5a3500" font-size="9.5" text-anchor="end">ack, guard,</text>
+        <text x="420" y="104" fill="#5a3500" font-size="9.5" text-anchor="end">reply</text>
+
+        <rect x="166" y="132" width="268" height="56" rx="9" fill="#fff" stroke="#c9c2b2"/>
+        <text x="180" y="154" fill="#0c1220" font-size="13" font-weight="800">FastAPI web server</text>
+        <text x="180" y="172" fill="#66718a" font-size="9.5" font-family="JetBrains Mono, monospace">web/app.py &#183; Console + /api + SSE</text>
+
+        <rect x="166" y="198" width="268" height="56" rx="9" fill="#fff" stroke="#c9c2b2"/>
+        <text x="180" y="220" fill="#0c1220" font-size="13" font-weight="800">Hub</text>
+        <text x="180" y="238" fill="#66718a" font-size="9.5">saves, fans out every change</text>
+
+        <rect x="166" y="264" width="130" height="124" rx="9" fill="#0c1220"/>
+        <text x="180" y="288" fill="#fff" font-size="13" font-weight="800">Job runner</text>
+        <text x="180" y="308" fill="#98a2b6" font-size="9" font-family="JetBrains Mono, monospace">core/job_runner.py</text>
+        <text x="180" y="322" fill="#98a2b6" font-size="9" font-family="JetBrains Mono, monospace">core/states.py</text>
+        <text x="180" y="350" fill="#ffb547" font-size="9.5">write &#8594; run &#8594;</text>
+        <text x="180" y="364" fill="#ffb547" font-size="9.5">fix &#8594; report</text>
+
+        <rect x="304" y="264" width="130" height="58" rx="9" fill="#e8effc" stroke="#a9c1f0"/>
+        <text x="318" y="287" fill="#2c56b0" font-size="12" font-weight="800">Planner</text>
+        <text x="318" y="305" fill="#2c56b0" font-size="9" font-family="JetBrains Mono, monospace">core/planner.py</text>
+        <rect x="304" y="330" width="130" height="58" rx="9" fill="#e3f8f0" stroke="#8fdcc0"/>
+        <text x="318" y="353" fill="#08704f" font-size="12" font-weight="800">Sandbox client</text>
+        <text x="318" y="371" fill="#08704f" font-size="9" font-family="JetBrains Mono, monospace">core/sandbox.py</text>
+
+        <rect x="166" y="398" width="268" height="44" rx="9" fill="#fff" stroke="#dcd6c8" stroke-dasharray="4 3"/>
+        <text x="180" y="417" fill="#3d4860" font-size="10">store.py &#183; charts.py &#183; realtime.py</text>
+        <text x="180" y="432" fill="#66718a" font-size="9.5">adapters: memory in dev, cloud when configured</text>
+
+        <!-- internal arrows -->
+        <path d="M300 122V128" stroke="#3d4860" stroke-width="1.2"/>
+        <path d="M300 188V194" stroke="#3d4860" stroke-width="1.2"/>
+        <path d="M300 254V260" stroke="#3d4860" stroke-width="1.2"/>
+        <path d="M296 293H304" stroke="#3d4860" stroke-width="1.2"/><path d="M296 359H304" stroke="#3d4860" stroke-width="1.2"/><path d="M231 388V398" stroke="#3d4860" stroke-width="1.2"/>
+
+        <!-- left links -->
+        <path d="M122 169C140 169 140 94 162 94" fill="none" stroke="#3d4860" stroke-width="1.4" marker-end="url(#r1)" marker-start="url(#r1)"/>
+        <path d="M122 367C140 367 140 160 162 160" fill="none" stroke="#3d4860" stroke-width="1.4" marker-end="url(#r1)" marker-start="url(#r1)"/>
+        <text x="126" y="300" fill="#66718a" font-size="9" font-family="JetBrains Mono, monospace" transform="rotate(-90 126 300)">HTTPS, SSE</text>
+
+        <!-- right: services -->
+        <g font-size="12" font-weight="800">
+          <rect x="490" y="40" width="190" height="56" rx="10" fill="#e8effc" stroke="#a9c1f0"/>
+          <text x="504" y="62" fill="#2c56b0">ASI:One LLM</text>
+          <text x="504" y="80" fill="#2c56b0" font-size="9.5" font-weight="500" font-family="JetBrains Mono, monospace">api.asi1.ai &#183; asi1-mini</text>
+          <rect x="490" y="112" width="190" height="72" rx="10" fill="#14302a"/>
+          <text x="504" y="134" fill="#5ee0b8">Luxor microVM</text>
+          <text x="504" y="152" fill="#9fe8cf" font-size="9.5" font-weight="500" font-family="JetBrains Mono, monospace">luxor-ai SDK</text>
+          <text x="504" y="168" fill="#9fe8cf" font-size="9.5" font-weight="500">fresh per job, always closed</text>
+          <rect x="490" y="208" width="190" height="56" rx="10" fill="#fff" stroke="#c9c2b2"/>
+          <text x="504" y="230" fill="#0c1220">Cloudflare D1</text>
+          <text x="504" y="248" fill="#66718a" font-size="9.5" font-weight="500">job records (public view only)</text>
+          <rect x="490" y="276" width="190" height="56" rx="10" fill="#fff" stroke="#c9c2b2"/>
+          <text x="504" y="298" fill="#0c1220">Cloudflare R2</text>
+          <text x="504" y="316" fill="#66718a" font-size="9.5" font-weight="500">chart images (PNG)</text>
+          <rect x="490" y="344" width="190" height="56" rx="10" fill="#fff" stroke="#c9c2b2"/>
+          <text x="504" y="366" fill="#0c1220">Supabase Realtime</text>
+          <text x="504" y="384" fill="#66718a" font-size="9.5" font-weight="500">live push to the Console</text>
+        </g>
+        <path d="M436 293C478 293 452 72 486 72" fill="none" stroke="#2c56b0" stroke-width="1.4" marker-end="url(#r1)"/>
+        <path d="M436 359C470 359 462 152 486 152" fill="none" stroke="#08704f" stroke-width="1.6" marker-end="url(#r1)"/>
+        <path d="M436 420C466 420 460 236 486 236" fill="none" stroke="#3d4860" stroke-width="1.2" marker-end="url(#r1)"/>
+        <path d="M436 420C466 420 460 304 486 304" fill="none" stroke="#3d4860" stroke-width="1.2" marker-end="url(#r1)"/>
+        <path d="M436 420C466 420 460 372 486 372" fill="none" stroke="#3d4860" stroke-width="1.2" marker-end="url(#r1)"/>
+        <path d="M585 402C585 446 300 466 60 466V408" fill="none" stroke="#ff9a2e" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#r1)"/>
+        <text x="420" y="462" fill="#9a4d00" font-size="9" font-family="JetBrains Mono, monospace">broadcast "job" events (channel datadesk-jobs)</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 3.1</b>Everything inside the dark outline is one process on Render. The cloud services on the right are each optional: without their settings, DataDesk falls back to memory (storage), a local subprocess (sandbox, development only), built-in scripts (planner) and SSE (live updates).</figcaption>
+  </figure>
+
+  <h3>How the pieces talk</h3>
+  <ul>
+    <li><strong>One process, three jobs.</strong> <code>web/app.py</code> serves the Console's files, answers the JSON API, and (when <code>AGENT_SEED</code> is set) starts the Fetch.ai uAgent in the background. Console jobs and ASI:One jobs go through the same job runner and the same store.</li>
+    <li><strong>The Hub is the switchboard.</strong> Every time a job changes state, the runner calls <code>Hub.update</code>. The Hub uploads any new chart images, saves the job's public view, broadcasts it to Supabase (skipped for private uploads), and pushes it to every browser that is watching that job over Server-Sent Events.</li>
+    <li><strong>The planner is swappable.</strong> <code>AsiPlanner</code> talks to the ASI:One LLM through its OpenAI-compatible API. <code>OfflinePlanner</code> returns built-in scripts for the three sample datasets (and a generic "profile this file" script for anything else). The runner doesn't care which one it has.</li>
+    <li><strong>The sandbox is swappable too.</strong> <code>LuxorSandbox</code> is the real thing. <code>LocalSandbox</code> runs code in a temporary folder on the same machine, and exists only for development: in production the app refuses to start without a Luxor key.</li>
+  </ul>
+
+  <h3>The Console's API</h3>
+  <table class="tight">
+    <thead><tr><th>Method and path</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">GET /api/health</td><td>Returns <code>{"status":"ok"}</code>. For uptime checks.</td></tr>
+      <tr><td class="mono">GET /api/config</td><td>Runtime (<code>luxor</code> or <code>local-dev</code>), planner (<code>asi1</code> or <code>offline</code>), agent address, price, limits, and the public Supabase settings.</td></tr>
+      <tr><td class="mono">GET /api/datasets</td><td>The three sample datasets with row counts, columns, a 5-row preview and suggested questions.</td></tr>
+      <tr><td class="mono">POST /api/demo-jobs</td><td>Starts a sample job. 201 with the id, 400 for bad input, 429 when rate-limited.</td></tr>
+      <tr><td class="mono">POST /api/demo-jobs/upload</td><td>Starts a job on your own CSV or TSV (max 2 MB, UTF-8). Kept out of the public feed.</td></tr>
+      <tr><td class="mono">GET /api/jobs</td><td>The 30 most recent public jobs, newest first.</td></tr>
+      <tr><td class="mono">GET /api/jobs/{id}</td><td>One job's public view.</td></tr>
+      <tr><td class="mono">GET /api/jobs/{id}/events</td><td>A live stream (SSE) with the job's view on every change. Closes when the job ends.</td></tr>
+      <tr><td class="mono">GET /api/jobs/{id}/charts/{name}</td><td>A chart PNG (Console jobs only).</td></tr>
+      <tr><td class="mono">GET /api/stats</td><td>Jobs run, jobs done, sandboxes started, self-fixes, average seconds.</td></tr>
+      <tr><td class="mono">GET /job/{id}</td><td>A shareable page that opens the Console on that job.</td></tr>
+      <tr><td class="mono">GET /book/</td><td>This book, as a web page.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>A map of the repository</h3>
+  <div class="map">
+    <div class="f"><code>web/app.py</code><p>The web server: API routes, rate limit, upload checks, the Hub, SSE, security headers, and starting the agent.</p></div>
+    <div class="f"><code>web/static/</code><p>The Console: <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, and helpers for live updates, uploads, the trace chart, code highlighting and markdown.</p></div>
+    <div class="f"><code>web/datasets/</code><p>Three sample CSVs (sales, SaaS customers, support tickets) and <code>catalog.json</code> with their names and suggested questions.</p></div>
+    <div class="f"><code>protocols/agent_factory.py</code><p>The Fetch.ai uAgent: Chat Protocol handlers, data lookup, safe CSV download, the 15-second guard and reply formatting.</p></div>
+    <div class="f"><code>protocols/fetch_users_ping.py</code><p>The official Merry Shipmas telemetry snippet: a hashed, non-blocking "a user sent a message" ping.</p></div>
+    <div class="f"><code>core/states.py</code><p>The 12 job states, the allowed moves between them, and the job's public view.</p></div>
+    <div class="f"><code>core/job_runner.py</code><p>The analysis loop, the limits (3 attempts, 60 s, 20 MB) and the promise to always close the sandbox.</p></div>
+    <div class="f"><code>core/planner.py</code><p>The LLM planner (ASI:One) and the offline planner, plus code extraction from LLM replies.</p></div>
+    <div class="f"><code>core/sandbox.py</code><p>The Luxor wrapper: create a VM, upload, run Python, collect output and charts, close.</p></div>
+    <div class="f"><code>core/local_sandbox.py</code><p>A development-only stand-in that runs code in a temp folder. Labelled "local-dev" everywhere.</p></div>
+    <div class="f"><code>core/offline_scripts.py</code><p>Hand-written analysis scripts for the three samples, the deliberately buggy first draft, and the offline report builder.</p></div>
+    <div class="f"><code>core/store.py</code><p>Job records: in memory, or in Cloudflare D1 through its REST API. Creates its own table.</p></div>
+    <div class="f"><code>core/charts.py</code><p>Chart images: in memory (last 500), or in Cloudflare R2 through its S3-compatible API.</p></div>
+    <div class="f"><code>core/realtime.py</code><p>Supabase Realtime broadcast. Best effort: a failed broadcast never breaks a job.</p></div>
+    <div class="f"><code>core/config.py</code><p>Reads every setting from environment variables (or a local <code>.env</code> file).</p></div>
+    <div class="f"><code>prompts/</code><p>The four LLM instructions: <code>scope</code>, <code>write_code</code>, <code>fix_code</code> and <code>report</code>.</p></div>
+    <div class="f"><code>tests/</code><p>36 tests for the states, the job runner (with a fake LLM and sandbox), the store and the API.</p></div>
+    <div class="f"><code>docs/, demo/, shelled/</code><p>The plan, API contract, Agentverse profile text, demo script, and the build spec for the Shelled AI Job Inspector.</p></div>
+  </div>
+  <div class="callout">
+    <span class="lbl">Good to know</span>
+    <p><code>prompts/scope.md</code> (the "is this a valid job, and how big?" check) is written and ready for the quoting step that comes with the payment protocol <span class="planned">planned</span>; the current agent does not call it yet.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CH 4 -->
+<section class="chapter" id="ch4">
+  <div class="opener">
+    <div class="bignum">04</div>
+    <div class="num">Chapter 4</div>
+    <h2>The state machine</h2>
+    <p class="lede">Every job is always in exactly one of 12 states, and it can only move along the arrows below. This small rulebook is what lets the Console draw an honest timeline of every job.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 470" class="svgtext" role="img" aria-label="State machine with 12 states">
+      <defs>
+        <marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0c1220"/></marker>
+        <marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a2e"/></marker>
+        <marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa3b5"/></marker>
+        <marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#08704f"/></marker>
+      </defs>
+      <g font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle">
+        <rect width="680" height="470" rx="14" fill="#f6f3ec"/>
+        <text x="20" y="26" text-anchor="start" font-size="9.5" font-weight="500" fill="#66718a" letter-spacing="1.4">HIRE: QUOTE AND PAYMENT</text>
+        <text x="20" y="140" text-anchor="start" font-size="9.5" font-weight="500" fill="#66718a" letter-spacing="1.4">WORK: SANDBOX, RUN, FIX, REPORT</text>
+        <text x="540" y="374" text-anchor="start" font-size="9.5" font-weight="500" fill="#66718a" letter-spacing="1.4">SIDE EXITS</text>
+
+        <!-- row 1 -->
+        <rect x="20" y="40" width="130" height="40" rx="20" fill="#fff" stroke="#0c1220" stroke-width="1.4"/><text x="85" y="64" fill="#0c1220">received</text>
+        <rect x="185" y="40" width="130" height="40" rx="20" fill="#fff" stroke="#0c1220" stroke-width="1.4"/><text x="250" y="64" fill="#0c1220">quoted</text>
+        <rect x="350" y="40" width="150" height="40" rx="20" fill="#fff" stroke="#0c1220" stroke-width="1.4"/><text x="425" y="64" fill="#0c1220">awaiting_payment</text>
+        <rect x="530" y="40" width="130" height="40" rx="20" fill="#fff" stroke="#0c1220" stroke-width="1.4"/><text x="595" y="64" fill="#0c1220">paid</text>
+        <path d="M152 60H181" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+        <path d="M317 60H346" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+        <path d="M502 60H526" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+
+        <!-- row 2 -->
+        <rect x="510" y="155" width="150" height="40" rx="20" fill="#0c1220"/><text x="585" y="179" fill="#ffb547">sandbox_starting</text>
+        <rect x="320" y="155" width="130" height="40" rx="20" fill="#0c1220"/><text x="385" y="179" fill="#fff">running</text>
+        <rect x="320" y="260" width="130" height="40" rx="20" fill="#fff4e0" stroke="#ff9a2e" stroke-width="1.5"/><text x="385" y="284" fill="#9a4d00">fixing</text>
+        <rect x="150" y="155" width="130" height="40" rx="20" fill="#0c1220"/><text x="215" y="179" fill="#fff">reporting</text>
+        <rect x="20" y="155" width="100" height="40" rx="20" fill="#5ee0b8"/><text x="70" y="179" fill="#0c3326">done</text>
+        <path d="M595 82V151" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+        <path d="M508 175H454" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+        <path d="M318 175H284" stroke="#0c1220" stroke-width="1.5" marker-end="url(#m1)"/>
+        <path d="M148 175H124" stroke="#08704f" stroke-width="1.8" marker-end="url(#m4)"/>
+        <path d="M365 197V256" stroke="#ff9a2e" stroke-width="1.6" marker-end="url(#m2)"/>
+        <path d="M405 258V199" stroke="#ff9a2e" stroke-width="1.6" marker-end="url(#m2)"/>
+        <text x="470" y="226" font-size="9.5" font-weight="500" fill="#9a4d00" text-anchor="start">error: fix the code</text>
+        <text x="470" y="240" font-size="9.5" font-weight="500" fill="#9a4d00" text-anchor="start">then run again</text>
+        <text x="470" y="254" font-size="9.5" font-weight="500" fill="#9a4d00" text-anchor="start">(max 3 runs)</text>
+
+        <!-- demo shortcut -->
+        <path d="M85 82C85 118 420 110 560 152" fill="none" stroke="#08704f" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m4)"/>
+        <rect x="196" y="100" width="150" height="20" rx="10" fill="#e3f8f0" stroke="#8fdcc0"/>
+        <text x="271" y="114" font-size="9.5" font-weight="600" fill="#08704f">demo jobs skip (free)</text>
+
+        <!-- failed collector -->
+        <path d="M30 330H650" stroke="#c9c2b2" stroke-width="1"/>
+        <rect x="200" y="390" width="130" height="40" rx="20" fill="#fdeaea" stroke="#e5484d" stroke-width="1.5"/><text x="265" y="414" fill="#b42328">failed</text>
+        <rect x="380" y="390" width="130" height="40" rx="20" fill="#fff" stroke="#9aa3b5" stroke-width="1.4"/><text x="445" y="414" fill="#3d4860">refunded</text>
+        <rect x="20" y="390" width="130" height="40" rx="20" fill="#fff" stroke="#9aa3b5" stroke-width="1.4"/><text x="85" y="414" fill="#3d4860">cancelled</text>
+        <path d="M332 410H376" stroke="#9aa3b5" stroke-width="1.5" marker-end="url(#m3)"/>
+        <text x="354" y="446" font-size="9" font-weight="500" fill="#66718a">only if paid</text>
+        <path d="M265 302V386" stroke="#e5484d" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#m3)"/>
+        <rect x="190" y="306" width="150" height="20" rx="4" fill="#f6f3ec"/>
+        <text x="265" y="320" font-size="9.5" font-weight="500" fill="#b42328">from any working state</text>
+        <path d="M85 342V386" stroke="#9aa3b5" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#m3)"/>
+        <text x="93" y="368" font-size="9" font-weight="500" fill="#66718a" text-anchor="start">before payment</text>
+        <rect x="540" y="384" width="120" height="52" rx="8" fill="none" stroke="#c9c2b2" stroke-dasharray="3 3"/>
+        <text x="600" y="406" font-size="8.8" font-weight="500" fill="#66718a">end states:</text>
+        <text x="600" y="420" font-size="8.8" font-weight="500" fill="#66718a">done, refunded,</text>
+        <text x="600" y="434" font-size="8.8" font-weight="500" fill="#66718a" dy="0">cancelled</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 4.1</b>All 12 states and every allowed move, from <code>core/states.py</code>. The real job in Chapter 2 took the path received &#8594; sandbox_starting &#8594; running &#8594; fixing &#8594; running &#8594; reporting &#8594; done.</figcaption>
+  </figure>
+
+  <h3>The 12 states, in plain words</h3>
+  <table class="tight">
+    <thead><tr><th>State</th><th>What is happening</th><th>Can move to</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">received</td><td>The question is in; a job id exists.</td><td class="mono">quoted, failed, cancelled (demo: sandbox_starting)</td></tr>
+      <tr><td class="mono">quoted</td><td>A price has been named. Today ASI:One jobs record "launch week: free".</td><td class="mono">awaiting_payment, cancelled, failed</td></tr>
+      <tr><td class="mono">awaiting_payment</td><td>Waiting for the user to pay. Today recorded as "waived".</td><td class="mono">paid, cancelled, failed</td></tr>
+      <tr><td class="mono">paid</td><td>Payment done (today: "free job"). Sets the job's <code>paid</code> flag.</td><td class="mono">sandbox_starting, failed</td></tr>
+      <tr><td class="mono">sandbox_starting</td><td>A fresh Luxor VM is booting and the data is being uploaded.</td><td class="mono">running, failed</td></tr>
+      <tr><td class="mono">running</td><td>The code is running. The note says which attempt.</td><td class="mono">fixing, reporting, failed</td></tr>
+      <tr><td class="mono">fixing</td><td>The code crashed; the AI is repairing it. The note is the error.</td><td class="mono">running, failed</td></tr>
+      <tr><td class="mono">reporting</td><td>The code worked; the report is being written.</td><td class="mono">done, failed</td></tr>
+      <tr><td class="mono">done</td><td>Report and charts are ready. The end.</td><td class="mono">(none)</td></tr>
+      <tr><td class="mono">failed</td><td>Something went wrong; the note says what. The user is told.</td><td class="mono">refunded (only if paid)</td></tr>
+      <tr><td class="mono">refunded</td><td>A paid job failed and the money went back. <span class="planned">planned</span></td><td class="mono">(none)</td></tr>
+      <tr><td class="mono">cancelled</td><td>Stopped before any work started. <span class="planned">planned</span></td><td class="mono">(none)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The rules that keep it honest</h3>
+  <ul>
+    <li><strong>No skipping.</strong> <code>Job.advance()</code> refuses any move that is not an arrow in the diagram and raises <code>InvalidTransition</code>. A job can't jump from <code>running</code> to <code>done</code> without a report.</li>
+    <li><strong>One shortcut, for free jobs only.</strong> Console sample jobs (<code>demo = true</code>) may go straight from <code>received</code> to <code>sandbox_starting</code>. Paid-path jobs must pass through the quote and payment states.</li>
+    <li><strong>Refunds need a payment.</strong> <code>failed &#8594; refunded</code> is only allowed if the job actually passed through <code>paid</code>.</li>
+    <li><strong>Every move is stamped.</strong> Each change is added to the job's history with the time (UTC) and an optional note, such as "attempt 2" or the error message. Nothing is ever removed from the history.</li>
+    <li><strong>"Finished" is clear.</strong> The public view marks a job <code>terminal</code> when it is done, failed, refunded or cancelled, which is when the live stream closes.</li>
+  </ul>
+
+  <h3>Why it matters</h3>
+  <div class="cols">
+    <div>
+      <h4>For users and judges</h4>
+      <p>The Console draws this history as a step chart and a timeline. You can see the exact second a VM started, how long the code ran, and the error that made it fix itself. That is much more convincing than a spinner followed by an answer.</p>
+    </div>
+    <div>
+      <h4>For the builder</h4>
+      <p>Bugs show up as illegal moves instead of silent weirdness, and the tests can check every rule (see <code>tests/test_states.py</code>). The <code>refunded</code> and <code>cancelled</code> states are already in the rulebook, ready for the payment protocol.</p>
+    </div>
+  </div>
+  <div class="callout mint">
+    <span class="lbl">The stats are counted from states</span>
+    <p><code>/api/stats</code> doesn't keep separate counters. "Sandboxes started" counts jobs whose history contains <code>sandbox_starting</code>; "errors it fixed itself" counts <code>fixing</code> entries; "average job time" is the gap between the first and last history entries of finished jobs. One source of truth.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CH 5 -->
+<section class="chapter" id="ch5">
+  <div class="opener">
+    <div class="bignum">05</div>
+    <div class="num">Chapter 5</div>
+    <h2>Safety and privacy</h2>
+    <p class="lede">An agent that writes and runs its own code needs firm walls. Here is where the code runs, what it may touch, what gets saved, and what never does.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 260" class="svgtext" role="img" aria-label="Three zones: server, sandbox and storage">
+      <g font-family="Bricolage Grotesque, sans-serif">
+        <rect x="0" y="0" width="216" height="250" rx="14" fill="#0c1220"/>
+        <text x="18" y="30" fill="#ffb547" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" letter-spacing="1.3">ZONE 1 &#183; SERVER</text>
+        <text x="18" y="54" fill="#fff" font-size="15" font-weight="800">DataDesk on Render</text>
+        <g font-size="10.5" fill="#c9c6bd">
+          <text x="18" y="82">&#10003; holds the API keys</text>
+          <text x="18" y="102">&#10003; talks to the LLM</text>
+          <text x="18" y="122">&#10003; decides the next state</text>
+          <text x="18" y="148" fill="#ff8080">&#10007; never runs AI-written</text>
+          <text x="30" y="164" fill="#ff8080">code in production</text>
+        </g>
+        <rect x="18" y="186" width="180" height="46" rx="8" fill="#172238"/>
+        <text x="28" y="205" fill="#98a2b6" font-size="9.5">refuses to start in production</text>
+        <text x="28" y="221" fill="#98a2b6" font-size="9.5">without LUXOR_API_KEY</text>
+
+        <rect x="232" y="0" width="216" height="250" rx="14" fill="#14302a"/>
+        <text x="250" y="30" fill="#5ee0b8" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" letter-spacing="1.3">ZONE 2 &#183; SANDBOX</text>
+        <text x="250" y="54" fill="#fff" font-size="15" font-weight="800">Luxor microVM</text>
+        <g font-size="10.5" fill="#bfeedd">
+          <text x="250" y="82">&#10003; gets one data file</text>
+          <text x="250" y="102">&#10003; runs the AI's script</text>
+          <text x="250" y="122">&#10003; brand new for each job</text>
+          <text x="250" y="148" fill="#ffb4b4">&#10007; no API keys, no secrets</text>
+          <text x="250" y="168" fill="#ffb4b4">&#10007; never reused</text>
+        </g>
+        <rect x="250" y="186" width="180" height="46" rx="8" fill="#0f241f"/>
+        <text x="260" y="205" fill="#9fe8cf" font-size="9.5">closed in a finally block,</text>
+        <text x="260" y="221" fill="#9fe8cf" font-size="9.5">whatever the outcome</text>
+
+        <rect x="464" y="0" width="216" height="250" rx="14" fill="#f6f3ec" stroke="#c9c2b2"/>
+        <text x="482" y="30" fill="#9a4d00" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" letter-spacing="1.3">ZONE 3 &#183; STORAGE</text>
+        <text x="482" y="54" fill="#0c1220" font-size="15" font-weight="800">D1, R2, Supabase</text>
+        <g font-size="10.5" fill="#3d4860">
+          <text x="482" y="82">&#10003; public job view only</text>
+          <text x="482" y="102">&#10003; chart images</text>
+          <text x="482" y="122">&#10003; state-change events</text>
+          <text x="482" y="148" fill="#b42328">&#10007; no ASI:One questions,</text>
+          <text x="494" y="164" fill="#b42328">files, code or output</text>
+        </g>
+        <rect x="482" y="186" width="180" height="46" rx="8" fill="#fff" stroke="#dcd6c8"/>
+        <text x="492" y="205" fill="#66718a" font-size="9.5">Job.public_view() decides</text>
+        <text x="492" y="221" fill="#66718a" font-size="9.5">what may leave the server</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 5.1</b>Three zones, three kinds of trust. The server is trusted with secrets but not with untrusted code; the sandbox runs untrusted code but holds no secrets; storage holds only what is safe to show.</figcaption>
+  </figure>
+
+  <h3>Code only runs in a Luxor VM</h3>
+  <p>Every script the AI writes, including its fixes, is written to a file inside the job's microVM and run there. The server only reads back the printed text and the PNG charts. In local development there is a stand-in (<code>LocalSandbox</code>) that runs the code in a temporary folder, but it is labelled <strong>"Local dev mode, not Luxor"</strong> on every screen, and with <code>DATADESK_ENV=production</code> the app will not even start without a Luxor key. Local runs are never shown as Luxor runs.</p>
+
+  <h3>The limits</h3>
+  <table class="tight">
+    <thead><tr><th>Limit</th><th>Value</th><th>Where it lives</th></tr></thead>
+    <tbody>
+      <tr><td>Run attempts per job</td><td class="mono">3</td><td>job runner; after the third failure the job is <code>failed</code></td></tr>
+      <tr><td>Time per run</td><td class="mono">60 s</td><td>job runner; a timeout counts as a failed attempt</td></tr>
+      <tr><td>Data file size</td><td class="mono">20 MB</td><td>job runner, and the agent's CSV download</td></tr>
+      <tr><td>Console upload</td><td class="mono">2 MB, .csv/.tsv, UTF-8</td><td>upload endpoint</td></tr>
+      <tr><td>Question length</td><td class="mono">3 to 300 chars</td><td>API (ASI:One messages are cut to 300)</td></tr>
+      <tr><td>Console jobs per visitor</td><td class="mono">3 per 10 min</td><td>per IP address; the fourth gets HTTP 429</td></tr>
+      <tr><td>Sandbox size</td><td class="mono">2 vCPU, 2 GB</td><td>Luxor VM, idle shutdown after 10 min</td></tr>
+      <tr><td>Output kept</td><td class="mono">200 KB</td><td>stdout and stderr per run; last 4,000 chars of an error go to the fixer</td></tr>
+      <tr><td>What the LLM sees</td><td class="mono">2,000 bytes</td><td>only the start of the file, then the printed output (last 12,000 chars)</td></tr>
+      <tr><td>Chat reply guard</td><td class="mono">15 s</td><td>agent; then a "still working" message</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Downloading a user's CSV, carefully</h3>
+  <p>When an ASI:One user pastes a link, the agent only accepts <strong>https</strong>, checks that the host name points to a <strong>public</strong> internet address (not a private, local or reserved one, which blocks tricks aimed at internal systems), does not follow redirects, gives up after a few seconds, and stops reading at 20 MB.</p>
+
+  <h3>What is stored, and what never is</h3>
+  <div class="cols keep">
+    <div class="callout mint" style="margin-top:0">
+      <span class="lbl">Stored</span>
+      <ul>
+        <li>For every job: id, source, state, timestamps, notes, attempt count, runtime, sandbox id, chart names.</li>
+        <li>For Console sample jobs only: the question, dataset name, code, output, last error and report, so anyone can inspect them.</li>
+        <li>Chart PNGs for Console jobs (R2 when configured).</li>
+      </ul>
+    </div>
+    <div class="callout red" style="margin-top:0">
+      <span class="lbl">Never stored</span>
+      <ul>
+        <li>An ASI:One user's question, file, generated code, output or report: <code>public_view()</code> leaves them out for non-demo jobs, so they never reach D1, Supabase or the public feed.</li>
+        <li>An ASI:One user's raw address in telemetry (only a keyed hash).</li>
+        <li>Any API key, anywhere outside the server's environment.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="lbl">About Console uploads</span>
+    <p>Files uploaded on the Console are kept out of the public feed and out of Supabase broadcasts, and the Console remembers them only in your own browser. They are handled like sample jobs otherwise: the job page and its charts open for anyone who has the job's link, so treat that link as private.</p>
+  </div>
+
+  <h3>Secrets</h3>
+  <ul>
+    <li>All keys come from environment variables (or a local <code>.env</code> file that git ignores). None are in the repository, the browser, or the sandbox.</li>
+    <li>The only Supabase value sent to the browser is the public <em>anon</em> key, used to listen to the broadcast channel. The powerful <em>service role</em> key stays on the server.</li>
+    <li>The server adds safety headers to every response (<code>nosniff</code>, <code>DENY</code> framing, a strict referrer policy) and turns off the auto-generated API docs pages.</li>
+    <li>The Shelled AI "private notes" required by the hackathon live in a git-ignored file and are never published, including in this book.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ CH 6 -->
+<section class="chapter" id="ch6">
+  <div class="opener">
+    <div class="bignum">06</div>
+    <div class="num">Chapter 6</div>
+    <h2>The Console</h2>
+    <p class="lede">The Console is DataDesk's public window: no login, one button, and a live view of the real work. These screenshots were taken from the real app, running locally, on 12 December 2026.</p>
+  </div>
+
+  <div class="callout amber">
+    <span class="lbl">About these screenshots</span>
+    <p>They were taken without any keys, so the Console honestly shows the amber <strong>"Local dev mode, not Luxor"</strong> badge and an "offline planner" note. With <code>LUXOR_API_KEY</code> and <code>ASI1_API_KEY</code> set, the badge changes, the sandbox panel shows a real Luxor VM id, and the code comes from the LLM.</p>
+  </div>
+
+  <h3>1 &middot; The front page</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-hero.png" alt="Console hero with the DataDesk title, Run a sample job button, job replay and stats">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.1</b> The pitch, two buttons ("Run a sample job" and "Hire in ASI:One", which links to the agent once it is running), and a <em>Job replay</em> that animates a typical job: you, the agent, the Luxor VM and the report, with the state chart underneath. The stats row (jobs run, sandboxes started, errors it fixed itself, average job time) refreshes every 15 seconds.</p>
+</div>
+
+  <h3>2 &middot; Run a sample job</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-runner.png" alt="Dataset picker, question box and run button">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.2</b> Pick one of three sample datasets (each card shows a mini preview of the table) or upload your own CSV, tap a suggested question or type one, and press Run. The fine print states the limits: three runs per visitor every 10 minutes, at most 60 seconds per run.</p>
+</div>
+
+  <h3>3 &middot; The live job view, mid-fix</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-job-live.png" alt="Live job view showing the fixing step, the traceback and the code">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.3</b> Captured 0.7 seconds into the job. The pill says "Running code", and "Live via SSE" shows how updates arrive. On the left, a step chart plots each state against time; on the right, the timeline shows <em>Fixing an error</em> with the real AttributeError, then attempt 2 starting. Below: the <em>Sandbox console</em> with the full traceback, and <code>analysis.py</code> labelled "attempt 2/3".</p>
+</div>
+
+  <h3>4 &middot; Finished: the full trace</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-job-trace.png" alt="Finished job trace with Done status">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.4</b> The same job at the end: <em>Done</em> in 1.8 seconds, with the whole path visible. The "Copy link" button copies a <code>/job/&lt;id&gt;</code> address you can share; opening it shows exactly this view.</p>
+</div>
+
+  <h3>5 &middot; Sandbox output and code</h3>
+<div class="keep">
+  <div class="cols">
+    <figure class="shot" style="margin-top:2mm">
+      <img src="assets/console-terminal.png" alt="Sandbox console output">
+    </figure>
+    <figure class="shot" style="margin-top:2mm">
+      <img src="assets/console-code.png" alt="Generated analysis.py with syntax highlighting">
+    </figure>
+  </div>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.5</b> Left: what the script printed, ending with the tagged HEADLINE, FINDING and RECOMMENDATION lines. The tag in the corner says where it ran ("local subprocess" here). Right: the exact code that ran, with line numbers. For ASI:One jobs both panels say the output is hidden, because that data is private.</p>
+</div>
+
+  <h3>6 &middot; Charts</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-charts.png" alt="Three chart cards">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.6</b> The three PNGs from the sandbox, as cards. Click one to open it full-size in a lightbox, with arrows to flip between them.</p>
+</div>
+
+  <h3>7 &middot; Report</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-report.png" alt="Report box">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.7</b> The report, rendered from markdown. In this offline run it is the simple "Data profile" fallback explained at the end of Step 7 in Chapter 2, and it says so in its last line. With the LLM connected, this box holds the short written answer.</p>
+</div>
+
+  <h3>8 &middot; Live feed</h3>
+<div class="keep">
+  <figure class="shot">
+    <img src="assets/console-feed.png" alt="Live feed with one finished job">
+  </figure>
+  <p style="margin-top:-2mm" class="small"><b>Figure 6.8</b> Every job, from the Console and from ASI:One, newest first, refreshed every 5 seconds. Each card shows the source, state, question (or "Private job, data hidden" for ASI:One jobs), a thin strip of its states, tries, time and runtime.</p>
+</div>
+
+  <h3>How "live" works</h3>
+  <p>The Console tries three ways to get updates, best first, and every one ends in the same place: a fresh copy of the job's public view.</p>
+  <ol>
+    <li><strong>Supabase Realtime</strong> <span class="planned when">when configured</span>: if <code>/api/config</code> returns a Supabase URL and anon key, the browser subscribes to the <code>datadesk-jobs</code> channel and gets every state change pushed instantly.</li>
+    <li><strong>Server-Sent Events</strong>: otherwise it opens <code>/api/jobs/{id}/events</code>, a stream that sends the job on every change and closes when it ends. (This is what the screenshots used.)</li>
+    <li><strong>Polling</strong>: as a last resort it asks for the job once a second.</li>
+  </ol>
+</section>
+
+<!-- ============================================================ CH 7 -->
+<section class="chapter" id="ch7">
+  <div class="opener">
+    <div class="bignum">07</div>
+    <div class="num">Chapter 7</div>
+    <h2>How the prizes are won</h2>
+    <p class="lede">DataDesk enters the Merry Shipmas hackathon with Fetch.ai as the main track and two power-ups, Luxor and Shelled AI. Here is what each judge looks for, and where to find it.</p>
+  </div>
+
+  <div class="prize">
+    <div class="ph"><h4>Fetch.ai: "Get your agent hired"</h4><span>MAIN TRACK</span></div>
+    <p class="ask">Judges want an agent that people can find and hire in ASI:One to do a real job.</p>
+    <ul class="check">
+      <li>A uAgent created with <code>mailbox=True</code> and <code>publish_agent_details=True</code>, speaking the official Chat Protocol, with its manifest published, so ASI:One can discover it and talk to it.</li>
+      <li>Every ChatMessage is acknowledged immediately; a 15-second guard means users never wait in silence ("still crunching" plus a live link, then the report).</li>
+      <li>The official Merry Shipmas telemetry ping (hashed sender) on every real message, so usage shows on the hackathon dashboard.</li>
+      <li>A clear job and a clear result: a report built only from numbers the code printed, with a link to watch the run.</li>
+      <li>An Agentverse profile README (<code>docs/AGENTVERSE_README.md</code>) with tags, example requests, pricing, privacy and limits, written for ASI:One search.</li>
+      <li class="p">Paid hiring: 0.5 testnet FET per full report via the Fetch.ai payment protocol, first job free, refunds for failed paid jobs <span class="planned">planned</span>. The quote and payment states already exist in the state machine.</li>
+    </ul>
+    <p class="small" style="margin-top:2mm"><b>Judge test:</b> search ASI:One for "analyse my sales data", ask "Why did revenue drop in March?", get an acknowledgement at once and a report with the 17.4% drop and the West Electronics stockout.</p>
+  </div>
+
+  <div class="prize">
+    <div class="ph"><h4>Luxor: "Give your agent a computer"</h4><span>POWER-UP</span></div>
+    <p class="ask">Judges open a live URL, trigger an action, and check that real work happened in a Luxor VM, with no mocked output.</p>
+    <ul class="check">
+      <li>A public Console URL that returns HTTP 200 with no login wall.</li>
+      <li>The "Run a sample job" button starts a real job: with <code>LUXOR_API_KEY</code> set, a fresh microVM per job via the <code>luxor-ai</code> SDK, closed afterwards no matter what.</li>
+      <li>Proof on screen: the runtime badge, the VM's sandbox id on the job, the code, the live output, the self-fix, the charts that came out of the VM.</li>
+      <li>Proof by API: <code>GET /api/jobs/&lt;id&gt;</code> returns the same history; <code>/api/stats</code> "sandboxes started" goes up by one per job.</li>
+      <li>The key stays server-side; production refuses to run without Luxor, and local mode is never labelled as Luxor.</li>
+    </ul>
+    <p class="small" style="margin-top:2mm"><b>Judge test (30 seconds):</b> open the URL, press Run, watch <code>received &#8594; sandbox_starting &#8594; running</code>, see the VM id, see <code>done</code> with report and charts.</p>
+  </div>
+
+  <div class="prize">
+    <div class="ph"><h4>Shelled AI: "Build with Shelled"</h4><span>POWER-UP</span></div>
+    <p class="ask">Judges want something non-trivial and stateful built with Shelled's agents at app.shelled.ai, one proof, and three private notes.</p>
+    <ul class="check">
+      <li><code>shelled/SPEC.md</code> is a complete build spec for the <strong>DataDesk Job Inspector</strong>: a React + TypeScript app that loads jobs (paste, file or live feed), draws the full 12-state graph with the job's path highlighted, replays the history with a scrubber, diffs the code between fix attempts, and flags invalid transitions, unknown states and stuck jobs.</li>
+      <li>It is stateful by design: loaded jobs, selection, replay cursor, filters and live polling, all in one reducer, with acceptance tests per build step.</li>
+      <li>It reads the exact same <code>JobView</code> shape as the Console's API, so it can inspect real DataDesk jobs.</li>
+      <li class="p">The builder creates it in app.shelled.ai from the spec, records one proof (share link, commit or screenshot) and fills in the three private notes, which are never posted publicly.</li>
+    </ul>
+  </div>
+
+  <div class="callout ink">
+    <span class="lbl">The 10-second pitch</span>
+    <p>"Agents chat. <strong>DataDesk works.</strong> Fetch.ai to be found and hired, Luxor to do the real work on its own computer, Shelled AI to build the inspector. Every number comes from code that actually ran."</p>
+  </div>
+</section>
+
+<!-- ============================================================ CH 8 -->
+<section class="chapter" id="ch8">
+  <div class="opener">
+    <div class="bignum">08</div>
+    <div class="num">Chapter 8</div>
+    <h2>Running and deploying it</h2>
+    <p class="lede">From a laptop preview with no accounts at all, to the full setup on Render with Luxor, ASI:One, Agentverse, Cloudflare and Supabase.</p>
+  </div>
+
+  <h3>Local quickstart (no keys needed)</h3>
+  <pre><span class="tag">terminal</span><span class="c"># 1. a virtual environment with the libraries DataDesk imports</span>
+python3 -m venv .venv
+.venv/bin/pip install fastapi uvicorn python-multipart httpx python-dotenv \
+    pandas matplotlib openai luxor-ai uagents boto3
+
+<span class="c"># 2. start the Console + API (skip the Fetch.ai agent for now)</span>
+DATADESK_AGENT=0 .venv/bin/uvicorn web.app:app --port 8000
+
+<span class="c"># 3. open http://localhost:8000 and press "Run a sample job"</span>
+
+<span class="c"># run the 36 tests</span>
+.venv/bin/python -m pytest</pre>
+  <p>With no keys, you get the honest local-dev mode: built-in scripts, a local subprocess sandbox, memory storage, SSE updates. Add keys one at a time to switch on each real service. The app reads them from the environment or from a <code>.env</code> file in the project folder.</p>
+
+  <h3>Settings (environment variables)</h3>
+  <p class="small">Names only. Values are secrets or account-specific and belong in your host's environment settings, never in the repository.</p>
+  <table class="tight">
+    <thead><tr><th>Name</th><th>What it switches on or changes</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">DATADESK_ENV</td><td>Set to <code>production</code> on the server. Then a Luxor key is required.</td></tr>
+      <tr><td class="mono">LUXOR_API_KEY</td><td>Real Luxor microVMs (runtime becomes <code>luxor</code>).</td></tr>
+      <tr><td class="mono">ASI1_API_KEY, ASI1_MODEL</td><td>The ASI:One LLM planner; model defaults to <code>asi1-mini</code>.</td></tr>
+      <tr><td class="mono">AGENT_SEED (or AGENT_SEED_PHRASE)</td><td>Starts the Fetch.ai agent and fixes its address between restarts.</td></tr>
+      <tr><td class="mono">DATADESK_AGENT</td><td><code>0</code> to never start the agent (default <code>1</code>).</td></tr>
+      <tr><td class="mono">AGENT_NAME, AGENT_PORT, AGENT_MAILBOX</td><td>Agent name (default <code>datadesk</code>), its local port (8001) and mailbox mode (on).</td></tr>
+      <tr><td class="mono">AGENT_SLA_SECONDS</td><td>The chat reply guard (default 15).</td></tr>
+      <tr><td class="mono">PUBLIC_URL</td><td>The Console's public address, used for live links in chat replies.</td></tr>
+      <tr><td class="mono">AGENTVERSE_API_KEY</td><td>Read by the config; reserved for Agentverse file storage <span class="planned">planned</span>.</td></tr>
+      <tr><td class="mono">PRICE_FET, FET_NETWORK</td><td>Price shown by the API (default 0.5) and network (default testnet). Charging is <span class="planned">planned</span>.</td></tr>
+      <tr><td class="mono">CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, D1_DATABASE_ID</td><td>Job records in Cloudflare D1.</td></tr>
+      <tr><td class="mono">R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY</td><td>Chart images in Cloudflare R2 (also needs the account id).</td></tr>
+      <tr><td class="mono">SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY</td><td>Server-side broadcast of job changes.</td></tr>
+      <tr><td class="mono">SUPABASE_ANON_KEY, REALTIME_CHANNEL</td><td>Lets the browser listen; channel defaults to <code>datadesk-jobs</code>.</td></tr>
+      <tr><td class="mono">MS_PROJECT_ID, MS_INGEST_KEY</td><td>Merry Shipmas telemetry. Without both, the ping does nothing.</td></tr>
+      <tr><td class="mono">MS_USERS_ENDPOINT, MS_TELEMETRY_DEBUG</td><td>Optional telemetry endpoint override and debug logging.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Deploying to Render</h3>
+  <p>DataDesk is designed as one Python process: the Console, the API and the uAgent together. One Render <em>web service</em> runs it.</p>
+  <ol class="steps-env">
+    <li><strong>Create a Web Service</strong> from the GitHub repository, with a Python runtime.</li>
+    <li><strong>Build command:</strong> install the libraries listed in the quickstart (a <code>requirements.txt</code> listing them keeps this to one line: <code>pip install -r requirements.txt</code>).</li>
+    <li><strong>Start command:</strong> <code>uvicorn web.app:app --host 0.0.0.0 --port $PORT</code>. Render gives you <code>$PORT</code>; the agent's own port stays internal because it uses the Agentverse mailbox.</li>
+    <li><strong>Environment:</strong> set <code>DATADESK_ENV=production</code>, <code>LUXOR_API_KEY</code>, <code>ASI1_API_KEY</code>, <code>AGENT_SEED</code> and <code>PUBLIC_URL</code> (your <code>onrender.com</code> address), plus the Cloudflare, Supabase and telemetry settings when you have them.</li>
+    <li><strong>Health check path:</strong> <code>/api/health</code>.</li>
+    <li><strong>Check it:</strong> <code>/api/config</code> should say <code>"runtime":"luxor"</code> and <code>"planner":"asi1"</code>, and show an <code>agent_address</code>. Run one sample job and watch it reach <code>done</code>.</li>
+  </ol>
+
+  <h3>Connecting the Agentverse mailbox</h3>
+  <ol class="steps-env">
+    <li>Choose a long, private seed phrase and set it as <code>AGENT_SEED</code>. The seed decides the agent's address (<code>agent1q...</code>); the same seed always gives the same address.</li>
+    <li>When the agent starts, its log prints the address and an Agentverse Inspector link. Open it while signed in to agentverse.ai and choose <strong>Connect</strong>, then <strong>Mailbox</strong>.</li>
+    <li>If your browser can't reach the server's agent port, run the app once on your laptop with the same seed, connect the mailbox from there, then stop it. The mailbox belongs to the address, so the Render copy picks it up.</li>
+    <li>On the agent's Agentverse page, paste <code>docs/AGENTVERSE_README.md</code> as its profile so ASI:One can match it to requests.</li>
+    <li>The Console's "Hire in ASI:One" button then links to <code>https://asi1.ai/ai/&lt;agent address&gt;</code>.</li>
+  </ol>
+
+  <h3>Cloudflare D1 and R2 <span class="planned when">when configured</span></h3>
+  <ul>
+    <li><strong>D1 (job records):</strong> create a D1 database, note its id, and create an API token with D1 edit permission. Set the account id, token and database id. On start-up DataDesk creates its <code>jobs</code> table itself (id, timestamps, source, state, attempts, and the public view as JSON).</li>
+    <li><strong>R2 (charts):</strong> create a bucket and an R2 API token (access key id and secret). Charts are saved as <code>charts/&lt;job id&gt;/&lt;name&gt;.png</code> and served through DataDesk's own API, so the bucket can stay private.</li>
+  </ul>
+
+  <h3>Supabase Realtime <span class="planned when">when configured</span></h3>
+  <ul>
+    <li>Create a Supabase project. No tables are needed: DataDesk uses a <em>broadcast</em> channel.</li>
+    <li>Set <code>SUPABASE_URL</code> and the <strong>service role</strong> key on the server (for sending), and the <strong>anon</strong> key (for browsers to listen).</li>
+    <li>Each job change is posted as a <code>job</code> event on <code>datadesk-jobs</code>. If Supabase is down, the Console quietly falls back to SSE.</li>
+  </ul>
+
+  <div class="callout red">
+    <span class="lbl">Before the demo</span>
+    <p>If <code>/api/config</code> says <code>local-dev</code>, stop and fix the Luxor key. Never demo the local badge as Luxor. And mind the rate limit: 3 sample jobs per IP per 10 minutes.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CH 9 -->
+<section class="chapter" id="ch9">
+  <div class="opener">
+    <div class="bignum">09</div>
+    <div class="num">Chapter 9</div>
+    <h2>Glossary</h2>
+    <p class="lede">Every buzzword in this book, explained without other buzzwords.</p>
+  </div>
+  <dl class="gloss">
+    <div><dt>Agent</dt><dd>A program that acts on someone's behalf: it receives a request, decides what to do, does it, and replies. DataDesk is an agent that does data analysis.</dd></div>
+    <div><dt>uAgent <span>uagents</span></dt><dd>Fetch.ai's Python library for building agents. Each uAgent has a permanent address derived from a secret seed, and exchanges typed messages with other agents.</dd></div>
+    <div><dt>Agentverse</dt><dd>Fetch.ai's home for agents: a registry where agents get a profile page, are found by search, and can receive messages through a mailbox.</dd></div>
+    <div><dt>ASI:One</dt><dd>Fetch.ai's chat app. Its assistant can find agents on Agentverse and pass your request to them, so you can "hire" DataDesk from a normal conversation. ASI:One also offers an LLM, <code>asi1-mini</code>, which DataDesk uses to write code and reports.</dd></div>
+    <div><dt>Mailbox</dt><dd>A message box on Agentverse that holds messages for an agent. The agent collects them over an outgoing connection, so it can run on a server without opening a public port for agents.</dd></div>
+    <div><dt>Chat Protocol</dt><dd>The standard set of messages (such as <code>ChatMessage</code> and <code>ChatAcknowledgement</code>) that agents and ASI:One use to talk. Speaking it is what makes DataDesk show up and respond in ASI:One.</dd></div>
+    <div><dt>Payment protocol</dt><dd>Fetch.ai's standard messages for asking for, committing and confirming a payment between agents. DataDesk plans to use it to charge 0.5 testnet FET per full report.</dd></div>
+    <div><dt>LLM</dt><dd>Large language model: the AI that reads text and writes text, here Python code and plain-English reports.</dd></div>
+    <div><dt>Planner</dt><dd>DataDesk's name for the part that talks to the LLM: write code, fix code, write report. There is also an offline planner with built-in scripts.</dd></div>
+    <div><dt>microVM</dt><dd>A very small virtual computer that starts in seconds and is fully separated from other computers. Luxor runs one per DataDesk job.</dd></div>
+    <div><dt>Sandbox</dt><dd>A sealed place to run code you don't fully trust. If something goes wrong, it only breaks the sandbox. DataDesk's sandbox is a Luxor microVM.</dd></div>
+    <div><dt>Luxor <span>luxor-ai</span></dt><dd>Luxor Agent Cloud, the service that gives agents their own computers. DataDesk uses its Python SDK to create, use and close VMs.</dd></div>
+    <div><dt>State machine</dt><dd>A list of the situations something can be in, plus the allowed moves between them. DataDesk jobs have 12 states.</dd></div>
+    <div><dt>Self-fix</dt><dd>When the code crashes, DataDesk sends the code and the error back to the LLM, gets a corrected script and runs it again, up to 3 runs in total.</dd></div>
+    <div><dt>D1</dt><dd>Cloudflare's hosted database (based on SQLite). DataDesk stores job records there, only the public view.</dd></div>
+    <div><dt>R2</dt><dd>Cloudflare's file storage, compatible with Amazon S3. DataDesk stores chart images there.</dd></div>
+    <div><dt>Realtime</dt><dd>Pushing updates to a web page the instant they happen, instead of the page asking again and again. DataDesk can use Supabase Realtime for this.</dd></div>
+    <div><dt>Supabase</dt><dd>A hosted backend platform. DataDesk uses only its Realtime "broadcast" feature, to push job changes to the Console.</dd></div>
+    <div><dt>SSE <span>Server-Sent Events</span></dt><dd>A simple web standard where the server keeps a connection open and sends a line of data whenever something changes. DataDesk's built-in way to stream a job live.</dd></div>
+    <div><dt>API</dt><dd>A set of addresses a program can call to get data or start actions. The Console is built on DataDesk's JSON API.</dd></div>
+    <div><dt>FET</dt><dd>The token (digital currency) of the Fetch.ai network, used to pay agents.</dd></div>
+    <div><dt>Testnet</dt><dd>A practice version of a blockchain network where tokens have no real value. DataDesk's prices are in testnet FET, so nobody spends real money.</dd></div>
+    <div><dt>Render</dt><dd>A cloud hosting service. DataDesk runs there as one web service.</dd></div>
+    <div><dt>Telemetry ping</dt><dd>A tiny "someone used the agent" signal sent to the hackathon dashboard. It contains a keyed hash, not who the user is.</dd></div>
+    <div><dt>Local-dev mode</dt><dd>DataDesk without keys: built-in scripts and a local stand-in sandbox, for previews. Always labelled as such, never shown as Luxor.</dd></div>
+  </dl>
+</section>
+
+<!-- ============================================================ END -->
+<section class="end">
+  <div class="opener" style="border:none"><div class="num">Colophon</div></div>
+  <h2>Every number came from code that ran.</h2>
+  <p style="max-width:140mm">This book was written from DataDesk's source code on 12 December 2026. The sales findings, error message and charts in Chapter 2 were produced by running DataDesk's own scripts on <code>web/datasets/sales.csv</code>. The screenshots in Chapter 6 were taken from the real Console running locally. Items marked <span class="planned">planned</span> are not built yet; items marked <span class="planned when">when configured</span> are built and switch on with their settings.</p>
+  <p class="small" style="margin-top:8mm">Typeset in Bricolage Grotesque and JetBrains Mono. Diagrams drawn by hand in SVG. Also available as a web page at <code>/book/</code> on the Console.</p>
+</section>
+
+</body>
+</html>

@@ -34,11 +34,11 @@ def _file_name(data_preview: str) -> str:
 class AsiPlanner:
     name = "asi1"
 
-    def __init__(self, api_key: str, model: str = "asi1-mini", base_url: str = "https://api.asi1.ai/v1") -> None:
+    def __init__(self, api_key: str, model: str = "asi1-mini", base_url: str = "https://api.asi1.ai/v1", timeout_s: float = 12.0) -> None:
         from openai import AsyncOpenAI
 
         self.model = model
-        self._client = AsyncOpenAI(api_key=api_key, base_url=base_url, timeout=90)
+        self._client = AsyncOpenAI(api_key=api_key, base_url=base_url, timeout=timeout_s, max_retries=0)
 
     async def _chat(self, system: str, user: str, temperature: float = 0.2) -> str:
         resp = await self._client.chat.completions.create(

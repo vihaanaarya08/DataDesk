@@ -38,6 +38,8 @@ class Settings:
     supabase_service_key: str | None
     realtime_channel: str
     public_url: str | None
+    warm_sandboxes: int = 1
+    llm_timeout_s: float = 12.0
 
     @property
     def is_production(self) -> bool:
@@ -83,4 +85,6 @@ def load() -> Settings:
         supabase_service_key=_get("SUPABASE_SERVICE_ROLE_KEY"),
         realtime_channel=_get("REALTIME_CHANNEL") or "datadesk-jobs",
         public_url=_get("PUBLIC_URL"),
+        warm_sandboxes=int(_get("WARM_SANDBOXES") or "1"),
+        llm_timeout_s=float(_get("LLM_TIMEOUT_SECONDS") or "12"),
     )

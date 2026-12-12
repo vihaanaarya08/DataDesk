@@ -100,6 +100,7 @@ def test_upload_is_private_and_validated(client):
     _wait_done(client, job_id)
     assert job_id not in [j["id"] for j in client.get("/api/jobs").json()["jobs"]]
     assert client.get(f"/api/jobs/{job_id}").status_code == 200  # reachable via its own link
+    assert client.app.state.hub.store.get(job_id) is None  # never persisted
 
     bad_type = client.post("/api/demo-jobs/upload", files={"file": ("a.exe", b"MZ", "application/octet-stream")},
                            data={"question": "Summarise this"})
