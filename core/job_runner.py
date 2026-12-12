@@ -127,9 +127,9 @@ class JobRunner:
             self._set(job, JobState.DONE)
         except (TimeoutError, asyncio.CancelledError):
             raise
-        except Exception:  # any crash -> FAILED with a generic public reason; details only in server logs
+        except Exception as exc:  # any crash -> FAILED; only the error class is public, details stay in server logs
             log.exception("job %s crashed", job.id)
-            self._fail(job, "Something went wrong on our side. Please try again.")
+            self._fail(job, f"Something went wrong on our side ({type(exc).__name__} during {job.state.value}). Please try again.")
         finally:
             if sandbox is not None:
                 try:
