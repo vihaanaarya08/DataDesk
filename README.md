@@ -45,8 +45,23 @@ a "Local dev mode, not Luxor" badge.
 
 1. Push this repo to GitHub.
 2. In Render: **New → Blueprint**, pick the repo (it reads `render.yaml`).
-3. Fill in the secret env vars (`AGENT_SEED`, `LUXOR_API_KEY`, `PUBLIC_URL`, ...).
-4. Open the agent's inspector link from the logs and click **Connect → Mailbox** on Agentverse.
+3. Fill in the secret env vars:
+
+   | Variable | Value |
+   |---|---|
+   | `AGENT_SEED` | A long random phrase. Keep it forever: it fixes the agent's address and wallet. |
+   | `LUXOR_API_KEY` | Your Luxor key (required in production; the app refuses to start without it). |
+   | `PUBLIC_URL` | The Render URL, e.g. `https://datadesk.onrender.com` |
+   | `ASI1_API_KEY` | ASI:One key (without it the built-in analysis scripts are used) |
+   | `MS_PROJECT_ID`, `MS_INGEST_KEY` | From your Merry Shipmas project page |
+   | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `D1_DATABASE_ID` | Token needs **D1 Edit** permission |
+   | `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Optional: chart storage for sample jobs |
+
+4. Check `https://<your-app>/api/health` returns 200 and run a sample job on the Console. The badge should say **Luxor**.
+5. Open the agent's inspector link from the logs and click **Connect → Mailbox** on Agentverse. Paste
+   `docs/AGENTVERSE_README.md` into the agent's profile.
+6. **Fund the agent's wallet for refunds.** The logs print the wallet address (`fetch1...`). Send it a little
+   testnet FET from the Dorado faucet so it can pay gas when it returns FET for a failed paid job.
 
 ## Repo map
 
@@ -57,7 +72,8 @@ a "Local dev mode, not Luxor" badge.
 | `core/sandbox.py` | Luxor microVM wrapper |
 | `core/planner.py` | ASI:One LLM prompts (and the offline planner) |
 | `core/store.py`, `core/charts.py`, `core/realtime.py` | Cloudflare D1, R2 and Supabase Realtime |
-| `protocols/agent_factory.py` | Fetch.ai uAgent: chat protocol, SLA guard, telemetry |
+| `protocols/agent_factory.py` | Fetch.ai uAgent: chat + payment protocols, SLA guard, telemetry |
+| `core/payments.py` | Verifies FET payments on the Dorado ledger and records payers for refunds |
 | `web/app.py` | FastAPI: Console, JSON API, SSE, and starts the agent |
 | `web/static/` | The Console UI |
 | `web/datasets/` | Sample datasets with planted stories |

@@ -246,6 +246,7 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         agent = build_agent(settings, runner, hub, planner, tasks)
         app.state.agent_address = agent.address
         app.state.agent_wallet = str(agent.wallet.address())
+        log.info("agent %s wallet %s (fund it with testnet FET so refunds can pay gas)", agent.address, app.state.agent_wallet)
 
         async def supervised() -> None:
             try:
