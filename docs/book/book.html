@@ -237,13 +237,13 @@ table.tight td { padding: 1.4mm 2mm; }
   <ol class="toc">
     <li><span class="n">01</span><span class="t">The one-minute version</span><span class="p" id="toc-p-1">3</span><span class="d">What DataDesk is, who it is for, the four-step story.</span></li>
     <li><span class="n">02</span><span class="t">A job's life</span><span class="p" id="toc-p-2">5</span><span class="d">"Why did revenue drop in March?" followed step by step, including the moment it fixes its own bug.</span></li>
-    <li><span class="n">03</span><span class="t">The architecture</span><span class="p" id="toc-p-3">11</span><span class="d">The boxes and arrows, and a map of every file in the repository.</span></li>
-    <li><span class="n">04</span><span class="t">The state machine</span><span class="p" id="toc-p-4">14</span><span class="d">The 12 states every job moves through, and why the Console shows them.</span></li>
-    <li><span class="n">05</span><span class="t">Safety and privacy</span><span class="p" id="toc-p-5">17</span><span class="d">Where code runs, the limits, what is stored and what never is.</span></li>
-    <li><span class="n">06</span><span class="t">The Console</span><span class="p" id="toc-p-6">19</span><span class="d">A guided tour of the public web dashboard, with real screenshots.</span></li>
-    <li><span class="n">07</span><span class="t">How the prizes are won</span><span class="p" id="toc-p-7">25</span><span class="d">Fetch.ai, Luxor and Shelled AI, mapped to what judges test.</span></li>
-    <li><span class="n">08</span><span class="t">Running and deploying it</span><span class="p" id="toc-p-8">27</span><span class="d">Local quickstart, settings, the Render Blueprint, Agentverse and Cloudflare.</span></li>
-    <li><span class="n">09</span><span class="t">Glossary</span><span class="p" id="toc-p-9">30</span><span class="d">Every buzzword in this book, in plain words.</span></li>
+    <li><span class="n">03</span><span class="t">The architecture</span><span class="p" id="toc-p-3">12</span><span class="d">The boxes and arrows, and a map of every file in the repository.</span></li>
+    <li><span class="n">04</span><span class="t">The state machine</span><span class="p" id="toc-p-4">15</span><span class="d">The 12 states every job moves through, and why the Console shows them.</span></li>
+    <li><span class="n">05</span><span class="t">Safety and privacy</span><span class="p" id="toc-p-5">18</span><span class="d">Where code runs, the limits, what is stored and what never is.</span></li>
+    <li><span class="n">06</span><span class="t">The Console</span><span class="p" id="toc-p-6">21</span><span class="d">A guided tour of the public web dashboard, with real screenshots.</span></li>
+    <li><span class="n">07</span><span class="t">How the prizes are won</span><span class="p" id="toc-p-7">27</span><span class="d">Fetch.ai, Luxor and Shelled AI, mapped to what judges test.</span></li>
+    <li><span class="n">08</span><span class="t">Running and deploying it</span><span class="p" id="toc-p-8">29</span><span class="d">Local quickstart, settings, the Render Blueprint, Agentverse and Cloudflare.</span></li>
+    <li><span class="n">09</span><span class="t">Glossary</span><span class="p" id="toc-p-9">32</span><span class="d">Every buzzword in this book, in plain words.</span></li>
   </ol>
   <div class="howto">
     <div><b>Reading it in a hurry?</b>Chapter 1 and the first two pages of Chapter 2 tell the whole story. Chapter 7 is for judges.</div>
@@ -341,7 +341,7 @@ table.tight td { padding: 1.4mm 2mm; }
   <h3>The story in one sentence each</h3>
   <ol>
     <li><strong>Found.</strong> DataDesk is a Fetch.ai agent that speaks the Chat Protocol, so ASI:One can list it and send it messages.</li>
-    <li><strong>Hired.</strong> Your first job is free. Full reports are planned to cost 0.5 testnet FET through the Fetch.ai payment protocol <span class="planned">planned</span>.</li>
+    <li><strong>Hired.</strong> Your first job is free. After that a full report costs 0.5 testnet FET through the Fetch.ai payment protocol, checked on the Dorado ledger before any work starts <span class="planned live">works today</span>.</li>
     <li><strong>Working.</strong> Each job gets a fresh Luxor microVM (a tiny, isolated Linux computer). The AI's code runs only there, never on DataDesk's own server.</li>
     <li><strong>Shown.</strong> Every step is visible live on the Console, as a 12-state timeline.</li>
   </ol>
@@ -350,7 +350,7 @@ table.tight td { padding: 1.4mm 2mm; }
     <span class="lbl">Honest status, 12 December 2026</span>
     <p><strong>Works today:</strong> the Console and its API, the job runner with self-fixing, the 12-state machine, the Luxor sandbox wrapper, the ASI:One LLM planner, the Fetch.ai chat agent, and live updates over SSE (with polling as a fallback). 36 automated tests pass. The Cloudflare D1 database <code>datadesk</code> is created, with its <code>jobs</code> table, and was checked with a real write-and-read round trip.</p>
     <p><strong>In progress:</strong> deploying to Render (ready as a Blueprint, waiting for the GitHub link). Luxor gets verified on the live deploy, because this development sandbox's network can't reach Luxor's API. Cloudflare R2 for chart images is being enabled. Without keys, DataDesk runs in an honest <em>local-dev</em> mode with built-in scripts, and says so on screen.</p>
-    <p><strong>Not built yet:</strong> charging 0.5 FET via the payment protocol, refunds, and file attachments from ASI:One (today you name a sample dataset or paste an https link to a CSV). Supabase Realtime is supported by the code but optional and not configured.</p>
+    <p><strong>Not built yet:</strong> file attachments from ASI:One (today you name a sample dataset or paste an https link to a CSV). Supabase Realtime is supported by the code but optional and not configured.</p>
   </div>
 </section>
 
@@ -555,9 +555,9 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
     <li><strong>Acknowledge at once.</strong> Every incoming <code>ChatMessage</code> gets a <code>ChatAcknowledgement</code> before anything else happens.</li>
     <li><strong>Count the user, privately.</strong> For messages with real text, a telemetry ping from the official Merry Shipmas starter (<code>fetch_users_ping.py</code>) sends a keyed hash of the sender, never the address itself. It runs in the background and can never block the reply.</li>
     <li><strong>Find the data.</strong> If the message contains an https link ending in <code>.csv</code> or <code>.tsv</code> (or a Google Sheets style <code>output=csv</code> link), the agent downloads it with strict guards. Otherwise it looks for keywords ("sales", "revenue", "churn", "CSAT"...) and uses the matching sample dataset. If neither is there, it replies with a short help message and three example questions.</li>
-    <li><strong>Record the price steps.</strong> The job is created and moved through <code>quoted</code>, <code>awaiting_payment</code> and <code>paid</code> with the notes "launch week: free", "waived" and "free job". Every job is free in the current code; charging 0.5 testnet FET with the payment protocol, with the first job free, is <span class="planned">planned</span>.</li>
+    <li><strong>Price the job.</strong> A sender's first job is free: it moves straight through <code>quoted</code>, <code>awaiting_payment</code> and <code>paid</code> ("free first job"). Later jobs stop at <code>awaiting_payment</code>: DataDesk sends a <code>RequestPayment</code> for 0.5 FET to its own wallet. When the user's wallet answers with <code>CommitPayment</code>, DataDesk looks the transaction up on the Dorado testnet ledger and checks it succeeded, paid at least 0.5 FET to DataDesk's wallet, is under an hour old and has not been used for another job. Only then does it send <code>CompletePayment</code> and start the run; otherwise it sends <code>CancelPayment</code> with the reason. If the user declines, the job is <code>cancelled</code>.</li>
     <li><strong>Run, under the 15-second guard</strong>, exactly as in Steps 2 to 8.</li>
-    <li><strong>Reply with the report</strong>, a note if it fixed its own error, a link to the job's page on the Console, and a one-line footer with the job id, runtime, attempts and time taken. It also lists a link to each chart. Job ids are random 48-bit numbers, so these links work like unlisted links: only someone who has the reply can open them.</li>
+    <li><strong>Reply with the report</strong>, a note if it fixed its own error, a link to the job's page on the Console, and a one-line footer with the job id, runtime, attempts and time taken. It also lists a link to each chart. Jobs hired through ASI:One are private: they have no public run page, and each chart link carries a secret share token (128 random bits) on top of a 96-bit job id, so only someone who has the reply can open them. Links and images are stripped from the model's report text before it is sent, so a hostile CSV cannot plant links in the reply. If a paid job fails, DataDesk sends the FET back to the payer on-chain and the job moves to <code>refunded</code>.</li>
   </ol>
 </section>
 
@@ -721,7 +721,7 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
   </div>
   <div class="callout">
     <span class="lbl">Good to know</span>
-    <p><code>prompts/scope.md</code> (the "is this a valid job, and how big?" check) is written and ready for the quoting step that comes with the payment protocol <span class="planned">planned</span>; the current agent does not call it yet.</p>
+    <p><code>prompts/scope.md</code> (the "is this a valid job, and how big?" check) is written but not called yet: today every job has the same flat price.</p>
   </div>
 </section>
 
@@ -813,8 +813,8 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
       <tr><td class="mono">reporting</td><td>The code worked; the report is being written.</td><td class="mono">done, failed</td></tr>
       <tr><td class="mono">done</td><td>Report and charts are ready. The end.</td><td class="mono">(none)</td></tr>
       <tr><td class="mono">failed</td><td>Something went wrong; the note says what. The user is told.</td><td class="mono">refunded (only if paid)</td></tr>
-      <tr><td class="mono">refunded</td><td>A paid job failed and the money went back. <span class="planned">planned</span></td><td class="mono">(none)</td></tr>
-      <tr><td class="mono">cancelled</td><td>Stopped before any work started. <span class="planned">planned</span></td><td class="mono">(none)</td></tr>
+      <tr><td class="mono">refunded</td><td>A paid job failed and the FET was sent back to the payer on-chain. <span class="planned live">works today</span></td><td class="mono">(none)</td></tr>
+      <tr><td class="mono">cancelled</td><td>Stopped before any work started, e.g. the user declined the payment. <span class="planned live">works today</span></td><td class="mono">(none)</td></tr>
     </tbody>
   </table>
 
@@ -835,7 +835,7 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
     </div>
     <div>
       <h4>For the builder</h4>
-      <p>Bugs show up as illegal moves instead of silent weirdness, and the tests can check every rule (see <code>tests/test_states.py</code>). The <code>refunded</code> and <code>cancelled</code> states are already in the rulebook, ready for the payment protocol.</p>
+      <p>Bugs show up as illegal moves instead of silent weirdness, and the tests can check every rule (see <code>tests/test_states.py</code>). The <code>refunded</code> and <code>cancelled</code> states are used by the payment flow.</p>
     </div>
   </div>
   <div class="callout mint">
@@ -932,7 +932,7 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
       <ul>
         <li>For every sample and ASI:One job (never uploads): id, source, state, timestamps, notes, attempt count, runtime, sandbox id, chart names.</li>
         <li>For Console sample jobs only: the question, dataset name, code, output, last error and report, so anyone can inspect them.</li>
-        <li>Chart PNGs, in R2 once it is enabled (in memory until then).</li>
+        <li>Chart PNGs of Console sample jobs, in R2 once it is enabled (in memory until then). ASI:One charts stay in server memory only.</li>
       </ul>
     </div>
     <div class="callout red" style="margin-top:0">
@@ -947,8 +947,18 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
   </div>
   <div class="callout">
     <span class="lbl">Uploads and chart links</span>
-    <p><strong>Console uploads</strong> are never written to the database or broadcast. They live only in server memory, stay out of the feed, and open only via their own <code>/job/&lt;id&gt;</code> link. <strong>Chart images</strong> are served for any job; job ids are random 48-bit numbers, so a chart URL works like an unlisted link.</p>
+    <p><strong>Console uploads</strong> are never written to the database or broadcast. They live only in server memory, stay out of the feed, and open only via their own <code>/job/&lt;id&gt;</code> link. <strong>Chart images</strong> of public sample jobs are open to anyone. Charts of ASI:One jobs need the job's secret share token, are kept only in server memory and never reach R2, and their public record holds no chart names. Job ids are random 96-bit numbers.</p>
   </div>
+
+  <h3>Safety guards</h3>
+  <ul>
+    <li><strong>Links you paste.</strong> DataDesk only downloads https links on the standard port, checks that every address the host name resolves to is public (no private, loopback or cloud-metadata addresses), does not follow redirects, and stops at 20 MB.</li>
+    <li><strong>The sandbox's network.</strong> The Luxor VM accepts no inbound connections and can only reach the Python package index, so code written by the model cannot send your data anywhere.</li>
+    <li><strong>Time limits.</strong> Each run gets 60 seconds and each whole job 240 seconds. If a job is cancelled or crashes, the VM is still closed.</li>
+    <li><strong>Fair use.</strong> Each ASI:One sender can start 6 jobs per 10 minutes, the Console limits each visitor, and at most 4 jobs run at once; a repeated message never starts a second sandbox.</li>
+    <li><strong>Browser headers.</strong> A strict Content-Security-Policy (no inline scripts), no framing, and HSTS in production.</li>
+    <li><strong>Payments.</strong> Each transaction can pay for exactly one job, must be under an hour old, and must send enough FET to DataDesk's own wallet.</li>
+  </ul>
 
   <h3>Secrets</h3>
   <ul>
@@ -1068,7 +1078,7 @@ Online revenue Feb-&gt;Mar: +23.3%; Store: -36.4%
       <li>The official Merry Shipmas telemetry ping (hashed sender) on every real message, so usage shows on the hackathon dashboard.</li>
       <li>A clear job and a clear result: a report built only from numbers the code printed, with a link to watch the run.</li>
       <li>An Agentverse profile README (<code>docs/AGENTVERSE_README.md</code>) with tags, example requests, pricing, privacy and limits, written for ASI:One search.</li>
-      <li class="p">Paid hiring: 0.5 testnet FET per full report via the Fetch.ai payment protocol, first job free, refunds for failed paid jobs <span class="planned">planned</span>. The quote and payment states already exist in the state machine.</li>
+      <li class="p">Paid hiring: 0.5 testnet FET per full report via the Fetch.ai payment protocol, first job free, verified on the Dorado ledger, with on-chain refunds for failed paid jobs <span class="planned live">works today</span>.</li>
     </ul>
     <p class="small" style="margin-top:2mm"><b>Judge test:</b> search ASI:One for "analyse my sales data", ask "Why did revenue drop in March?", get an acknowledgement at once and a report with the 17.4% drop and the West Electronics stockout.</p>
   </div>
@@ -1141,10 +1151,10 @@ make address</pre>
       <tr><td class="mono">DATADESK_AGENT</td><td><code>0</code> to never start the agent (default <code>1</code>).</td></tr>
       <tr><td class="mono">AGENT_NAME, AGENT_PORT, AGENT_MAILBOX</td><td>Agent name (default <code>datadesk</code>), its local port (8001) and mailbox mode (on).</td></tr>
       <tr><td class="mono">AGENT_SLA_SECONDS</td><td>The chat reply guard (default 15).</td></tr>
-      <tr><td class="mono">LLM_TIMEOUT_SECONDS</td><td>Listed in <code>.env.example</code> and <code>render.yaml</code> (12) as a time limit for LLM calls.</td></tr>
+      <tr><td class="mono">LLM_TIMEOUT_SECONDS</td><td>Time limit for each ASI:One call, in seconds (default 12). Calls are not retried, so a slow model fails fast instead of blowing the 20-second reply budget.</td></tr>
       <tr><td class="mono">PUBLIC_URL</td><td>The Console's public address, used for live links in chat replies.</td></tr>
       <tr><td class="mono">AGENTVERSE_API_KEY</td><td>Read by the config; reserved for Agentverse file storage <span class="planned">planned</span>.</td></tr>
-      <tr><td class="mono">PRICE_FET, FET_NETWORK</td><td>Price shown by the API (default 0.5) and network (default testnet). Charging is <span class="planned">planned</span>.</td></tr>
+      <tr><td class="mono">PRICE_FET, FET_NETWORK</td><td>Price charged per paid job (default 0.5) and the ledger used to verify payments and send refunds (default testnet).</td></tr>
       <tr><td class="mono">CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN, D1_DATABASE_ID</td><td>Job records in Cloudflare D1 (database <code>datadesk</code>, created).</td></tr>
       <tr><td class="mono">R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY</td><td>Chart images in Cloudflare R2 (also needs the account id). Being enabled.</td></tr>
       <tr><td class="mono">SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY, REALTIME_CHANNEL</td><td>Optional Supabase Realtime (not configured; leave empty).</td></tr>
