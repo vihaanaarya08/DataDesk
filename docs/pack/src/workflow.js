@@ -26,7 +26,7 @@ function stateDiagram() {
   b += arrow([[570, 187], [507, 187]]);
   b += arrow([[385, 187], [317, 187]]);
   b += arrow([[625, 204], [625, 288]], { label: 'code error', lx: 618, ly: 250, anchor: 'end' });
-  b += arrow([[700, 288], [700, 206]], { label: 'fixed code, retry', lx: 707, ly: 250, anchor: 'start' });
+  b += arrow([[700, 288], [700, 206]], { label: 'retry', lx: 707, ly: 250, anchor: 'start' });
   // demo shortcut
   b += arrow([[70, 50], [70, 24], [657, 24], [657, 48]], { dashed: 1, grey: 1 });
   b += label(360, 19, 'demo jobs (Console) are free: received → sandbox_starting', 'middle', '#C9CCD4');
@@ -65,8 +65,8 @@ function sequence() {
     [2, 1, 'CompletePayment (else CancelPayment)'],
     [2, 3, 'run job (data + question)'],
     [3, 5, 'take warm VM or create · upload CSV'],
-    'LOOP',
     [3, 4, 'write pandas code (column names + few rows)'],
+    'LOOP',
     [3, 5, 'run analysis (≤ 60 s)'],
     [5, 3, 'stdout · error · chart PNGs', 'g'],
     [3, 4, 'on error: fix code with the error text'],
@@ -80,7 +80,7 @@ function sequence() {
     [1, 0, 'answer shown in chat', 'g'],
   ];
   let y = 46; let b = '';
-  const rowH = 22;
+  const rowH = 28;
   const total = msgs.length * rowH + 60;
   L.forEach((n, i) => {
     b += box(X[i] - 50, 6, 100, 28, n, '', { fs: 10, accent: i === 2 || i === 3 });
@@ -88,17 +88,19 @@ function sequence() {
   });
   let loopTop = 0;
   msgs.forEach((m) => {
-    if (m === 'LOOP') { loopTop = y - 8; y += 6; return; }
+    if (m === 'LOOP') { loopTop = y - 8; y += 22; return; }
     if (m === 'ENDLOOP') {
       b += `<rect x="${X[3] - 30}" y="${loopTop}" width="${X[5] - X[3] + 80}" height="${y - loopTop - 6}" rx="6" fill="none" stroke="#9A6B1E" stroke-dasharray="4 3"/>`;
-      b += text(X[3] - 24, loopTop + 11, 'loop · up to 3 attempts', { mono: 1, fs: 8.4, color: '#FFB547' });
+      b += text(X[3] - 24, loopTop + 10, 'loop · up to 3 attempts', { mono: 1, fs: 8.4, color: '#FFB547' });
       y += 6; return;
     }
     const [a, z, t, kind] = m;
     const dir = z > a ? 1 : -1;
     b += arrow([[X[a] + dir * 2, y], [X[z] - dir * 3, y]], { grey: kind === 'g', dashed: kind === 'd' || kind === 'g' });
     const lx = (X[a] + X[z]) / 2;
-    b += `<text x="${lx}" y="${y - 4}" text-anchor="middle" fill="#D2D4DA" font-size="8.4" font-family="${MONO}">${t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`;
+    const tw = t.length * 5.6 + 8;
+    b += `<rect x="${lx - tw / 2}" y="${y - 14}" width="${tw}" height="12" rx="2" fill="#101217"/>`;
+    b += `<text x="${lx}" y="${y - 4}" text-anchor="middle" fill="#D2D4DA" font-size="9.3" font-family="${MONO}">${t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`;
     y += rowH;
   });
   return svg(760, total + 4, b);
@@ -231,11 +233,11 @@ df["month"] = df["date"].dt.month
   pages.push({ label: 'F · TIMING & LIMITS', body: sec('F · TIMING &amp; LIMITS', 'Every number that bounds a job', 'Values from <code>render.yaml</code>, <code>core/job_runner.py</code>, <code>core/sandbox.py</code>, <code>core/pool.py</code>, <code>core/payments.py</code>, <code>web/app.py</code> and <code>protocols/agent_factory.py</code>.', 'F') +
     card(1, 'Core limits', table(['Limit', 'Value', 'Where', 'What happens at the limit'], [
       ['Reply SLA', '<strong>15 s</strong>', '<code>AGENT_SLA_SECONDS</code>', '"still crunching" + live link, then the report as a second message'],
-      ['LLM timeout', '<strong>12 s</strong>', '<code>LLM_TIMEOUT_SECONDS</code>', 'the call is abandoned and the job handles it as an error'],
-      ['Per run', '<strong>60 s</strong>', '<code>run_timeout_s</code>', 'run stops; counts as a failed attempt'],
-      ['Per job', '<strong>240 s</strong>', '<code>job_deadline_s</code>', 'job → <code>failed</code> with a note'],
+      ['LLM timeout', '<strong>12 s</strong>', '<code>LLM_TIMEOUT_SECONDS</code>', 'the LLM call times out'],
+      ['Per run', '<strong>60 s</strong>', '<code>run_timeout_s</code>', 'the run stops and counts as a failed attempt'],
+      ['Per job', '<strong>240 s</strong>', '<code>job_deadline_s</code>', '"Took longer than 240s, so I stopped it." → <code>failed</code>'],
       ['Attempts', '<strong>3</strong>', '<code>max_attempts</code>', '"Code still failing after 3 attempts." → <code>failed</code>'],
-      ['Concurrent jobs', '<strong>4</strong>', '<code>max_concurrent</code>', 'runner reports busy'],
+      ['Concurrent jobs', '<strong>4</strong>', '<code>max_concurrent</code>', 'further jobs wait for a free slot'],
       ['File size', '<strong>20 MB</strong>', '<code>max_file_bytes</code>, CSV links', 'download refused'],
     ])) +
     card(2, 'Supporting limits', table(['Limit', 'Value', 'Where'], [
@@ -251,7 +253,7 @@ df["month"] = df["date"].dt.month
       ['Payment', '≥ 0.5 FET · tx under 1 h old · not reused', '<code>core/payments.py</code>'],
       ['Recent jobs list', '30 newest', '<code>/api/jobs</code>'],
     ])) +
-    `<div class="g2">${card(3, 'Budget for one job', '<p>Worst case: 3 attempts × (LLM ≤ 12 s + run ≤ 60 s) plus VM start and report stays under the 240 s job deadline only if runs are short; the deadline is the hard stop.</p>')}${card(4, 'Tunable by env', '<p><code>AGENT_SLA_SECONDS</code>, <code>LLM_TIMEOUT_SECONDS</code>, <code>PRICE_FET</code>, <code>WARM_SANDBOXES</code> are read from the environment; the rest are constants in code.</p>')}</div>` });
+    `<div class="g2">${card(3, 'Also counted as an error', '<p>A script that runs but prints nothing ("Print the findings."), or an empty answer from the model, is treated like a crash: it uses an attempt and goes through <code>fixing</code>. The 240 s job deadline is the hard stop over everything.</p>')}${card(4, 'Tunable by env', '<p><code>AGENT_SLA_SECONDS</code>, <code>LLM_TIMEOUT_SECONDS</code>, <code>PRICE_FET</code>, <code>WARM_SANDBOXES</code> are read from the environment; the rest are constants in code.</p>')}</div>` });
 
   return doc('Workflow', 'DataDesk — Workflow', pages);
 };

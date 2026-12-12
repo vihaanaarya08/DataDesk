@@ -43,7 +43,7 @@ const prd = [
     <li>First job per sender is free; later jobs need ≥ 0.5 FET to the agent wallet, under 1 h old, tx not reused. A failed paid job is refunded.</li>
     <li>The Console runs a sample job without login and shows each state live; the runtime label never claims Luxor when the fallback ran.</li>
     <li>ASI:One users' questions, files, code and results never appear on the public Console.</li>
-    <li><code>make test</code> passes (61 tests).</li></ol>`) +
+    <li><code>make test</code> passes (75 tests).</li></ol>`) +
   card(8, 'Honest status (12 Dec 2026)', `<span class="pill ok">Live site + agent: running</span><span class="pill warn">Luxor: start-up fix shipped, not yet confirmed; jobs run on labelled fallback "local (Luxor unavailable)"</span><span class="pill warn">Payments + refunds: built and unit-tested, not yet exercised on testnet</span><span class="pill">Cloudflare D1: created, not switched on</span><span class="pill">Shelled slice: spec ready</span>`),
 ];
 
@@ -142,7 +142,7 @@ const arch = [
     ['Storage', 'In-memory store; Cloudflare D1 + R2 adapters', 'D1 created, not switched on; R2 optional (boto3)'],
     ['HTTP', 'httpx', 'CSV fetch with SSRF guard, ledger REST calls'],
     ['Front end', 'Static HTML / CSS / JS modules', 'No build step; live updates over Server-Sent Events'],
-    ['Tests', 'pytest', '61 tests · <code>make test</code>'],
+    ['Tests', 'pytest', '75 tests · <code>make test</code>'],
   ])),
   card(3, 'Request lifecycle', `<div class="g2" style="gap:2mm 6mm"><div><h4>Console sample job</h4><ol>
     <li><code>POST /api/demo-jobs</code> (or <code>/upload</code>) → rate limit (3 / IP / 10 min) → <code>Job.new(demo=True)</code>.</li>
@@ -277,7 +277,7 @@ const style = [
 
 // ---------------- 7. Testing ----------------
 const testing = [
-  sec('DOC 07 · TESTING', '61 tests, all offline', 'pytest suite under <code>tests/</code>. External services are faked, so the suite runs anywhere in seconds.', '07') +
+  sec('DOC 07 · TESTING', '75 tests, all offline', 'pytest suite under <code>tests/</code>. External services are faked, so the suite runs anywhere in seconds.', '07') +
   card(1, 'Suite map', table(['File', 'Tests', 'Area'], [
     ['<code>test_states.py</code>', '8', 'State machine: allowed and blocked transitions, demo shortcut, refund only when paid, public view'],
     ['<code>test_job_runner.py</code>', '8', 'Job runner loop: code → run → fix → report, attempt and time limits'],
@@ -286,7 +286,8 @@ const testing = [
     ['<code>test_api.py</code>', '10', 'HTTP API endpoints and validation'],
     ['<code>test_agent_helpers.py</code>', '15', 'Agent helpers: sample pick, CSV link find, public-host check, report formatting, rate limit, dedup'],
     ['<code>test_store.py</code>', '7', 'Job store (memory and D1)'],
-    ['<strong>Total</strong>', '<strong>61</strong>', ''],
+    ['<code>test_agent_flow.py</code>', '14', 'Agent end to end: chat, free job, payment request, verify, reject, refund, dedup, SLA'],
+    ['<strong>Total</strong>', '<strong>75</strong>', ''],
   ])) +
   `<div class="g2">` +
   card(2, 'How to run', `<pre><span class="c"># once</span>
@@ -330,7 +331,7 @@ const agents = [
     <li><strong>Small modules</strong>, typed, logging not print, named constants for limits.</li>
     <li><strong>Don't widen VM egress</strong> beyond PyPI or add inbound access.</li></ul></div>`) +
   `<div class="g2">` +
-  card(5, 'Validation checklist', `<ul><li><code>make test</code> passes (61+ tests).</li><li>New behaviour has a test that failed first.</li><li>No secrets in the diff; <code>render.yaml</code> secrets stay <code>sync: false</code>.</li><li><code>/api/health</code> OK locally (<code>make run</code>).</li><li>Console sample job reaches <code>done</code>; runtime badge correct.</li><li>Report numbers trace back to printed output.</li></ul>`) +
+  card(5, 'Validation checklist', `<ul><li><code>make test</code> passes (75+ tests).</li><li>New behaviour has a test that failed first.</li><li>No secrets in the diff; <code>render.yaml</code> secrets stay <code>sync: false</code>.</li><li><code>/api/health</code> OK locally (<code>make run</code>).</li><li>Console sample job reaches <code>done</code>; runtime badge correct.</li><li>Report numbers trace back to printed output.</li></ul>`) +
   card(6, 'Definition of done', `<ul><li>Behaviour matches <code>docs/API.md</code> and the state table.</li><li>Tests and reviews done; CRITICAL / HIGH issues fixed.</li><li>Docs updated in the same change.</li><li>Deployed via git push → Render, health check green.</li><li>Status claims in docs and demos stay honest.</li></ul>`) +
   `</div>` +
   card(7, 'Do not', `<span class="pill red">invent numbers in reports</span><span class="pill red">store ASI:One user data</span><span class="pill red">log secrets or full tx hashes</span><span class="pill red">add inline scripts (CSP)</span><span class="pill red">skip the refund path for failed paid jobs</span><span class="pill red">push without green tests</span>`),
@@ -343,7 +344,7 @@ const SECTIONS = [
   ['Security', 'Sandbox, privacy, SSRF, limits, payments, secrets', security],
   ['API', 'Endpoints, JobView, states, runtime modes, protocols', api],
   ['Code Style', 'Python 3.12, small typed modules, logging, immutability', style],
-  ['Testing', '61 pytest tests, suite map, how to run', testing],
+  ['Testing', '75 pytest tests, suite map, how to run', testing],
   ['AGENTS.md', 'Instructions for AI coding agents working in the repo', agents],
 ];
 
