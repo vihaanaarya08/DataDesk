@@ -129,3 +129,28 @@ def test_security_headers(client):
     h = client.get("/api/health").headers
     assert h["x-content-type-options"] == "nosniff"
     assert h["x-frame-options"] == "DENY"
+
+
+def test_luxor_failure_falls_back_to_labelled_local_run(monkeypatch):
+    import web.app as webapp
+
+    class BrokenPool:
+        def __init__(self, *a, **k): pass
+        def start(self, *a, **k): pass
+        def shutdown(self): pass
+        def take(self): raise RuntimeError("luxor down")
+
+    monkeypatch.setattr("core.pool.WarmPool", BrokenPool)
+    settings = _settings()
+    settings = settings.__class__(**{**settings.__dict__, "luxor_api_key": "x"})
+    from fastapi.testclient import TestClient
+    import time
+    with TestClient(webapp.build_app(settings)) as client:
+        jid = client.post("/api/demo-jobs", json={"dataset": "sales", "question": "Why did revenue drop?"}).json()["id"]
+        for _ in range(100):
+            job = client.get(f"/api/jobs/{jid}").json()
+            if job["terminal"] or job["state"] == "failed":
+                break
+            time.sleep(0.1)
+    assert job["state"] == "done"
+    assert job["runtime"] == "local (Luxor unavailable)"

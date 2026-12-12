@@ -95,6 +95,7 @@ class JobRunner:
             self._set(job, JobState.SANDBOX_STARTING)
             sandbox = await self._call(self.sandbox_factory)
             job.sandbox_id = getattr(sandbox, "id", "") or ""
+            job.runtime = getattr(sandbox, "runtime", "") or job.runtime
             await self._call(sandbox.upload, data_name, data)
 
             preview = f"File: {data_name}\n{_preview(data)}"

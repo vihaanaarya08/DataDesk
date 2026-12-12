@@ -50,6 +50,8 @@ class Sandbox(Protocol):
 class LuxorSandbox:
     """One fresh Luxor VM per job. Always call close()."""
 
+    runtime = "luxor"
+
     def __init__(self, cpu_cores: int = 2, memory_mb: int = 2048, max_minutes: int = 10) -> None:
         from luxor_ai import Sandbox as _LuxorSandbox  # imported lazily so tests need no key
 

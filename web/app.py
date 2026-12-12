@@ -201,7 +201,16 @@ def build_app(settings: config.Settings | None = None, runner_override: JobRunne
         pool = WarmPool(LuxorSandbox, size=settings.warm_sandboxes)
 
     def sandbox_factory():
-        return pool.take() if pool else LocalSandbox()
+        if not pool:
+            return LocalSandbox()
+        try:
+            return pool.take()
+        except Exception:
+            # Keep the product usable if Luxor is down: run locally, clearly labelled on the job.
+            log.exception("Luxor sandbox unavailable; falling back to local runner")
+            fallback = LocalSandbox()
+            fallback.runtime = "local (Luxor unavailable)"
+            return fallback
 
     runner = runner_override or JobRunner(planner, sandbox_factory, Limits(), on_update=hub.update)
     if runner_override:
